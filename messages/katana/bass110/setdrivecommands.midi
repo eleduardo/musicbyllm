@@ -1,0 +1,111 @@
+#The Katana Bass 110 amp has a "drive" capability which uses one of 3 banks
+#Each bank is able to have several drive types (think of pedal brands/types) and there are additionally 5 settings for the drive
+#drive, bottom, tone, effect level and direct mix
+
+#We would probably always set the green bank and use that for setting the type and the settings
+
+# Setting Green bank
+F0 41 00 00 00 00 00 13 12 60 00 00 33 00 6D F7
+
+# Setting Red Bank
+F0 41 00 00 00 00 00 13 12 60 00 00 33 01 6C F7
+
+# Setting Yellow Bank
+F0 41 00 00 00 00 00 13 12 60 00 00 33 02 6B F7
+
+#Green Bank Drive Type
+#Blues OD
+F0 41 00 00 00 00 00 13 12 60 00 01 00 00 1F F7
+#Natural 
+F0 41 00 00 00 00 00 13 12 60 00 01 00 01 1E F7
+#Guv
+F0 41 00 00 00 00 00 13 12 60 00 01 00 02 1D F7
+#MetalZone
+F0 41 00 00 00 00 00 13 12 60 00 01 00 03 1C F7
+#MuffFuzz
+F0 41 00 00 00 00 00 13 12 60 00 01 00 04 1B F7
+#Booster
+F0 41 00 00 00 00 00 13 12 60 00 01 00 05 1A F7
+#Overdrive
+F0 41 00 00 00 00 00 13 12 60 00 01 00 06 19 F7
+#Distortion
+F0 41 00 00 00 00 00 13 12 60 00 01 00 07 18 F7
+#Bass MT
+F0 41 00 00 00 00 00 13 12 60 00 01 00 08 17 F7
+#Bass Fuzz
+F0 41 00 00 00 00 00 13 12 60 00 01 00 09 16 F7
+#HiBand DRV
+F0 41 00 00 00 00 00 13 12 60 00 01 00 0A 15 F7
+#Bass DRV
+F0 41 00 00 00 00 00 13 12 60 00 01 00 0B 14 F7
+#Bass DI
+F0 41 00 00 00 00 00 13 12 60 00 01 00 0C 13 F7
+
+# Setting the Drive amount
+#Set drive amount to 1
+F0 41 00 00 00 00 00 13 12 60 00 01 01 01 1D F7
+#Set drive amount to 25
+F0 41 00 00 00 00 00 13 12 60 00 01 01 19 05 F7
+#Set drive amount to 50
+F0 41 00 00 00 00 00 13 12 60 00 01 01 32 6C F7
+#Set drive amount to 75
+F0 41 00 00 00 00 00 13 12 60 00 01 01 4B 53 F7
+#Set drive amount to 100
+F0 41 00 00 00 00 00 13 12 60 00 01 01 64 3A F7
+
+# Setting the Drive Bottom
+#Set bottom amount to 1
+F0 41 00 00 00 00 00 13 12 60 00 01 02 01 1D F7
+#Set bottom amount to 10
+F0 41 00 00 00 00 00 13 12 60 00 01 02 0A 14 F7
+#Set bottom amount to 25
+F0 41 00 00 00 00 00 13 12 60 00 01 02 19 04 F7
+#Set bottom amount to 50
+F0 41 00 00 00 00 00 13 12 60 00 01 02 32 6B F7
+#Set bottom amount to 75
+F0 41 00 00 00 00 00 13 12 60 00 01 02 4B 52 F7
+#Set bottom amount to 100
+F0 41 00 00 00 00 00 13 12 60 00 01 02 64 39 F7
+
+
+# Setting the Drive Tone goes from -50 to 50 where -50 is 0% and 50 is 100
+#drive tone to -50
+F0 41 00 00 00 00 00 13 12 60 00 01 03 00 1C F7
+#drive tone to -40
+F0 41 00 00 00 00 00 13 12 60 00 01 03 0A 12 F7
+#drive tone to 0
+F0 41 00 00 00 00 00 13 12 60 00 01 03 32 6A F7
+#drive tone to 10
+F0 41 00 00 00 00 00 13 12 60 00 01 03 3C 60 F7
+#drive tone to 25
+F0 41 00 00 00 00 00 13 12 60 00 01 03 4B 51 F7
+#drive tone to 50
+F0 41 00 00 00 00 00 13 12 60 00 01 03 64 38 F7
+
+# Setting the Drive Effect Level
+#drive effect level to 0
+F0 41 00 00 00 00 00 13 12 60 00 01 04 00 1B F7
+#drive effect level to 10
+F0 41 00 00 00 00 00 13 12 60 00 01 04 0A 11 F7
+#drive effect level to 25
+F0 41 00 00 00 00 00 13 12 60 00 01 04 19 02 F7
+#drive effect level to 50
+F0 41 00 00 00 00 00 13 12 60 00 01 04 32 69 F7
+#drive effect level to 75
+F0 41 00 00 00 00 00 13 12 60 00 01 04 4B 50 F7
+#drive effect level to 100
+F0 41 00 00 00 00 00 13 12 60 00 01 04 64 37 F7
+
+# Setting the Drive Effect Direct Mix
+# direct mix to 0
+F0 41 00 00 00 00 00 13 12 60 00 01 05 00 1A F7
+# direct mix to 10
+F0 41 00 00 00 00 00 13 12 60 00 01 05 0A 10 F7
+# direct mix to 25
+F0 41 00 00 00 00 00 13 12 60 00 01 05 19 01 F7
+# direct mix to 50
+F0 41 00 00 00 00 00 13 12 60 00 01 05 32 68 F7
+# direct mix to 75
+F0 41 00 00 00 00 00 13 12 60 00 01 05 4B 4F F7
+# direct mix to 100
+F0 41 00 00 00 00 00 13 12 60 00 01 05 64 36 F7

@@ -1,0 +1,16 @@
+#Set amp volume to 0
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 00 6B F7
+#Set amp volume to 10
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 0A 61 F7
+#Set amp volume to 20
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 14 57 F7
+#Set amp volume to 30
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 1E 4D F7
+#Set amp volume to 50
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 32 39 F7
+#Set amp volume to 75
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 4B 20 F7
+#Set amp volume to 100
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 64 07 F7
+#Set amp volume to 25
+F0 41 00 00 00 00 00 13 12 7F 01 01 14 19 52 F7

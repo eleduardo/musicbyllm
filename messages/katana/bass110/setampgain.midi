@@ -1,0 +1,32 @@
+# There is no response from the Katana when seting gain?
+
+#Set Amp gain to 1
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 01 6B F7
+#Set Amp gain to 2
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 02 6A F7
+#Set Amp gain to 3
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 03 69 F7
+#Set Amp gain to 4
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 04 68 F7
+#Set Amp gain to 5
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 05 67 F7
+#Set Amp gain to 6
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 06 66 F7
+#Set Amp gain to 7
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 07 65 F7
+#Set Amp gain to 8
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 08 64 F7
+#Set Amp gain to 10
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 0A 62 F7
+#Set Amp gain to 50
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 32 3A F7
+#Set Amp gain to 74
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 4B 21 F7
+#Set Amp gain to 90
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 5A 12 F7
+#Set Amp gain to 100
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 64 08 F7
+#Set Amp gain to 100
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 64 08 F7
+#Set Amp gain to 20
+F0 41 00 00 00 00 00 13 12 7F 01 01 13 14 58 F7

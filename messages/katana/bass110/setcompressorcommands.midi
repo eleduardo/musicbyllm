@@ -1,0 +1,180 @@
+#Compression in the Katana bass 110 seems to be a two stepr process. First one would have to set the compressor bank, 
+# by default I would set it to green and then from there set it to compressor mode (not limiter) and then from there to the
+#type of compressor, then set the compresson knob to the amount of compression then sustain, attack, tone and level, that should
+#set the active compression 
+
+#Start with Compressor off
+
+#While compressor type is green bank
+#Move compressor knob to 0 
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 01 6E F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 30 01 6F F7 #From Katana
+#Move compressor knob to 1
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 02 6D F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 52 15 39 F7 #From Katana
+#Move compressor knob to 10
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 0B 64 F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 52 1C 32 F7 #From Katana
+#Move compressor knob to 50
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 33 3C F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 52 3C 12 F7 #From Katana
+#Move compressor knob to 75
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 4C 23 F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 52 50 7E F7 #From Katana
+
+#Switch Compressor FX type to red bank
+F0 41 00 00 00 00 00 13 12 60 00 00 31 01 6E F7 #To Katana
+#Switch Compressor FX type to yellow bank
+F0 41 00 00 00 00 00 13 12 60 00 00 31 02 6D F7 #To Katana
+#Switch Compressor FX type to green bank
+F0 41 00 00 00 00 00 13 12 60 00 00 31 00 6F F7 #To Katana
+
+#While compressor type is in red bank
+#Move compressor knob to 0
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 01 6E F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 30 01 6F F7 #FROM Katana
+#Move compressor knob to 1
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 02 6D F7 #To Katana
+#Move compressor knob to 10
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 0B 64 F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 69 02 35 F7 #From Katana
+#Move compressor knob to 75
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 4C 23 F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 69 0D 2A F7 #From Katana
+
+#While compressor type is in yellow bank
+# Move compressor knob to 0
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 01 6E F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 30 01 6F F7 #From Katana
+#Move compressor knob to 10
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 0B 64 F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 79 02 25 F7 #From Katana
+#Move compressor knob to 75
+F0 41 00 00 00 00 00 13 12 7F 01 01 10 4C 23 F7 #To Katana
+F0 41 00 00 00 00 00 13 12 60 00 00 79 0D 1A F7 #From Katana
+
+#COMPRESSOR FINE TUNING 
+#Operates on the current selected bank in the current selected mode 
+#Set sustain to 1
+F0 41 00 00 00 00 00 13 12 60 00 00 52 01 4D F7
+#Set sustain to 10
+F0 41 00 00 00 00 00 13 12 60 00 00 52 0A 44 F7
+#Set sustain to 20
+F0 41 00 00 00 00 00 13 12 60 00 00 52 14 3A F7
+#Set sustain to 30
+F0 41 00 00 00 00 00 13 12 60 00 00 52 1E 30 F7
+#Set sustain to 50
+F0 41 00 00 00 00 00 13 12 60 00 00 52 32 1C F7
+#Set sustain to 75
+F0 41 00 00 00 00 00 13 12 60 00 00 52 4B 03 F7
+#Set sustain to 100
+F0 41 00 00 00 00 00 13 12 60 00 00 52 64 6A F7
+
+#Set Attack to 1
+F0 41 00 00 00 00 00 13 12 60 00 00 53 01 4C F7
+#Set Attack to 10
+F0 41 00 00 00 00 00 13 12 60 00 00 53 0A 43 F7
+#Set Attack to 20
+F0 41 00 00 00 00 00 13 12 60 00 00 53 14 39 F7
+#Set Attack to 30
+F0 41 00 00 00 00 00 13 12 60 00 00 53 1E 2F F7
+#Set Attack to 50
+F0 41 00 00 00 00 00 13 12 60 00 00 53 32 1B F7
+#Set Attack to 75
+F0 41 00 00 00 00 00 13 12 60 00 00 53 4B 02 F7
+#Set Attack to 100
+F0 41 00 00 00 00 00 13 12 60 00 00 53 64 69 F7
+
+#Tone seems to be just like the other knobs with a 0 to 100% but shifted -50 so 0% is -50
+#Set Tone -50
+F0 41 00 00 00 00 00 13 12 60 00 00 54 00 4C F7
+#Set Tone -40
+F0 41 00 00 00 00 00 13 12 60 00 00 54 0A 42 F7
+#Set Tone -10
+F0 41 00 00 00 00 00 13 12 60 00 00 54 28 24 F7
+#Set Tone 0
+F0 41 00 00 00 00 00 13 12 60 00 00 54 32 1A F7
+#Set Tone 10
+F0 41 00 00 00 00 00 13 12 60 00 00 54 3C 10 F7
+#Set Tone 25
+F0 41 00 00 00 00 00 13 12 60 00 00 54 4B 01 F7
+#Set Tone 50
+F0 41 00 00 00 00 00 13 12 60 00 00 54 64 68 F7
+
+#Set Level 0
+F0 41 00 00 00 00 00 13 12 60 00 00 55 00 4B F7
+#Set Level 25
+F0 41 00 00 00 00 00 13 12 60 00 00 55 19 32 F7
+#Set Level 50
+F0 41 00 00 00 00 00 13 12 60 00 00 55 32 19 F7
+#Set Level 75
+F0 41 00 00 00 00 00 13 12 60 00 00 55 4B 00 F7
+#Set Level 100
+F0 41 00 00 00 00 00 13 12 60 00 00 55 64 67 F7
+
+#Compressor Green bank effects settings
+#Set compressor Green bank mode to COMP mode
+F0 41 00 00 00 00 00 13 12 60 00 00 50 00 50 F7 #To Katana
+#Set compressor Green Bank mode To LIMITER mode
+F0 41 00 00 00 00 00 13 12 60 00 00 50 01 4F F7 #To Katana
+
+#Set compressor Green Bank type to BOOS COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 51 00 4F F7 #To Katana
+#Set Compressor Green Bank type to HI-BAND
+F0 41 00 00 00 00 00 13 12 60 00 00 51 01 4E F7 #To Katana
+#Set Compressor Green Bank type to LIGHT
+F0 41 00 00 00 00 00 13 12 60 00 00 51 02 4D F7 #To Katana
+#Set Compressor Green Bank type to Digital COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 51 03 4C F7 #To Katana
+#Set Compressor Green Bank type to Orange
+F0 41 00 00 00 00 00 13 12 60 00 00 51 04 4B F7 #To Katana
+#Set Compressor Green Bank type to FAT
+F0 41 00 00 00 00 00 13 12 60 00 00 51 05 4A F7 #To Katana
+#Set Compressor Green Bank type to Mild
+F0 41 00 00 00 00 00 13 12 60 00 00 51 06 49 F7 #To Katana
+
+#Compressor RED bank effect settings ALL Messages are TO KATANA
+#Set compressor RED bank mode to COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 60 00 40 F7
+#Set compressor RED bank mode to LIMITER
+F0 41 00 00 00 00 00 13 12 60 00 00 60 01 3F F7
+
+#Set Compressor RED Bank type to BOSS COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 61 00 3F F7
+#Set Compressor RED Bank type to HI-BAND
+F0 41 00 00 00 00 00 13 12 60 00 00 61 01 3E F7
+#Set Compressor RED Bank type to LIGHT
+F0 41 00 00 00 00 00 13 12 60 00 00 61 02 3D F7
+#Set Compressor RED Bank type to DIGITAL COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 61 03 3C F7
+#Set Compressor RED Bank type to ORANGE
+F0 41 00 00 00 00 00 13 12 60 00 00 61 04 3B F7
+#Set Compressor RED Bank type to FAT
+F0 41 00 00 00 00 00 13 12 60 00 00 61 05 3A F7
+#Set Compressor RED Bank type to MILD
+F0 41 00 00 00 00 00 13 12 60 00 00 61 06 39 F7
+
+
+#Compressor YELLOW bank effect settings ALL Messages are TO KATANA
+#Set compressor YELLOW bank mode to COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 70 00 30 F7
+#Set compressor YELLOW bank mode to LIMITER
+F0 41 00 00 00 00 00 13 12 60 00 00 70 01 2F F7
+
+#Set Compressor YELLOW Bank type to BOSS COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 71 00 2F F7
+#Set Compressor YELLOW Bank type to HI-BAND
+F0 41 00 00 00 00 00 13 12 60 00 00 71 01 2E F7
+#Set Compressor YELLOW Bank type to LIGHT
+F0 41 00 00 00 00 00 13 12 60 00 00 71 02 2D F7
+#Set Compressor YELLOW Bank type to DIGITAL COMP
+F0 41 00 00 00 00 00 13 12 60 00 00 71 03 2C F7
+#Set Compressor YELLOW Bank type to ORANGE
+F0 41 00 00 00 00 00 13 12 60 00 00 71 04 2B F7
+#Set Compressor YELLOW Bank type to FAT
+F0 41 00 00 00 00 00 13 12 60 00 00 71 05 2A F7
+#Set Compressor YELLOW Bank type to MILD
+F0 41 00 00 00 00 00 13 12 60 00 00 71 06 29 F7
+
+
+

@@ -1,0 +1,16 @@
+#all messagew are "To Katana" there is not answer from the amp
+#Turn on amp padding
+F0 41 00 00 00 00 00 13 12 60 00 00 34 01 6B F7
+Turn off amp padding
+F0 41 00 00 00 00 00 13 12 60 00 00 34 00 6C F7
+
+#Turn on Amp shape to green
+F0 41 00 00 00 00 00 13 12 60 00 00 35 01 6A F7
+F0 41 00 00 00 00 00 13 12 60 00 00 36 00 6A F7
+#Turn Amp shape to red
+F0 41 00 00 00 00 00 13 12 60 00 00 36 01 69 F7
+#Turn Amp shape to yellow
+F0 41 00 00 00 00 00 13 12 60 00 00 36 02 68 F7
+#Turn off Amp shape
+F0 41 00 00 00 00 00 13 12 60 00 00 35 00 6B F7
+F0 41 00 00 00 00 00 13 12 60 00 00 36 03 67 F7

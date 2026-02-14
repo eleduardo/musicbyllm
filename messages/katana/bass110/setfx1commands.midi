@@ -1,0 +1,22 @@
+#FX1 allows you to set a single FX in the chain (FX2 seems to be more complex)
+#You can set a green, red and yellow bank for FX1 we will probably always set the green bank before the settings themselves
+#you can then set the values
+#This part of the chain is WAY more complex because each effect we set in the FX1 changes what you can actually move so it makes it
+#more variable so we will focus only on the main effects 
+
+#Lets start with selecting the bank for FX1
+# Select green bank for FX1
+F0 41 00 00 00 00 00 13 12 60 00 00 3D 00 63 F7
+# Select red bank for FX1
+F0 41 00 00 00 00 00 13 12 60 00 00 3D 01 62 F7
+# Select yellow bank for FX1
+F0 41 00 00 00 00 00 13 12 60 00 00 3D 02 61 F7
+
+#Once the bank is setup we will set the effect each effect has its own settings
+
+# Chorus when setting the effect to chorus it has the following settings: Low Rate, Low Depth, Low Pre Delay, Low Level, Direct Mix, 
+# xover freq, High Rate, High Depth, High Pre Delay, High Level
+
+
+# Graphic EQ where you can set the DB gain for 31Hz, 62Hz, 125Hz, 250Hz, 500Hz, 1kHz, 2kHz, 4kHz, 8kHz, 16kHz, Level, the go from +20db to -20db with a mid default point being 0
+
