@@ -24,9 +24,19 @@ profile.cov
 go.work
 go.work.sum
 
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+*.egg
+
 # env file
 .env
 
 # Editor/IDE
 # .idea/
 # .vscode/
+.DS_Store
