@@ -7,6 +7,10 @@ name = "katana-bass"
 version = "0.1.0"
 description = "LLM-based utilities to configure the Boss Katana Bass 110 via MIDI SysEx"
 requires-python = ">=3.9"
+dependencies = ["python-rtmidi>=1.5"]
+
+[project.scripts]
+katana-bass = "katana_bass.__main__:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]

@@ -10,6 +10,13 @@ from .preset import (
     KatanaPreset,
 )
 from .protocol import EQ_FREQ_TABLE
+from .midi import (
+    DeviceNotFoundError,
+    KatanaError,
+    find_katana_port,
+    open_katana,
+    send_messages,
+)
 from .reset import build_reset_messages
 
 __all__ = [
@@ -24,6 +31,11 @@ __all__ = [
     "EQConfig",
     "EQ_FREQ_TABLE",
     "KatanaPreset",
+    "DeviceNotFoundError",
+    "KatanaError",
     "build_preset_messages",
     "build_reset_messages",
+    "find_katana_port",
+    "open_katana",
+    "send_messages",
 ]
