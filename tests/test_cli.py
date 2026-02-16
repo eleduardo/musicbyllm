@@ -5,6 +5,38 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from katana_bass.__main__ import main
+from katana_bass.midi import DeviceNotFoundError
+
+
+class TestConnectDetailsCommand:
+    @patch("katana_bass.__main__.rtmidi")
+    @patch("katana_bass.__main__.find_katana_port", return_value="KATANA BASS:0")
+    def test_shows_device_and_port(self, mock_find, mock_rtmidi, capsys):
+        mock_out = MagicMock()
+        mock_out.get_ports.return_value = ["KATANA BASS:0"]
+        mock_rtmidi.MidiOut.return_value = mock_out
+
+        with patch("sys.argv", ["katana-bass", "connect_details"]):
+            main()
+
+        output = capsys.readouterr().out
+        assert "KATANA BASS:0" in output
+        assert "Port:   0" in output
+        mock_out.close_port.assert_called_once()
+
+    @patch("katana_bass.__main__.rtmidi")
+    @patch(
+        "katana_bass.__main__.find_katana_port",
+        side_effect=DeviceNotFoundError("No Katana device found"),
+    )
+    def test_error_when_not_found(self, mock_find, mock_rtmidi, capsys):
+        mock_rtmidi.MidiOut.return_value = MagicMock()
+
+        with patch("sys.argv", ["katana-bass", "connect_details"]):
+            with pytest.raises(SystemExit, match="1"):
+                main()
+
+        assert "No Katana device found" in capsys.readouterr().err
 
 
 class TestPortsCommand:

@@ -6,9 +6,26 @@ import sys
 
 import rtmidi
 
-from .midi import DeviceNotFoundError, KatanaError, open_katana, send_messages
+from .midi import DeviceNotFoundError, KatanaError, find_katana_port, open_katana, send_messages
 from .builder import build_preset_messages
 from .reset import build_reset_messages
+
+
+def cmd_connect_details(args):
+    """Connect to the Katana and display device and port info."""
+    try:
+        midi_out = rtmidi.MidiOut()
+        port_name = find_katana_port(midi_out)
+        ports = midi_out.get_ports()
+        port_index = ports.index(port_name)
+        midi_out.open_port(port_index)
+    except (KatanaError, DeviceNotFoundError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"Device: {port_name}")
+    print(f"Port:   {port_index}")
+    midi_out.close_port()
 
 
 def cmd_ports(args):
@@ -64,6 +81,8 @@ def main():
     )
     sub = parser.add_subparsers(dest="command")
 
+    sub.add_parser("connect_details", help="Connect to the Katana and show device/port info")
+
     sub.add_parser("ports", help="List available MIDI output ports")
 
     reset_p = sub.add_parser("reset", help="Send factory reset to the amp")
@@ -79,7 +98,12 @@ def main():
         parser.print_help()
         sys.exit(1)
 
-    dispatch = {"ports": cmd_ports, "reset": cmd_reset, "send": cmd_send}
+    dispatch = {
+        "connect_details": cmd_connect_details,
+        "ports": cmd_ports,
+        "reset": cmd_reset,
+        "send": cmd_send,
+    }
     dispatch[args.command](args)
 
 
