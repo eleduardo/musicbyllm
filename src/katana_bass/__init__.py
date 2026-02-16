@@ -10,6 +10,7 @@ from .preset import (
     KatanaPreset,
 )
 from .protocol import EQ_FREQ_TABLE
+from .reset import build_reset_messages
 
 __all__ = [
     "AmpConfig",
@@ -24,4 +25,5 @@ __all__ = [
     "EQ_FREQ_TABLE",
     "KatanaPreset",
     "build_preset_messages",
+    "build_reset_messages",
 ]

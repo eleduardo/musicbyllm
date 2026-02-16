@@ -78,6 +78,21 @@ def roland_checksum(addr_and_data: Sequence[int]) -> int:
     return (128 - (sum(addr_and_data) % 128)) % 128
 
 
+def build_sysex_multi(address: Sequence[int], data: Sequence[int]) -> bytes:
+    """Build a complete SysEx DT1 message with a multi-byte payload.
+
+    Args:
+        address: 4-byte address (e.g. [0x60, 0x00, 0x00, 0x10]).
+        data: One or more data bytes.
+
+    Returns:
+        Complete SysEx message as bytes.
+    """
+    addr_and_data = list(address) + list(data)
+    checksum = roland_checksum(addr_and_data)
+    return SYSEX_HEADER + bytes(addr_and_data) + bytes([checksum, SYSEX_END])
+
+
 def build_sysex(addr_prefix: Tuple[int, ...], param: int, value: int) -> bytes:
     """Build a complete SysEx message for a single parameter write.
 
