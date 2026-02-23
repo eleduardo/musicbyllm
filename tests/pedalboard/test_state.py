@@ -1,7 +1,9 @@
 """Tests for pedalboard state machine."""
 
-import pytest
-from katana_bass.pedalboard.state import Slot
+from katana_bass.pedalboard.state import (
+    Action, ActionType, ButtonEvent, Mode, PedalboardState, Slot,
+    on_button,
+)
 
 
 class TestSlot:
@@ -57,3 +59,66 @@ class TestSlot:
 
     def test_prev_bank_wraps(self):
         assert Slot(bank=1, position=3).prev_bank() == Slot(bank=10, position=3)
+
+
+class TestInitialState:
+    def test_initial_mode_is_preset(self):
+        s = PedalboardState.initial()
+        assert s.mode == Mode.PRESET
+
+    def test_initial_slot_is_b01_1(self):
+        s = PedalboardState.initial()
+        assert s.current_slot == Slot(bank=1, position=1)
+
+    def test_initial_cursor_matches_current(self):
+        s = PedalboardState.initial()
+        assert s.cursor_slot == s.current_slot
+
+
+class TestPresetModeTransitions:
+    def setup_method(self):
+        self.s = PedalboardState.initial()
+
+    def test_preset_up_advances_slot(self):
+        new_s, actions = on_button(self.s, ButtonEvent.PRESET_UP)
+        assert new_s.current_slot == Slot(bank=1, position=2)
+
+    def test_preset_up_emits_apply_slot(self):
+        _, actions = on_button(self.s, ButtonEvent.PRESET_UP)
+        assert len(actions) == 1
+        assert actions[0].type == ActionType.APPLY_SLOT
+        assert actions[0].slot == Slot(bank=1, position=2)
+
+    def test_preset_down_steps_back(self):
+        new_s, _ = on_button(self.s, ButtonEvent.PRESET_DOWN)
+        assert new_s.current_slot == Slot(bank=10, position=5)
+
+    def test_bank_up_advances_bank(self):
+        new_s, actions = on_button(self.s, ButtonEvent.BANK_UP)
+        assert new_s.current_slot == Slot(bank=2, position=1)
+        assert actions[0].slot == Slot(bank=2, position=1)
+
+    def test_bank_down_wraps_to_b10(self):
+        new_s, _ = on_button(self.s, ButtonEvent.BANK_DOWN)
+        assert new_s.current_slot == Slot(bank=10, position=1)
+
+    def test_mode_short_enters_listen(self):
+        new_s, actions = on_button(self.s, ButtonEvent.MODE_SHORT)
+        assert new_s.mode == Mode.LISTEN
+        assert actions == []
+
+    def test_mode_short_sets_cursor_to_current(self):
+        start = PedalboardState.initial()
+        start2, _ = on_button(start, ButtonEvent.PRESET_UP)  # move to B01·2
+        new_s, _ = on_button(start2, ButtonEvent.MODE_SHORT)
+        assert new_s.cursor_slot == Slot(bank=1, position=2)
+
+    def test_mode_long_is_noop_in_preset(self):
+        new_s, actions = on_button(self.s, ButtonEvent.MODE_LONG)
+        assert new_s == self.s
+        assert actions == []
+
+    def test_state_is_immutable(self):
+        original = PedalboardState.initial()
+        on_button(original, ButtonEvent.PRESET_UP)
+        assert original.current_slot == Slot(bank=1, position=1)
