@@ -2,7 +2,7 @@
 
 from katana_bass.pedalboard.state import (
     Action, ActionType, ButtonEvent, Mode, PedalboardState, Slot,
-    on_button,
+    on_button, on_song_changed,
 )
 
 
@@ -96,6 +96,7 @@ class TestPresetModeTransitions:
     def test_bank_up_advances_bank(self):
         new_s, actions = on_button(self.s, ButtonEvent.BANK_UP)
         assert new_s.current_slot == Slot(bank=2, position=1)
+        assert len(actions) == 1
         assert actions[0].slot == Slot(bank=2, position=1)
 
     def test_bank_down_wraps_to_b10(self):
@@ -122,3 +123,79 @@ class TestPresetModeTransitions:
         original = PedalboardState.initial()
         on_button(original, ButtonEvent.PRESET_UP)
         assert original.current_slot == Slot(bank=1, position=1)
+
+
+class TestListenModeTransitions:
+    def setup_method(self):
+        base = PedalboardState.initial()
+        self.s, _ = on_button(base, ButtonEvent.MODE_SHORT)  # enter LISTEN
+
+    def test_starts_in_listen_mode(self):
+        assert self.s.mode == Mode.LISTEN
+
+    def test_bank_up_moves_cursor_not_current(self):
+        new_s, actions = on_button(self.s, ButtonEvent.BANK_UP)
+        assert new_s.cursor_slot == Slot(bank=2, position=1)
+        assert new_s.current_slot == self.s.current_slot
+        assert actions == []
+
+    def test_bank_down_moves_cursor(self):
+        new_s, _ = on_button(self.s, ButtonEvent.BANK_DOWN)
+        assert new_s.cursor_slot == Slot(bank=10, position=1)
+
+    def test_preset_up_moves_cursor(self):
+        new_s, actions = on_button(self.s, ButtonEvent.PRESET_UP)
+        assert new_s.cursor_slot == Slot(bank=1, position=2)
+        assert actions == []
+
+    def test_preset_down_moves_cursor(self):
+        new_s, _ = on_button(self.s, ButtonEvent.PRESET_DOWN)
+        assert new_s.cursor_slot == Slot(bank=10, position=5)
+
+    def test_mode_short_returns_to_preset(self):
+        new_s, actions = on_button(self.s, ButtonEvent.MODE_SHORT)
+        assert new_s.mode == Mode.PRESET
+
+    def test_mode_short_applies_cursor_slot(self):
+        # Move cursor to B02·3 then exit
+        s2, _ = on_button(self.s, ButtonEvent.BANK_UP)
+        s2, _ = on_button(s2, ButtonEvent.PRESET_UP)
+        s2, _ = on_button(s2, ButtonEvent.PRESET_UP)
+        new_s, actions = on_button(s2, ButtonEvent.MODE_SHORT)
+        assert new_s.current_slot == Slot(bank=2, position=3)
+        assert len(actions) == 1
+        assert actions[0] == Action(ActionType.APPLY_SLOT, Slot(bank=2, position=3))
+
+    def test_mode_long_emits_save_action(self):
+        # Move cursor to B03·2
+        s2, _ = on_button(self.s, ButtonEvent.BANK_UP)
+        s2, _ = on_button(s2, ButtonEvent.BANK_UP)
+        s2, _ = on_button(s2, ButtonEvent.PRESET_UP)
+        _, actions = on_button(s2, ButtonEvent.MODE_LONG)
+        assert len(actions) == 1
+        assert actions[0] == Action(ActionType.SAVE_BACKEND_SONG, Slot(bank=3, position=2))
+
+    def test_mode_long_does_not_change_mode(self):
+        new_s, _ = on_button(self.s, ButtonEvent.MODE_LONG)
+        assert new_s.mode == Mode.LISTEN
+
+
+class TestSongChanged:
+    def test_updates_backend_song_name(self):
+        s = PedalboardState.initial()
+        s, _ = on_button(s, ButtonEvent.MODE_SHORT)
+        s2 = on_song_changed(s, "Sweet Child O'Mine")
+        assert s2.backend_song_name == "Sweet Child O'Mine"
+
+    def test_song_changed_does_not_affect_mode(self):
+        s = PedalboardState.initial()
+        s, _ = on_button(s, ButtonEvent.MODE_SHORT)
+        s2 = on_song_changed(s, "Some Song")
+        assert s2.mode == Mode.LISTEN
+
+    def test_song_changed_none_clears_name(self):
+        s = PedalboardState.initial()
+        s, _ = on_button(s, ButtonEvent.MODE_SHORT)
+        s = on_song_changed(s, "Some Song")
+        s2 = on_song_changed(s, None)
+        assert s2.backend_song_name is None
