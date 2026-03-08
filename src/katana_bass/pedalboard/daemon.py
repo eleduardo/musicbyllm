@@ -15,13 +15,12 @@ import sys
 import threading
 import time
 from pathlib import Path
-from typing import Optional
 
 from katana_bass.midi import KatanaError, open_katana, send_messages
 from katana_bass.builder import build_preset_messages
 from katana_bass.pedalboard.backend import BackendPoller, SongResponse
 from katana_bass.pedalboard.state import (
-    ActionType, ButtonEvent, PedalboardState, on_amp_status,
+    ActionType, ButtonEvent, Mode, PedalboardState, on_amp_status,
     on_backend_status, on_button, on_song_changed,
 )
 from katana_bass.pedalboard.storage import PresetEntry, PresetStore
@@ -102,8 +101,8 @@ def run(backend_url: str, store_path: Path) -> None:
     poll_thread.start()
 
     # Try to connect to Katana
-    midi_out: Optional[object] = None
-    _last_preset: Optional[object] = None  # last preset received from backend
+    midi_out = None
+    _last_preset = None  # last preset received from backend
 
     def _try_connect_amp():
         nonlocal midi_out, state
@@ -148,7 +147,7 @@ def run(backend_url: str, store_path: Path) -> None:
             # --- Process backend events ---
             while not event_q.empty():
                 kind, payload = event_q.get_nowait()
-                if kind == "song_changed" and state.mode.value == "LISTEN":
+                if kind == "song_changed" and state.mode == Mode.LISTEN:
                     result: SongResponse = payload
                     state = on_song_changed(state, result.song_name)
                     state = on_backend_status(state, online=True)
