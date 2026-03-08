@@ -16,10 +16,11 @@ _mock_gpio.BCM = "BCM"
 _mock_gpio.IN = "IN"
 _mock_gpio.PUD_UP = "PUD_UP"
 _mock_gpio.FALLING = "FALLING"
+_mock_gpio.BOTH = "BOTH"
 sys.modules["RPi"] = MagicMock(GPIO=_mock_gpio)
 sys.modules["RPi.GPIO"] = _mock_gpio
 
-from katana_bass.pedalboard.gpio import ButtonHandler, BUTTON_PINS  # noqa: E402
+from katana_bass.pedalboard.gpio import ButtonHandler, BUTTON_PINS, _MODE_PIN  # noqa: E402
 from katana_bass.pedalboard.state import ButtonEvent  # noqa: E402
 
 
@@ -44,6 +45,7 @@ class TestButtonHandler:
     def test_setup_calls_gpio_setmode(self):
         q = queue.Queue()
         handler = ButtonHandler(q)
+        _mock_gpio.setmode.reset_mock()
         handler.setup()
         assert _mock_gpio.setmode.called
 
@@ -91,3 +93,31 @@ class TestButtonHandler:
         q = queue.Queue()
         handler = ButtonHandler(q)
         assert handler._resolve_mode_press(duration=0.999) == ButtonEvent.MODE_SHORT
+
+    def test_mode_edge_short_press_emits_mode_short(self):
+        """Falling then rising edge with short duration → MODE_SHORT on queue."""
+        q = queue.Queue()
+        handler = ButtonHandler(q)
+        # Simulate press (falling edge: GPIO.input returns 0)
+        with patch.object(_mock_gpio, "input", return_value=0):
+            handler._on_mode_edge(_MODE_PIN)
+        # Simulate release quickly (rising edge: GPIO.input returns 1)
+        with patch.object(_mock_gpio, "input", return_value=1):
+            handler._on_mode_edge(_MODE_PIN)
+        event = q.get_nowait()
+        assert event == ButtonEvent.MODE_SHORT
+
+    def test_mode_edge_long_press_emits_mode_long(self):
+        """Falling then rising edge with long duration → MODE_LONG on queue."""
+        q = queue.Queue()
+        handler = ButtonHandler(q)
+        # Simulate press
+        with patch.object(_mock_gpio, "input", return_value=0):
+            handler._on_mode_edge(_MODE_PIN)
+        # Artificially age the press time
+        handler._mode_press_time -= 1.5
+        # Simulate release
+        with patch.object(_mock_gpio, "input", return_value=1):
+            handler._on_mode_edge(_MODE_PIN)
+        event = q.get_nowait()
+        assert event == ButtonEvent.MODE_LONG

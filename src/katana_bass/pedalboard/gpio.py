@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 import queue
 import time
-from typing import Dict
+from typing import Dict, Optional
 
 import RPi.GPIO as GPIO
 
@@ -24,8 +24,8 @@ DEBOUNCE_MS = 50       # milliseconds
 # Pin 17 is the physical MODE button; it appears here so GPIO.setup()
 # configures it, but _on_press() skips it — MODE events are generated
 # by the separate _on_mode_edge callback which times press duration.
-BUTTON_PINS: Dict[int, ButtonEvent] = {
-    17: ButtonEvent.BANK_UP,    # physical MODE button — handled by _on_mode_edge
+BUTTON_PINS: Dict[int, Optional[ButtonEvent]] = {
+    17: None,          # MODE button — handled separately by _on_mode_edge
     27: ButtonEvent.BANK_UP,
     22: ButtonEvent.BANK_DOWN,
     10: ButtonEvent.PRESET_UP,
