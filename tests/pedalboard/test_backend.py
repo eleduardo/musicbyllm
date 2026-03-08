@@ -26,7 +26,7 @@ def _make_response(song_name, preset=None):
 class TestSongResponseParse:
     def test_parse_active_song(self):
         resp = _make_response("Sweet Child O'Mine")
-        with patch("requests.get", return_value=resp):
+        with patch("katana_bass.pedalboard.backend.requests.get", return_value=resp):
             poller = BackendPoller("http://localhost:8000")
             result = poller.fetch()
         assert result is not None
@@ -35,7 +35,7 @@ class TestSongResponseParse:
 
     def test_parse_no_active_song(self):
         resp = _make_response(None)
-        with patch("requests.get", return_value=resp):
+        with patch("katana_bass.pedalboard.backend.requests.get", return_value=resp):
             poller = BackendPoller("http://localhost:8000")
             result = poller.fetch()
         assert result is not None
@@ -62,19 +62,23 @@ class TestSongResponseParse:
         poller = BackendPoller("http://localhost:8000")
         resp1 = _make_response("Song A")
         resp2 = _make_response("Song B")
-        with patch("requests.get", return_value=resp1):
+        with patch("katana_bass.pedalboard.backend.requests.get", return_value=resp1):
             r1 = poller.fetch()
         poller.acknowledge(r1.song_name)
-        with patch("requests.get", return_value=resp2):
+        with patch("katana_bass.pedalboard.backend.requests.get", return_value=resp2):
             r2 = poller.fetch()
         assert poller.has_changed(r2)
 
     def test_same_song_not_detected_as_changed(self):
         poller = BackendPoller("http://localhost:8000")
         resp = _make_response("Same Song")
-        with patch("requests.get", return_value=resp):
+        with patch("katana_bass.pedalboard.backend.requests.get", return_value=resp):
             r = poller.fetch()
         poller.acknowledge(r.song_name)
-        with patch("requests.get", return_value=resp):
+        with patch("katana_bass.pedalboard.backend.requests.get", return_value=resp):
             r2 = poller.fetch()
         assert not poller.has_changed(r2)
+
+    def test_has_changed_returns_false_for_none_response(self):
+        poller = BackendPoller("http://localhost:8000")
+        assert poller.has_changed(None) is False
