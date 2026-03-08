@@ -14,6 +14,7 @@ from katana_bass.pedalboard.storage import PresetEntry
 
 # Use default bitmap font — no external font file needed
 _FONT = ImageFont.load_default()
+_MAX_SONG_CHARS = 20
 
 
 def render_state(device, state: PedalboardState, slot_entry: Optional[PresetEntry]) -> None:
@@ -30,7 +31,7 @@ def render_state(device, state: PedalboardState, slot_entry: Optional[PresetEntr
         else:
             song = slot_entry.song_name if slot_entry else "Empty"
 
-        draw.text((0, 0), song[:20], font=_FONT, fill="white")
+        draw.text((0, 0), song[:_MAX_SONG_CHARS], font=_FONT, fill="white")
 
         # Status bar (bottom)
         if state.mode == Mode.PRESET:

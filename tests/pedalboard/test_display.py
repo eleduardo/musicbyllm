@@ -20,17 +20,31 @@ def _make_mock_device():
 
 
 class TestRenderState:
-    def test_render_preset_mode_does_not_raise(self):
+    def test_render_preset_mode_shows_empty_for_no_entry(self):
+        """PRESET mode with no slot entry draws 'Empty'."""
         state = PedalboardState.initial()
         device = _make_mock_device()
-        render_state(device, state, slot_entry=None)
+        with patch("katana_bass.pedalboard.display.canvas") as mock_canvas:
+            mock_draw = MagicMock()
+            mock_canvas.return_value.__enter__ = MagicMock(return_value=mock_draw)
+            mock_canvas.return_value.__exit__ = MagicMock(return_value=False)
+            render_state(device, state, slot_entry=None)
+        first_call_text = mock_draw.text.call_args_list[0][0][1]
+        assert first_call_text == "Empty"
 
-    def test_render_listen_mode_does_not_raise(self):
+    def test_render_listen_mode_shows_no_song_when_none(self):
+        """LISTEN mode with no backend song draws '(No song)'."""
         state = PedalboardState.initial()
         state, _ = on_button(state, ButtonEvent.MODE_SHORT)
-        state = on_song_changed(state, "Sweet Child O'Mine")
+        # backend_song_name is None at this point
         device = _make_mock_device()
-        render_state(device, state, slot_entry=None)
+        with patch("katana_bass.pedalboard.display.canvas") as mock_canvas:
+            mock_draw = MagicMock()
+            mock_canvas.return_value.__enter__ = MagicMock(return_value=mock_draw)
+            mock_canvas.return_value.__exit__ = MagicMock(return_value=False)
+            render_state(device, state, slot_entry=None)
+        first_call_text = mock_draw.text.call_args_list[0][0][1]
+        assert first_call_text == "(No song)"
 
     def test_render_calls_canvas(self):
         """render_state uses luma canvas to draw."""

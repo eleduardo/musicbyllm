@@ -93,3 +93,17 @@ class TestPresetStorePersistence:
         store.save()
         data = json.loads(store_path.read_text())
         assert data["version"] == 1
+
+    def test_save_and_reload_preserves_preset_data(self, store_path):
+        from katana_bass.preset import AmpConfig
+        from katana_bass.enums import AmpType
+        p = KatanaPreset(amp=AmpConfig(amp_type=AmpType.MODERN, gain=80))
+        store1 = PresetStore(store_path)
+        store1.set(Slot(bank=2, position=4), PresetEntry("Heavy Song", p))
+        store1.save()
+        store2 = PresetStore(store_path)
+        result = store2.get(Slot(bank=2, position=4))
+        assert result is not None
+        assert result.song_name == "Heavy Song"
+        assert result.preset.amp.gain == 80
+        assert result.preset.amp.amp_type == AmpType.MODERN

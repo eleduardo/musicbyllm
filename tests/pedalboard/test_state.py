@@ -140,8 +140,10 @@ class TestListenModeTransitions:
         assert actions == []
 
     def test_bank_down_moves_cursor(self):
-        new_s, _ = on_button(self.s, ButtonEvent.BANK_DOWN)
+        new_s, actions = on_button(self.s, ButtonEvent.BANK_DOWN)
         assert new_s.cursor_slot == Slot(bank=10, position=1)
+        assert new_s.current_slot == self.s.current_slot
+        assert actions == []
 
     def test_preset_up_moves_cursor(self):
         new_s, actions = on_button(self.s, ButtonEvent.PRESET_UP)
@@ -149,12 +151,16 @@ class TestListenModeTransitions:
         assert actions == []
 
     def test_preset_down_moves_cursor(self):
-        new_s, _ = on_button(self.s, ButtonEvent.PRESET_DOWN)
+        new_s, actions = on_button(self.s, ButtonEvent.PRESET_DOWN)
         assert new_s.cursor_slot == Slot(bank=10, position=5)
+        assert new_s.current_slot == self.s.current_slot
+        assert actions == []
 
     def test_mode_short_returns_to_preset(self):
         new_s, actions = on_button(self.s, ButtonEvent.MODE_SHORT)
         assert new_s.mode == Mode.PRESET
+        assert len(actions) == 1
+        assert actions[0].type == ActionType.APPLY_SLOT
 
     def test_mode_short_applies_cursor_slot(self):
         # Move cursor to B02·3 then exit
