@@ -1,6 +1,6 @@
 .PHONY: install install-dev lint format typecheck test test-cov clean help
 
-VENV := musicbyllm
+VENV := .venv
 PYTHON := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 
@@ -36,5 +36,5 @@ check: lint typecheck test ## Run lint, typecheck, and tests
 
 clean: ## Remove build artifacts
 	rm -rf build/ dist/ *.egg-info src/*.egg-info
-	find . -type d -name __pycache__ -exec rm -rf {} +
-	find . -type f -name '*.pyc' -delete
+	find . -maxdepth 4 -type d -name __pycache__ -exec rm -rf {} +
+	find . -maxdepth 4 -type f -name '*.pyc' -delete
