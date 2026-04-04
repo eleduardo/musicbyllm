@@ -2,6 +2,15 @@
 
 LLM-based utilities to configure the Boss Katana Bass 110 amp via MIDI SysEx over USB.
 
+## Repository layout
+
+| Directory | Description |
+|-----------|-------------|
+| `pedal/`  | Python package — Katana Bass 110 CLI and Raspberry Pi pedalboard |
+| `backend/`| Go HTTP API — LLM-driven preset generation |
+| `spa/`    | Svelte SPA — web interface for generating presets |
+| `messages/` | Reverse-engineered MIDI SysEx definitions |
+
 ## Requirements
 
 - Python >= 3.9
@@ -12,6 +21,7 @@ LLM-based utilities to configure the Boss Katana Bass 110 amp via MIDI SysEx ove
 ### macOS
 
 ```bash
+cd pedal
 python3 -m venv .venv
 source .venv/bin/activate
 pip install .
@@ -29,6 +39,7 @@ sudo apt-get install libasound2-dev
 Then create a venv and install:
 
 ```bash
+cd pedal
 python3 -m venv .venv
 source .venv/bin/activate
 pip install .
@@ -63,7 +74,8 @@ The `reset` and `send` commands auto-detect the Katana port. Use `--port` to spe
 ## Development
 
 ```bash
-pip install -e ".[dev]"
+cd pedal
+pip install -e ".[dev,pedalboard]"
 make test
 ```
 
@@ -106,6 +118,7 @@ sudo apt-get install libasound2-dev i2c-tools
 
 # Enable I2C in raspi-config → Interface Options → I2C
 
+cd pedal
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[pedalboard]"
@@ -170,8 +183,8 @@ Description=Katana Bass pedalboard daemon
 After=network.target
 
 [Service]
-ExecStart=/home/pi/musicbyllm/.venv/bin/katana-pedalboard --backend http://<server>:8000
-WorkingDirectory=/home/pi/musicbyllm
+ExecStart=/home/pi/musicbyllm/pedal/.venv/bin/katana-pedalboard --backend http://<server>:8000
+WorkingDirectory=/home/pi/musicbyllm/pedal
 Restart=on-failure
 User=pi
 

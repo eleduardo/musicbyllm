@@ -28,7 +28,11 @@ constraints should be evaluated against this platform:
 
 ## Repository Structure
 
-- `messages/katana/bass110/` — Reverse-engineered MIDI SysEx message definitions for the Katana Bass 110. These `.midi` and `.mmon` files document the protocol including parameter ranges, amp types, EQ, drive, compressor, and FX settings.
-
-
-Documented control categories: amp type/gain/volume, EQ (5-band with frequency selection), drive (13 types across 3 banks), compressor (7 types across 3 banks), FX1 chain, padding, amp shape.
+- `pedal/` — Python package for the Katana Bass 110 CLI and Raspberry Pi pedalboard daemon.
+  - `pedal/src/katana_bass/` — core Python package (MIDI, SysEx builder, presets, pedalboard daemon)
+  - `pedal/tests/` — unit tests (run with `pytest` from `pedal/`)
+  - `pedal/features/` — feature documentation for the Katana Bass 110
+- `backend/` — Go HTTP API. Accepts preset generation requests from the SPA, calls an LLM, stores the result, and serves it to the pedal via `GET /current-song`.
+- `spa/` — Svelte SPA. Single-page form that submits song/artist/bass type to the backend to generate a preset.
+- `messages/katana/bass110/` — Reverse-engineered MIDI SysEx message definitions for the Katana Bass 110.
+- `docs/plans/` — design documents and implementation plans.
