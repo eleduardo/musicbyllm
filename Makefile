@@ -5,7 +5,7 @@ help: ## Show this help
 		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 pedal-test: ## Run pedal Python tests
-	cd pedal && .venv/bin/pytest tests/ -v
+	cd pedal && $(MAKE) test
 
 pedal-check: ## Run pedal lint, typecheck, and tests
 	cd pedal && $(MAKE) check
