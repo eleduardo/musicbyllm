@@ -55,3 +55,29 @@ func TestParseGeneratorResponse_InvalidJSON(t *testing.T) {
 		t.Error("expected error for invalid JSON")
 	}
 }
+
+func TestParseGeneratorResponse_WithCodeFence(t *testing.T) {
+	raw := "```json\n" + `{
+		"preset": {
+			"name": "Test",
+			"amp": {"amp_type": "FLAT", "gain": 50, "volume": 50},
+			"eq": {"bass": 50, "low_mid": 50, "high_mid": 50, "treble": 50, "low_mid_freq": 14, "high_mid_freq": 21},
+			"compressor": {"mode": "COMP", "comp_type": "BOSS_COMP", "sustain": 50, "attack": 50, "tone": 0, "level": 50},
+			"drive": {"drive_type": "BLUES_OD", "amount": 50, "bottom": 50, "tone": 0, "level": 50, "direct_mix": 50},
+			"padding": false,
+			"shape_enabled": false
+		},
+		"summary": "Flat tone"
+	}` + "\n```"
+
+	preset, summary, err := generator.ParseResponse(raw)
+	if err != nil {
+		t.Fatalf("expected no error with code fence, got: %v", err)
+	}
+	if preset.Amp.AmpType != "FLAT" {
+		t.Errorf("expected FLAT, got %s", preset.Amp.AmpType)
+	}
+	if summary != "Flat tone" {
+		t.Errorf("expected 'Flat tone', got %s", summary)
+	}
+}

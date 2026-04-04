@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	"github.com/musicbyllm/backend/types"
 )
@@ -66,9 +67,26 @@ Respond ONLY with the JSON object above. No markdown, no explanation.`,
 		req.Song, req.Artist, req.BassType)
 }
 
+// stripFences removes markdown code fences that LLMs sometimes add despite instructions not to.
+func stripFences(s string) string {
+	s = strings.TrimSpace(s)
+	if strings.HasPrefix(s, "```") {
+		// Remove opening fence line (e.g. "```json" or "```")
+		if idx := strings.Index(s, "\n"); idx != -1 {
+			s = s[idx+1:]
+		}
+		// Remove closing fence
+		if idx := strings.LastIndex(s, "```"); idx != -1 {
+			s = s[:idx]
+		}
+	}
+	return strings.TrimSpace(s)
+}
+
 // ParseResponse parses the raw LLM text response into a Preset and summary.
 // Exported for testing without real API calls.
 func ParseResponse(raw string) (*types.Preset, string, error) {
+	raw = stripFences(raw)
 	var wrapper struct {
 		Preset  *types.Preset `json:"preset"`
 		Summary string        `json:"summary"`
