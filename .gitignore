@@ -40,3 +40,6 @@ build/
 .idea/
 # .vscode/
 .DS_Store
+
+# Git worktrees
+.worktrees/

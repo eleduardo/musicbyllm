@@ -1,40 +1,23 @@
-.PHONY: install install-dev lint format typecheck test test-cov clean help
-
-VENV := musicbyllm
-PYTHON := $(VENV)/bin/python
-PIP := $(VENV)/bin/pip
+.PHONY: pedal-test pedal-check backend-build backend-test spa-dev spa-build help
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-15s\033[0m %s\n", $$1, $$2}'
+		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-install: ## Install package
-	$(PIP) install .
+pedal-test: ## Run pedal Python tests
+	cd pedal && $(MAKE) test
 
-install-dev: ## Install package with dev dependencies
-	$(PIP) install -e ".[dev]"
-	$(PIP) install ruff mypy
+pedal-check: ## Run pedal lint, typecheck, and tests
+	cd pedal && $(MAKE) check
 
-lint: ## Run ruff linter
-	$(VENV)/bin/ruff check src/ tests/
+backend-build: ## Build the Go backend binary
+	cd backend && go build -o bin/backend ./...
 
-format: ## Auto-format code with ruff
-	$(VENV)/bin/ruff format src/ tests/
-	$(VENV)/bin/ruff check --fix src/ tests/
+backend-test: ## Run Go backend tests
+	cd backend && go test ./...
 
-typecheck: ## Run mypy type checking
-	$(VENV)/bin/mypy src/
+spa-dev: ## Start the SPA dev server
+	cd spa && pnpm dev
 
-test: ## Run unit tests
-	$(VENV)/bin/pytest tests/
-
-test-cov: ## Run tests with coverage
-	$(PIP) install pytest-cov
-	$(VENV)/bin/pytest tests/ --cov=katana_bass --cov-report=term-missing
-
-check: lint typecheck test ## Run lint, typecheck, and tests
-
-clean: ## Remove build artifacts
-	rm -rf build/ dist/ *.egg-info src/*.egg-info
-	find . -type d -name __pycache__ -exec rm -rf {} +
-	find . -type f -name '*.pyc' -delete
+spa-build: ## Build the SPA for production
+	cd spa && pnpm build
