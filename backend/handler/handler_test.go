@@ -69,3 +69,15 @@ func TestGeneratePresetBadBody(t *testing.T) {
 		t.Errorf("expected 400, got %d", w.Code)
 	}
 }
+
+func TestGeneratePresetNilGenerator(t *testing.T) {
+	h := handler.New(store.New(""), nil)
+	body := `{"song":"Hysteria","artist":"Muse","bass_type":"active"}`
+	req := httptest.NewRequest(http.MethodPost, "/presets", bytes.NewBufferString(body))
+	w := httptest.NewRecorder()
+	h.GeneratePreset(w, req)
+
+	if w.Code != http.StatusInternalServerError {
+		t.Errorf("expected 500, got %d", w.Code)
+	}
+}

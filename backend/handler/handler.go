@@ -46,6 +46,10 @@ func (h *Handler) GeneratePreset(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "song and artist are required", http.StatusBadRequest)
 		return
 	}
+	if h.gen == nil {
+		http.Error(w, "generator not configured", http.StatusInternalServerError)
+		return
+	}
 
 	preset, summary, err := h.gen.Generate(context.Background(), req)
 	if err != nil {
