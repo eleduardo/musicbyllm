@@ -1,198 +1,146 @@
 # musicbyllm
 
-LLM-based utilities to configure the Boss Katana Bass 110 amp via MIDI SysEx over USB.
+LLM-based utilities to configure the Boss Katana Bass 110 amp via MIDI. You describe a song and artist, and the system generates a bass tone preset and programs the amplifier over USB.
+
+## How it works
+
+1. **SPA** — A web form where you enter a song, artist, and bass type.
+2. **Backend** — A Go API that takes the request, calls Claude to generate a Katana Bass 110 preset (amp model, drive, EQ, effects), stores it, and exposes it at `GET /current-song`.
+3. **Pedal** — A Python package that reads the preset from the backend and sends it to the amp via MIDI SysEx over USB. On a Raspberry Pi Zero 2W, a daemon drives a physical pedalboard with an OLED display and footswitches for navigating and saving presets.
+
+```
+[Browser SPA] → POST /presets → [Go Backend + Claude API]
+                                        ↓ GET /current-song
+                               [Raspberry Pi pedalboard daemon]
+                                        ↓ USB MIDI SysEx
+                               [Boss Katana Bass 110]
+```
 
 ## Repository layout
 
 | Directory | Description |
 |-----------|-------------|
-| `pedal/`  | Python package — Katana Bass 110 CLI and Raspberry Pi pedalboard |
-| `backend/`| Go HTTP API — LLM-driven preset generation |
-| `spa/`    | Svelte SPA — web interface for generating presets |
-| `messages/` | Reverse-engineered MIDI SysEx definitions |
+| `pedal/`  | Python package — Katana Bass 110 CLI and Raspberry Pi pedalboard daemon |
+| `backend/`| Go HTTP API — LLM-driven preset generation via Claude |
+| `spa/`    | Svelte SPA — web form for generating presets |
+| `messages/` | Reverse-engineered MIDI SysEx definitions for the Katana Bass 110 |
+| `docs/plans/` | Design documents and implementation plans |
 
-## Requirements
+---
 
-- Python >= 3.9
-- Boss Katana Bass 110 connected via USB
+## Local setup
 
-## Installation
+Each component runs independently. For the full local loop you need all three running at the same time.
 
-### macOS
+### Prerequisites
+
+| Tool | Version |
+|------|---------|
+| Python | >= 3.9 |
+| Go | >= 1.21 |
+| Node.js / pnpm | Node 18+, pnpm 8+ |
+
+You also need an **Anthropic API key** for the backend to call Claude.
+
+---
+
+### 1. Backend (Go API)
+
+```bash
+cd backend
+export ANTHROPIC_API_KEY=sk-ant-...   # required for preset generation
+go run ./...
+```
+
+The server starts on `http://localhost:8080`.
+
+Environment variables:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `ANTHROPIC_API_KEY` | — | Required. Anthropic API key |
+| `BACKEND_PORT` | `8080` | Port to listen on |
+| `CORS_ORIGIN` | `*` | Allowed CORS origin |
+| `PRESET_FILE` | _(none)_ | Path to persist the current preset as JSON |
+
+See [`backend/README.md`](backend/README.md) for full details.
+
+---
+
+### 2. SPA (Svelte web form)
+
+```bash
+cd spa
+pnpm install
+pnpm dev
+```
+
+The dev server starts on `http://localhost:5173`. It proxies API calls to the backend at `http://localhost:8080` (see `vite.config.ts`).
+
+See [`spa/README.md`](spa/README.md) for full details.
+
+---
+
+### 3. Pedal (Python CLI / pedalboard daemon)
+
+#### macOS
 
 ```bash
 cd pedal
 python3 -m venv .venv
 source .venv/bin/activate
-pip install .
+pip install -e ".[dev]"
 ```
 
-### Raspberry Pi / Linux
-
-Install the ALSA development headers (required to build `python-rtmidi`):
+#### Raspberry Pi / Linux
 
 ```bash
-sudo apt-get update
-sudo apt-get install libasound2-dev
-```
-
-Then create a venv and install:
-
-```bash
+sudo apt-get update && sudo apt-get install libasound2-dev
 cd pedal
 python3 -m venv .venv
 source .venv/bin/activate
-pip install .
+pip install -e ".[dev,pedalboard]"
+sudo usermod -aG audio "$USER"   # USB MIDI without root; log out and back in
 ```
 
-To access USB MIDI devices without root, add your user to the `audio` group:
-
-```bash
-sudo usermod -aG audio "$USER"
-```
-
-Log out and back in for the group change to take effect.
-
-## Usage
+**CLI usage:**
 
 ```bash
 # List available MIDI output ports
 katana-bass ports
 
-# Show connected Katana device and port info
+# Show connected Katana device info
 katana-bass connect_details
-
-# Send a factory reset to the amp
-katana-bass reset
 
 # Send a preset JSON file to the amp
 katana-bass send preset.json
+
+# Factory reset the amp
+katana-bass reset
 ```
 
-The `reset` and `send` commands auto-detect the Katana port. Use `--port` to specify a port name manually.
+See [`pedal/README.md`](pedal/README.md) for the full CLI reference, pedalboard daemon setup, and GPIO wiring.
 
-## Development
+---
+
+## Running tests
 
 ```bash
-cd pedal
-pip install -e ".[dev,pedalboard]"
-make test
+# All components from the repo root
+make pedal-test
+make backend-test
+
+# Or per-component
+cd pedal && make test
+cd backend && go test ./...
 ```
 
 ---
 
-## Pedalboard (Raspberry Pi Zero 2W)
+## Deployment — Raspberry Pi pedalboard
 
-The `katana-pedalboard` daemon turns a Raspberry Pi Zero 2W into a dedicated
-floor controller for the Katana Bass 110. It drives a 128×64 OLED display and
-5 footswitches, and optionally syncs presets from a backend server.
-
-### Hardware
-
-| Component | Part |
-|---|---|
-| Compute | Raspberry Pi Zero 2W |
-| Display | SSD1306 128×64 OLED (I2C) |
-| Footswitches | 5× momentary normally-open switches |
-| USB | Micro-USB OTG adapter (Pi USB → Katana) |
-| Power | 5V/2.5A USB supply via Pi PWR IN |
-
-**GPIO wiring (BCM numbering):**
-
-```
-GPIO 2 (SDA) → OLED SDA          GPIO 17 → MODE switch → GND
-GPIO 3 (SCL) → OLED SCL          GPIO 27 → BANK UP    → GND
-3.3V         → OLED VCC           GPIO 22 → BANK DOWN  → GND
-GND          → OLED GND           GPIO 10 → PRESET UP  → GND
-                                  GPIO  9 → PRESET DOWN → GND
-```
-
-All switches use the Pi's internal pull-ups (no external resistors needed).
-See `docs/plans/2026-02-22-pedalboard-hardware-design.md` for the full schematic.
-
-### Installation on the Pi
-
-```bash
-sudo apt-get update
-sudo apt-get install libasound2-dev i2c-tools
-
-# Enable I2C in raspi-config → Interface Options → I2C
-
-cd pedal
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[pedalboard]"
-pip install RPi.GPIO        # not on PyPI for non-Pi platforms
-sudo usermod -aG audio "$USER"
-```
-
-Log out and back in after the group change.
-
-### Running
-
-```bash
-katana-pedalboard --backend http://<server>:8000
-```
-
-Options:
-
-| Flag | Default | Description |
-|---|---|---|
-| `--backend URL` | `http://localhost:8000` | Backend server base URL |
-| `--store PATH` | `~/.katana/presets.json` | Local preset store location |
-
-Press **Ctrl-C** to stop.
-
-### Preset layout
-
-The pedal stores 50 slots arranged as **10 banks × 5 slots** (B01·1 – B10·5).
-Each slot holds one song name and its full amp configuration.
-
-### Modes
-
-**PRESET mode** (default on power-on)
-
-| Button | Action |
-|---|---|
-| BANK UP / DOWN | Page through banks 1–10 (position kept) |
-| PRESET UP / DOWN | Step through all 50 slots sequentially, wrapping |
-| MODE (short press) | Enter LISTEN mode |
-
-Navigating to a slot immediately applies its preset to the amp.
-Empty slots leave the amp unchanged.
-
-**LISTEN mode** (activated by short-pressing MODE)
-
-| Button | Action |
-|---|---|
-| BANK UP / DOWN | Move save cursor (no amp change) |
-| PRESET UP / DOWN | Move save cursor (no amp change) |
-| MODE (short press) | Return to PRESET mode; apply cursor slot |
-| MODE (hold ≥ 1 s) | Save current backend song to cursor slot |
-
-The pedal polls the backend every 5 seconds. When the active song changes,
-the amp is configured automatically. The bank/slot indicator shows the
-**save cursor** — navigate it to choose where to save the current song.
-
-### Auto-start on boot
-
-```bash
-# /etc/systemd/system/katana-pedalboard.service
-[Unit]
-Description=Katana Bass pedalboard daemon
-After=network.target
-
-[Service]
-ExecStart=/home/pi/musicbyllm/pedal/.venv/bin/katana-pedalboard --backend http://<server>:8000
-WorkingDirectory=/home/pi/musicbyllm/pedal
-Restart=on-failure
-User=pi
-
-[Install]
-WantedBy=multi-user.target
-```
-
-```bash
-sudo systemctl enable katana-pedalboard
-sudo systemctl start katana-pedalboard
-```
+See [`pedal/README.md`](pedal/README.md) for:
+- Hardware bill of materials and GPIO wiring
+- Installation on Raspberry Pi OS
+- `systemd` service for auto-start on boot
+- Preset bank layout and footswitch mode reference

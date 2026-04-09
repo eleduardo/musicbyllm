@@ -1,42 +1,35 @@
-# sv
+# spa
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Svelte SPA. A single-page web form that submits a song, artist, and bass type to the backend to generate a Katana Bass 110 preset.
 
-## Creating a project
+## Local setup
 
-If you're seeing this, you've probably already done this step. Congrats!
+Requires Node.js 18+ and pnpm.
 
-```sh
-# create a new project
-npx sv create my-app
+```bash
+cd spa
+pnpm install
+pnpm dev
 ```
 
-To recreate this project with the same configuration:
+Dev server starts at `http://localhost:5173`. API calls are proxied to the backend at `http://localhost:8080` — make sure the backend is running.
 
-```sh
-# recreate this project
-pnpm dlx sv@0.13.0 create --template minimal --types ts --install pnpm spa
+## Environment
+
+By default the SPA targets `http://localhost:8080` via the Vite dev proxy (`vite.config.ts`). For production builds, set the `VITE_API_BASE` environment variable to point at your deployed backend:
+
+```bash
+VITE_API_BASE=https://api.example.com pnpm build
 ```
 
-## Developing
+## Build
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+```bash
+pnpm build      # outputs to dist/
+pnpm preview    # preview the production build locally
 ```
 
-## Building
+## Stack
 
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- [SvelteKit](https://kit.svelte.dev/) with TypeScript
+- Vite for bundling and dev proxy
