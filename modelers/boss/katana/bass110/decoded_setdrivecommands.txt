@@ -1,0 +1,91 @@
+=== setdrivecommands.midi
+# Setting Green bank
+   0    DT1 60000033 SelColorSw.drive-select-watcher = 0
+# Setting Red Bank
+   1    DT1 60000033 SelColorSw.drive-select-watcher = 1
+# Setting Yellow Bank
+   2    DT1 60000033 SelColorSw.drive-select-watcher = 2
+# Blues OD
+   3    DT1 60000100 Drive(1).drive-type = 0 (BLUES OD)
+# Natural
+   4    DT1 60000100 Drive(1).drive-type = 1 (NATURAL)
+# Guv
+   5    DT1 60000100 Drive(1).drive-type = 2 (GUV DS)
+# MetalZone
+   6    DT1 60000100 Drive(1).drive-type = 3 (METAL ZONE)
+# MuffFuzz
+   7    DT1 60000100 Drive(1).drive-type = 4 (MUFF FUZZ)
+# Booster
+   8    DT1 60000100 Drive(1).drive-type = 5 (BOOSTER)
+# Overdrive
+   9    DT1 60000100 Drive(1).drive-type = 6 (BASS OD)
+# Distortion
+  10    DT1 60000100 Drive(1).drive-type = 7 (BASS DS)
+# Bass MT
+  11    DT1 60000100 Drive(1).drive-type = 8 (BASS MT)
+# Bass Fuzz
+  12    DT1 60000100 Drive(1).drive-type = 9 (BASS FUZZ)
+# HiBand DRV
+  13    DT1 60000100 Drive(1).drive-type = 10 (HIBAND DRV)
+# Bass DRV
+  14    DT1 60000100 Drive(1).drive-type = 11 (BASS DRV)
+# Bass DI
+  15    DT1 60000100 Drive(1).drive-type = 12 (BASS DI)
+# Set drive amount to 1
+  16    DT1 60000101 Drive(1).drive-drive = 1
+# Set drive amount to 25
+  17    DT1 60000101 Drive(1).drive-drive = 25
+# Set drive amount to 50
+  18    DT1 60000101 Drive(1).drive-drive = 50
+# Set drive amount to 75
+  19    DT1 60000101 Drive(1).drive-drive = 75
+# Set drive amount to 100
+  20    DT1 60000101 Drive(1).drive-drive = 100
+# Set bottom amount to 1
+  21    DT1 60000102 Drive(1).drive-bottom = 1  !!BAD CHECKSUM
+# Set bottom amount to 10
+  22    DT1 60000102 Drive(1).drive-bottom = 10  !!BAD CHECKSUM
+# Set bottom amount to 25
+  23    DT1 60000102 Drive(1).drive-bottom = 25
+# Set bottom amount to 50
+  24    DT1 60000102 Drive(1).drive-bottom = 50
+# Set bottom amount to 75
+  25    DT1 60000102 Drive(1).drive-bottom = 75
+# Set bottom amount to 100
+  26    DT1 60000102 Drive(1).drive-bottom = 100
+# drive tone to -50
+  27    DT1 60000103 Drive(1).drive-tone = -50
+# drive tone to -40
+  28    DT1 60000103 Drive(1).drive-tone = -40
+# drive tone to 0
+  29    DT1 60000103 Drive(1).drive-tone = 0
+# drive tone to 10
+  30    DT1 60000103 Drive(1).drive-tone = 10
+# drive tone to 25
+  31    DT1 60000103 Drive(1).drive-tone = 25
+# drive tone to 50
+  32    DT1 60000103 Drive(1).drive-tone = 50
+# drive effect level to 0
+  33    DT1 60000104 Drive(1).drive-effect-level = 0
+# drive effect level to 10
+  34    DT1 60000104 Drive(1).drive-effect-level = 10
+# drive effect level to 25
+  35    DT1 60000104 Drive(1).drive-effect-level = 25
+# drive effect level to 50
+  36    DT1 60000104 Drive(1).drive-effect-level = 50
+# drive effect level to 75
+  37    DT1 60000104 Drive(1).drive-effect-level = 75
+# drive effect level to 100
+  38    DT1 60000104 Drive(1).drive-effect-level = 100
+# direct mix to 0
+  39    DT1 60000105 Drive(1).drive-direct-mix = 0
+# direct mix to 10
+  40    DT1 60000105 Drive(1).drive-direct-mix = 10
+# direct mix to 25
+  41    DT1 60000105 Drive(1).drive-direct-mix = 25
+# direct mix to 50
+  42    DT1 60000105 Drive(1).drive-direct-mix = 50
+# direct mix to 75
+  43    DT1 60000105 Drive(1).drive-direct-mix = 75
+# direct mix to 100
+  44    DT1 60000105 Drive(1).drive-direct-mix = 100

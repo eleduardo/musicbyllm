@@ -1,0 +1,9 @@
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Comp model=MM_AppNullModel_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Comp model=MM_AppNullModel_Mono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02

@@ -1,146 +1,39 @@
 # musicbyllm
 
-LLM-based utilities to configure the Boss Katana Bass 110 amp via MIDI. You describe a song and artist, and the system generates a bass tone preset and programs the amplifier over USB.
+Drive bass amp modelers from a prompt and a set list.
 
-## How it works
+You describe a tone ("Flea, *Give It Away*, slap, scooped"). An AI turns that description into a preset written for **one specific device**, and a small per-device driver sends it to the amp over USB-MIDI. A tablet app holds an unlimited preset library and set lists, so even an amp with few onboard slots (the Katana-Bass 110 has 7) can play a whole gig.
 
-1. **SPA** — A web form where you enter a song, artist, and bass type.
-2. **Backend** — A Go API that takes the request, calls Claude to generate a Katana Bass 110 preset (amp model, drive, EQ, effects), stores it, and exposes it at `GET /current-song`.
-3. **Pedal** — A Python package that reads the preset from the backend and sends it to the amp via MIDI SysEx over USB. On a Raspberry Pi Zero 2W, a daemon drives a physical pedalboard with an OLED display and footswitches for navigating and saving presets.
+## Status
 
-```
-[Browser SPA] → POST /presets → [Go Backend + Claude API]
-                                        ↓ GET /current-song
-                               [Raspberry Pi pedalboard daemon]
-                                        ↓ USB MIDI SysEx
-                               [Boss Katana Bass 110]
-```
+The project is being restarted. The earlier Raspberry Pi pedalboard, the Go backend and the Svelte SPA are retired; they are still in git history. What remains is the foundation: **reverse-engineered protocol specs plus reference drivers** for each supported modeler.
 
-## Repository layout
+## Supported modelers
 
-| Directory | Description |
-|-----------|-------------|
-| `pedal/`  | Python package — Katana Bass 110 CLI and Raspberry Pi pedalboard daemon |
-| `backend/`| Go HTTP API — LLM-driven preset generation via Claude |
-| `spa/`    | Svelte SPA — web form for generating presets |
-| `messages/` | Reverse-engineered MIDI SysEx definitions for the Katana Bass 110 |
-| `docs/plans/` | Design documents and implementation plans |
+| Device | Folder | Protocol |
+|---|---|---|
+| Boss Katana-Bass 110 (and 210) | [`modelers/boss/katana/bass110/`](modelers/boss/katana/bass110/) | Roland DT1/RQ1 SysEx, fixed address map |
+| Line 6 POD Express Bass | [`modelers/line6/podexpress/bass/`](modelers/line6/podexpress/bass/) | Line 6 "Parker" SysEx, 7-bit packed record stream |
 
----
+Each modeler folder contains:
 
-## Local setup
-
-Each component runs independently. For the full local loop you need all three running at the same time.
-
-### Prerequisites
-
-| Tool | Version |
-|------|---------|
-| Python | >= 3.9 |
-| Go | >= 1.21 |
-| Node.js / pnpm | Node 18+, pnpm 8+ |
-
-You also need an **Anthropic API key** for the backend to call Claude.
-
----
-
-### 1. Backend (Go API)
+- **`*ProtocolDefinition.md`**: the spec and source of truth. It is layered L0 (transport) to L5 (session), with confidence tags, test vectors and open questions.
+- **Reference driver** (`katana.py`, `podx.py`): codec, capture decoder, live client (`python-rtmidi`), and `selftest`.
+- **Catalog** (`addresses.json`, `symbols.json`): machine-readable parameter or symbol map.
+- **`decoded_*.txt`**: readable transcripts of the captures.
+- **`captures/`**: raw captures (MIDI Monitor `.mmon`, annotated hex `.midi`), where available.
 
 ```bash
-cd backend
-export ANTHROPIC_API_KEY=sk-ant-...   # required for preset generation
-go run ./...
+cd modelers/boss/katana/bass110 && python3 katana.py selftest
+python3 katana.py decode captures/setEQ.midi
 ```
 
-The server starts on `http://localhost:8080`.
+## Direction
 
-Environment variables:
+- **No common parameter model.** Devices differ too much. Each device gets its own preset format, true to its spec. What's shared is the **driver interface** (connect, apply preset, select slot, read state, notifications) and the **tone description**: the prompt is the portable part, and presets are regenerated for each device.
+- **AI when writing presets, plain code when playing them.** A skill for each device (spec + catalog + tone guidance) produces presets, which are validated against the catalog before saving. Live switching from the set list uses only the deterministic driver.
+- **App first, no custom hardware.** An iPad or Android app talks to the amp over USB-C (both are USB-MIDI class compliant). A Bluetooth MIDI footswitch handles hands-free switching.
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `ANTHROPIC_API_KEY` | — | Required. Anthropic API key |
-| `BACKEND_PORT` | `8080` | Port to listen on |
-| `CORS_ORIGIN` | `*` | Allowed CORS origin |
-| `PRESET_FILE` | _(none)_ | Path to persist the current preset as JSON |
+## License
 
-See [`backend/README.md`](backend/README.md) for full details.
-
----
-
-### 2. SPA (Svelte web form)
-
-```bash
-cd spa
-pnpm install
-pnpm dev
-```
-
-The dev server starts on `http://localhost:5173`. It proxies API calls to the backend at `http://localhost:8080` (see `vite.config.ts`).
-
-See [`spa/README.md`](spa/README.md) for full details.
-
----
-
-### 3. Pedal (Python CLI / pedalboard daemon)
-
-#### macOS
-
-```bash
-cd pedal
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-```
-
-#### Raspberry Pi / Linux
-
-```bash
-sudo apt-get update && sudo apt-get install libasound2-dev
-cd pedal
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev,pedalboard]"
-sudo usermod -aG audio "$USER"   # USB MIDI without root; log out and back in
-```
-
-**CLI usage:**
-
-```bash
-# List available MIDI output ports
-katana-bass ports
-
-# Show connected Katana device info
-katana-bass connect_details
-
-# Send a preset JSON file to the amp
-katana-bass send preset.json
-
-# Factory reset the amp
-katana-bass reset
-```
-
-See [`pedal/README.md`](pedal/README.md) for the full CLI reference, pedalboard daemon setup, and GPIO wiring.
-
----
-
-## Running tests
-
-```bash
-# All components from the repo root
-make pedal-test
-make backend-test
-
-# Or per-component
-cd pedal && make test
-cd backend && go test ./...
-```
-
----
-
-## Deployment — Raspberry Pi pedalboard
-
-See [`pedal/README.md`](pedal/README.md) for:
-- Hardware bill of materials and GPIO wiring
-- Installation on Raspberry Pi OS
-- `systemd` service for auto-start on boot
-- Preset bank layout and footswitch mode reference
+See [LICENSE](LICENSE).

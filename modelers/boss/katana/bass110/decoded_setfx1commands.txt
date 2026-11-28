@@ -1,0 +1,7 @@
+=== setfx1commands.midi
+# Select green bank for FX1
+   0    DT1 6000003D SelColorSw.fx1-select-watcher = 0
+# Select red bank for FX1
+   1    DT1 6000003D SelColorSw.fx1-select-watcher = 1
+# Select yellow bank for FX1
+   2    DT1 6000003D SelColorSw.fx1-select-watcher = 2

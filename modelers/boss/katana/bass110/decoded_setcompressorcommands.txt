@@ -1,0 +1,147 @@
+=== setcompressorcommands.midi
+# Move compressor knob to 0
+   0    DT1 7F010110 PanelKnob.COMP = 1
+   1    DT1 60000030 SelColorSw.comp-limiter-sw = 1
+# Move compressor knob to 1
+   2    DT1 7F010110 PanelKnob.COMP = 2
+   3    DT1 60000052 CompLimiter(1).comp-sustain = 21
+# Move compressor knob to 10
+   4    DT1 7F010110 PanelKnob.COMP = 11
+   5    DT1 60000052 CompLimiter(1).comp-sustain = 28
+# Move compressor knob to 50
+   6    DT1 7F010110 PanelKnob.COMP = 51
+   7    DT1 60000052 CompLimiter(1).comp-sustain = 60
+# Move compressor knob to 75
+   8    DT1 7F010110 PanelKnob.COMP = 76
+   9    DT1 60000052 CompLimiter(1).comp-sustain = 80
+# Switch Compressor FX type to red bank
+  10    DT1 60000031 SelColorSw.comp-limiter-select-watcher = 1
+# Switch Compressor FX type to yellow bank
+  11    DT1 60000031 SelColorSw.comp-limiter-select-watcher = 2
+# Switch Compressor FX type to green bank
+  12    DT1 60000031 SelColorSw.comp-limiter-select-watcher = 0
+# Move compressor knob to 0
+  13    DT1 7F010110 PanelKnob.COMP = 1
+  14    DT1 60000030 SelColorSw.comp-limiter-sw = 1
+# Move compressor knob to 1
+  15    DT1 7F010110 PanelKnob.COMP = 2
+# Move compressor knob to 10
+  16    DT1 7F010110 PanelKnob.COMP = 11
+  17    DT1 60000069 CompLimiter(2).limiter-ratio = 2
+# Move compressor knob to 75
+  18    DT1 7F010110 PanelKnob.COMP = 76
+  19    DT1 60000069 CompLimiter(2).limiter-ratio = 13
+# Move compressor knob to 0
+  20    DT1 7F010110 PanelKnob.COMP = 1
+  21    DT1 60000030 SelColorSw.comp-limiter-sw = 1
+# Move compressor knob to 10
+  22    DT1 7F010110 PanelKnob.COMP = 11
+  23    DT1 60000079 CompLimiter(3).limiter-ratio = 2
+# Move compressor knob to 75
+  24    DT1 7F010110 PanelKnob.COMP = 76
+  25    DT1 60000079 CompLimiter(3).limiter-ratio = 13
+# Set sustain to 1
+  26    DT1 60000052 CompLimiter(1).comp-sustain = 1
+# Set sustain to 10
+  27    DT1 60000052 CompLimiter(1).comp-sustain = 10
+# Set sustain to 20
+  28    DT1 60000052 CompLimiter(1).comp-sustain = 20
+# Set sustain to 30
+  29    DT1 60000052 CompLimiter(1).comp-sustain = 30
+# Set sustain to 50
+  30    DT1 60000052 CompLimiter(1).comp-sustain = 50
+# Set sustain to 75
+  31    DT1 60000052 CompLimiter(1).comp-sustain = 75
+# Set sustain to 100
+  32    DT1 60000052 CompLimiter(1).comp-sustain = 100
+# Set Attack to 1
+  33    DT1 60000053 CompLimiter(1).comp-attack = 1
+# Set Attack to 10
+  34    DT1 60000053 CompLimiter(1).comp-attack = 10
+# Set Attack to 20
+  35    DT1 60000053 CompLimiter(1).comp-attack = 20
+# Set Attack to 30
+  36    DT1 60000053 CompLimiter(1).comp-attack = 30
+# Set Attack to 50
+  37    DT1 60000053 CompLimiter(1).comp-attack = 50
+# Set Attack to 75
+  38    DT1 60000053 CompLimiter(1).comp-attack = 75
+# Set Attack to 100
+  39    DT1 60000053 CompLimiter(1).comp-attack = 100
+# Set Tone -50
+  40    DT1 60000054 CompLimiter(1).comp-tone = -50
+# Set Tone -40
+  41    DT1 60000054 CompLimiter(1).comp-tone = -40
+# Set Tone -10
+  42    DT1 60000054 CompLimiter(1).comp-tone = -10
+# Set Tone 0
+  43    DT1 60000054 CompLimiter(1).comp-tone = 0
+# Set Tone 10
+  44    DT1 60000054 CompLimiter(1).comp-tone = 10
+# Set Tone 25
+  45    DT1 60000054 CompLimiter(1).comp-tone = 25
+# Set Tone 50
+  46    DT1 60000054 CompLimiter(1).comp-tone = 50
+# Set Level 0
+  47    DT1 60000055 CompLimiter(1).comp-level = 0
+# Set Level 25
+  48    DT1 60000055 CompLimiter(1).comp-level = 25
+# Set Level 50
+  49    DT1 60000055 CompLimiter(1).comp-level = 50
+# Set Level 75
+  50    DT1 60000055 CompLimiter(1).comp-level = 75
+# Set Level 100
+  51    DT1 60000055 CompLimiter(1).comp-level = 100
+# Set compressor Green bank mode to COMP mode
+  52    DT1 60000050 CompLimiter(1).comp-limiter-sel = 0 (COMP)
+  53 -> DT1 60000050 CompLimiter(1).comp-limiter-sel = 1 (LIMITER)
+# Set compressor Green Bank type to BOOS COMP
+  54 -> DT1 60000051 CompLimiter(1).comp-type = 0 (BOSS COMP)
+# Set Compressor Green Bank type to HI-BAND
+  55 -> DT1 60000051 CompLimiter(1).comp-type = 1 (HI-BAND)
+# Set Compressor Green Bank type to LIGHT
+  56 -> DT1 60000051 CompLimiter(1).comp-type = 2 (LIGHT)
+# Set Compressor Green Bank type to Digital COMP
+  57 -> DT1 60000051 CompLimiter(1).comp-type = 3 (D-COMP)
+# Set Compressor Green Bank type to Orange
+  58 -> DT1 60000051 CompLimiter(1).comp-type = 4 (ORANGE)
+# Set Compressor Green Bank type to FAT
+  59 -> DT1 60000051 CompLimiter(1).comp-type = 5 (FAT)
+# Set Compressor Green Bank type to Mild
+  60 -> DT1 60000051 CompLimiter(1).comp-type = 6 (MILD)
+# Set compressor RED bank mode to COMP
+  61 -> DT1 60000060 CompLimiter(2).comp-limiter-sel = 0 (COMP)
+# Set compressor RED bank mode to LIMITER
+  62 -> DT1 60000060 CompLimiter(2).comp-limiter-sel = 1 (LIMITER)
+# Set Compressor RED Bank type to BOSS COMP
+  63 -> DT1 60000061 CompLimiter(2).comp-type = 0 (BOSS COMP)
+# Set Compressor RED Bank type to HI-BAND
+  64 -> DT1 60000061 CompLimiter(2).comp-type = 1 (HI-BAND)
+# Set Compressor RED Bank type to LIGHT
+  65 -> DT1 60000061 CompLimiter(2).comp-type = 2 (LIGHT)
+# Set Compressor RED Bank type to DIGITAL COMP
+  66 -> DT1 60000061 CompLimiter(2).comp-type = 3 (D-COMP)
+# Set Compressor RED Bank type to ORANGE
+  67 -> DT1 60000061 CompLimiter(2).comp-type = 4 (ORANGE)
+# Set Compressor RED Bank type to FAT
+  68 -> DT1 60000061 CompLimiter(2).comp-type = 5 (FAT)
+# Set Compressor RED Bank type to MILD
+  69 -> DT1 60000061 CompLimiter(2).comp-type = 6 (MILD)
+# Set compressor YELLOW bank mode to COMP
+  70 -> DT1 60000070 CompLimiter(3).comp-limiter-sel = 0 (COMP)
+# Set compressor YELLOW bank mode to LIMITER
+  71 -> DT1 60000070 CompLimiter(3).comp-limiter-sel = 1 (LIMITER)
+# Set Compressor YELLOW Bank type to BOSS COMP
+  72 -> DT1 60000071 CompLimiter(3).comp-type = 0 (BOSS COMP)
+# Set Compressor YELLOW Bank type to HI-BAND
+  73 -> DT1 60000071 CompLimiter(3).comp-type = 1 (HI-BAND)
+# Set Compressor YELLOW Bank type to LIGHT
+  74 -> DT1 60000071 CompLimiter(3).comp-type = 2 (LIGHT)
+# Set Compressor YELLOW Bank type to DIGITAL COMP
+  75 -> DT1 60000071 CompLimiter(3).comp-type = 3 (D-COMP)
+# Set Compressor YELLOW Bank type to ORANGE
+  76 -> DT1 60000071 CompLimiter(3).comp-type = 4 (ORANGE)
+# Set Compressor YELLOW Bank type to FAT
+  77 -> DT1 60000071 CompLimiter(3).comp-type = 5 (FAT)
+# Set Compressor YELLOW Bank type to MILD
+  78 -> DT1 60000071 CompLimiter(3).comp-type = 6 (MILD)

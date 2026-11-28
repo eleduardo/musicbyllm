@@ -1,0 +1,19 @@
+=== setamptype.midi
+# Set Amp type to "Vintange"
+   0    DT1 7F010112 PanelKnob.TYPE = 0 (VINTAGE)
+   1    DT1 6000003B SelColorSw.panel-effects-tweeter = 0
+# Set Amp type to "Flat"
+   2    DT1 7F010112 PanelKnob.TYPE = 1 (FLAT)
+   3    DT1 6000003B SelColorSw.panel-effects-tweeter = 0
+# Set Amp type to Modern
+   4    DT1 7F010112 PanelKnob.TYPE = 2 (MODERN)
+   5    DT1 6000003B SelColorSw.panel-effects-tweeter = 0
+# Set Ampt type to Vintage
+   6    DT1 7F010112 PanelKnob.TYPE = 0 (VINTAGE)
+   7    DT1 6000003B SelColorSw.panel-effects-tweeter = 0
+# Set Amp type to "Flat"
+   8    DT1 7F010112 PanelKnob.TYPE = 1 (FLAT)
+   9    DT1 6000003B SelColorSw.panel-effects-tweeter = 0
+# Set Amp type to Modern
+  10    DT1 7F010112 PanelKnob.TYPE = 2 (MODERN)
+  11    DT1 6000003B SelColorSw.panel-effects-tweeter = 0

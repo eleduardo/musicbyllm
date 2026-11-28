@@ -1,0 +1,17 @@
+=== setampvolume.midi
+# Set amp volume to 0
+   0    DT1 7F010114 PanelKnob.VOLUME = 0
+# Set amp volume to 10
+   1    DT1 7F010114 PanelKnob.VOLUME = 10
+# Set amp volume to 20
+   2    DT1 7F010114 PanelKnob.VOLUME = 20
+# Set amp volume to 30
+   3    DT1 7F010114 PanelKnob.VOLUME = 30
+# Set amp volume to 50
+   4    DT1 7F010114 PanelKnob.VOLUME = 50
+# Set amp volume to 75
+   5    DT1 7F010114 PanelKnob.VOLUME = 75
+# Set amp volume to 100
+   6    DT1 7F010114 PanelKnob.VOLUME = 100
+# Set amp volume to 25
+   7    DT1 7F010114 PanelKnob.VOLUME = 25

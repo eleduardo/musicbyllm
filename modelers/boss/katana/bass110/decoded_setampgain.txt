@@ -1,0 +1,31 @@
+=== setampgain.midi
+# Set Amp gain to 1
+   0    DT1 7F010113 PanelKnob.GAIN = 1
+# Set Amp gain to 2
+   1    DT1 7F010113 PanelKnob.GAIN = 2
+# Set Amp gain to 3
+   2    DT1 7F010113 PanelKnob.GAIN = 3
+# Set Amp gain to 4
+   3    DT1 7F010113 PanelKnob.GAIN = 4
+# Set Amp gain to 5
+   4    DT1 7F010113 PanelKnob.GAIN = 5
+# Set Amp gain to 6
+   5    DT1 7F010113 PanelKnob.GAIN = 6
+# Set Amp gain to 7
+   6    DT1 7F010113 PanelKnob.GAIN = 7
+# Set Amp gain to 8
+   7    DT1 7F010113 PanelKnob.GAIN = 8
+# Set Amp gain to 10
+   8    DT1 7F010113 PanelKnob.GAIN = 10
+# Set Amp gain to 50
+   9    DT1 7F010113 PanelKnob.GAIN = 50
+# Set Amp gain to 74
+  10    DT1 7F010113 PanelKnob.GAIN = 75
+# Set Amp gain to 90
+  11    DT1 7F010113 PanelKnob.GAIN = 90
+# Set Amp gain to 100
+  12    DT1 7F010113 PanelKnob.GAIN = 100
+# Set Amp gain to 100
+  13    DT1 7F010113 PanelKnob.GAIN = 100
+# Set Amp gain to 20
+  14    DT1 7F010113 PanelKnob.GAIN = 20

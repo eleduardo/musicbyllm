@@ -1,0 +1,14 @@
+=== setampothercommands.midi
+# Turn on amp padding
+   0 -> DT1 60000034 SelColorSw.panel-amp-pad = 1
+   1 -> DT1 60000034 SelColorSw.panel-amp-pad = 0
+# Turn on Amp shape to green
+   2 -> DT1 60000035 SelColorSw.panel-amp-shape-sw = 1
+   3 -> DT1 60000036 SelColorSw.panel-amp-shape = 0
+# Turn Amp shape to red
+   4 -> DT1 60000036 SelColorSw.panel-amp-shape = 1
+# Turn Amp shape to yellow
+   5 -> DT1 60000036 SelColorSw.panel-amp-shape = 2
+# Turn off Amp shape
+   6 -> DT1 60000035 SelColorSw.panel-amp-shape-sw = 0
+   7 -> DT1 60000036 SelColorSw.panel-amp-shape = 3

@@ -1,0 +1,59 @@
+=== setEQ.midi
+# Set bass knob to 0
+   0    DT1 7F010116 PanelKnob.BASS = 0
+# Set bass knob to 10
+   1    DT1 7F010116 PanelKnob.BASS = 10
+# Set bass knob to 25
+   2    DT1 7F010116 PanelKnob.BASS = 25
+# Set bass knob to 75
+   3    DT1 7F010116 PanelKnob.BASS = 75
+# Set bass knob to 100
+   4    DT1 7F010116 PanelKnob.BASS = 100
+# Set low mid knob to 0
+   5    DT1 7F010117 PanelKnob.LOWMID = 0
+# Set low mid knob to 10
+   6    DT1 7F010117 PanelKnob.LOWMID = 10
+# Set low mid knob to 25
+   7    DT1 7F010117 PanelKnob.LOWMID = 25
+# Set low mid knob to 75
+   8    DT1 7F010117 PanelKnob.LOWMID = 75
+# Set low mid knob to 100
+   9    DT1 7F010117 PanelKnob.LOWMID = 100
+# Set high mid knob to 0
+  10    DT1 7F010118 PanelKnob.HIGHMID = 0
+# Set high mid knob to 10
+  11    DT1 7F010118 PanelKnob.HIGHMID = 10
+# Set high mid knob to 25
+  12    DT1 7F010118 PanelKnob.HIGHMID = 25
+# Set high mid knob to 75
+  13    DT1 7F010118 PanelKnob.HIGHMID = 75
+# Set high mid knob to 100
+  14    DT1 7F010118 PanelKnob.HIGHMID = 100
+# Set trebble knob to 0
+  15    DT1 7F010119 PanelKnob.TREBLE = 0
+# Set trebble knob to 10
+  16    DT1 7F010119 PanelKnob.TREBLE = 10
+# Set trebble knob to 25
+  17    DT1 7F010119 PanelKnob.TREBLE = 25
+# Set trebble knob to 75
+  18    DT1 7F010119 PanelKnob.TREBLE = 75
+# Set trebble knob to 100
+  19    DT1 7F010119 PanelKnob.TREBLE = 100
+# Set low mid freq to 20
+  20    DT1 60000150 LowMid(1).eq-lowmidfreq = 0 (20Hz)
+# Set low mid freq to 25
+  21    DT1 60000150 LowMid(1).eq-lowmidfreq = 1 (25Hz)
+# Set low mid freq to 8KHz
+  22    DT1 60000150 LowMid(1).eq-lowmidfreq = 26 (8kHz)
+# Set low mid freq to 10Khz
+  23    DT1 60000150 LowMid(1).eq-lowmidfreq = 27 (10kHz)
+# Set high mid freq to 20Hz
+  24    DT1 60000153 HighMid(1).eq-highmidfreq = 0 (20Hz)
+# Set high mid freq to 160Hz
+  25    DT1 60000153 HighMid(1).eq-highmidfreq = 9 (160Hz)
+# Set high mid freq to 1KHz
+  26    DT1 60000153 HighMid(1).eq-highmidfreq = 17 (1kHz)
+# Set high mid freq to 6.3KHz
+  27    DT1 60000153 HighMid(1).eq-highmidfreq = 25 (6.3kHz)
+# Set high mid freq to 10KHz
+  28    DT1 60000153 HighMid(1).eq-highmidfreq = 25 (6.3kHz)

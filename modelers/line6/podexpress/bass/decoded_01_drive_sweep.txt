@@ -1,0 +1,538 @@
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.00014816811017226428
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.00014816811017226428
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.0004849137912970036
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.0004849137912970036
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.0007273706723935902
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.0007273706723935902
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.002141702687367797
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.002141702687367797
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.003933189436793327
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.003933189436793327
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.005805495660752058
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.005805495660752058
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.007960667833685875
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.007960667833685875
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.009482759051024914
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.009482759051024914
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.012392241507768631
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.012392241507768631
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.015005388297140598
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.015005388297140598
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.01786099188029766
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.01786099188029766
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.021646013483405113
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.021646013483405113
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.02421874925494194
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.02421874925494194
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.02676454745233059
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.02676454745233059
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.02792295254766941
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.02792295254766941
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.035317886620759964
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.035317886620759964
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.041837286204099655
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.041837286204099655
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.04393857717514038
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.04393857717514038
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.046228449791669846
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.046228449791669846
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.049649786204099655
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.049649786204099655
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.052774783223867416
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.052774783223867416
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.05575161799788475
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.05575161799788475
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.05852640047669411
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.05852640047669411
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.0615571103990078
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.0615571103990078
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.0648033395409584
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.0648033395409584
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.06756465882062912
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.06756465882062912
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.0711476281285286
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.0711476281285286
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.07471713423728943
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.07471713423728943
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.07870420068502426
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.07870420068502426
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.08157327771186829
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.08157327771186829
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.08504848927259445
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.08504848927259445
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.08840247988700867
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.08840247988700867
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.09160830080509186
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.09160830080509186
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.09501616656780243
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.09501616656780243
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.09880118817090988
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.09880118817090988
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.11016971617937088
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.11016971617937088
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.12165948003530502
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.12165948003530502
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.13045528531074524
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.13045528531074524
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.14531250298023224
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.14531250298023224
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.14905710518360138
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.14905710518360138
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.15228986740112305
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.15228986740112305
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.15356950461864471
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.15356950461864471
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.16606950759887695
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.16606950759887695
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.1771416962146759
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.1771416962146759
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.19707705080509186
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.19707705080509186
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.21382004022598267
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.21382004022598267
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.23263739049434662
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.23263739049434662
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.24481411278247833
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.24481411278247833
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.2518857717514038
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.2518857717514038
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.26054686307907104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.26054686307907104
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.2753502130508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.2753502130508423
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.2876347005367279
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.2876347005367279
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.2991109788417816
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.2991109788417816
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.31233835220336914
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.31233835220336914
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.31924837827682495
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.31924837827682495
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.32859644293785095
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.32859644293785095
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3375404179096222
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3375404179096222
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3465651869773865
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3465651869773865
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.35545527935028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.35545527935028076
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.36594828963279724
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.36594828963279724
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3727370798587799
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3727370798587799
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3771282434463501
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3771282434463501
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.38076508045196533
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.38076508045196533
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.38220635056495667
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.38220635056495667
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3833378255367279
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3833378255367279
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3837823271751404
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3837823271751404
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3841460049152374
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3841460049152374
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3846578598022461
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3846578598022461
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.3895474076271057
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.3895474076271057
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.395783931016922
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.395783931016922
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.41431841254234314
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.41431841254234314
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4195716679096222
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4195716679096222
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.42276400327682495
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.42276400327682495
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4255791902542114
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4255791902542114
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.427316814661026
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.427316814661026
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.42765355110168457
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.42765355110168457
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.42847520112991333
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.42847520112991333
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4288793206214905
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4288793206214905
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.42949891090393066
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.42949891090393066
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4304956793785095
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4304956793785095
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4318561553955078
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4318561553955078
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.43496766686439514
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.43496766686439514
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.43818697333335876
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.43818697333335876
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.440988689661026
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.440988689661026
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4431169033050537
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4431169033050537
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.44540679454803467
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.44540679454803467
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4480738043785095
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4480738043785095
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.45167025923728943
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.45167025923728943
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4574218690395355
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4574218690395355
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4593615233898163
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4593615233898163
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4628502130508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4628502130508423
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4662715494632721
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4662715494632721
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.469585120677948
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.469585120677948
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4734509587287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4734509587287903
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4752289950847626
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4752289950847626
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4759698212146759
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4759698212146759
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.48634159564971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.48634159564971924
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4981142282485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4981142282485962
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5056169033050537
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5056169033050537
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5070986151695251
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5070986151695251
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5075565576553345
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5075565576553345
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5093345642089844
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5093345642089844
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5102774500846863
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5102774500846863
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.510654628276825
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.510654628276825
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5106680989265442
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5106680989265442
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.511220395565033
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.511220395565033
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5111395716667175
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5111395716667175
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.510600745677948
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.510600745677948
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.509819507598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.509819507598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5087688565254211
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5087688565254211
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5079876184463501
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5079876184463501
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.506923496723175
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.506923496723175
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5053206086158752
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5053206086158752
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.503407895565033
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.503407895565033
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5011449456214905
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5011449456214905
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4984240233898163
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4984240233898163
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.49649783968925476
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.49649783968925476
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.49482759833335876
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.49482759833335876
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4933459162712097
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4933459162712097
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4900996685028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4900996685028076
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.48624730110168457
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.48624730110168457
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4811422526836395
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4811422526836395
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4749191701412201
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4749191701412201
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4671874940395355
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4671874940395355
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.462473064661026
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.462473064661026
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4560479521751404
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4560479521751404
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4506061375141144
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4506061375141144
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4462957978248596
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4462957978248596
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.43919721245765686
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.43919721245765686
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4351966679096222
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4351966679096222
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4296605587005615
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4296605587005615
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.42182111740112305
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.42182111740112305
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4124999940395355
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4124999940395355
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.40852639079093933
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.40852639079093933
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4061018228530884
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4061018228530884
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.40483567118644714
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.40483567118644714
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.40522629022598267
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.40522629022598267
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4064924716949463
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4064924716949463
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4095366299152374
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4095366299152374
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4162176847457886
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4162176847457886
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.43238145112991333
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.43238145112991333
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.44540679454803467
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.44540679454803467
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.45331358909606934
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.45331358909606934
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4610048532485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4610048532485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4697871804237366
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4697871804237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.4792430102825165
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.4792430102825165
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.487863689661026
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.487863689661026
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5060344934463501
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5060344934463501
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5269531011581421
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5269531011581421
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.5597791075706482
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.5597791075706482
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.603017270565033
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.603017270565033
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.6367456912994385
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.6367456912994385
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.6622575521469116
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.6622575521469116
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.685775876045227
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.685775876045227
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.7049973011016846
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.7049973011016846
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.7197871804237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.7197871804237366
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.7513874173164368
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.7513874173164368
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.7704606652259827
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.7704606652259827
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.7885372042655945
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.7885372042655945
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.8076778054237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.8076778054237366
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.8319504261016846
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.8319504261016846
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.8405980467796326
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.8405980467796326
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.853178858757019
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.853178858757019
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.8649919033050537
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.8649919033050537
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.8736395239830017
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.8736395239830017
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.8912850022315979
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.8912850022315979
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9074892401695251
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9074892401695251
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9219827651977539
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9219827651977539
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9340517520904541
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9340517520904541
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9453125
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9453125
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9505253434181213
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9505253434181213
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9593750238418579
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9593750238418579
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9680495858192444
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9680495858192444
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9752828478813171
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9752828478813171
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.983768880367279
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.983768880367279
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9839439392089844
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9839439392089844
+ch0 -> SET_PARAM slot=Amp param=Drive = 0.9935479760169983
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 0.9935479760169983
+ch0 -> SET_PARAM slot=Amp param=Drive = 1.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Drive = 1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
