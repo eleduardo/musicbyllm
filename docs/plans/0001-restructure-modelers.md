@@ -1,7 +1,7 @@
 ---
 id: 0001
 title: Restructure modelers/ to the target layout and add device.json manifests
-status: ready
+status: in-progress
 layer: modeler
 depends_on: []
 ---
@@ -32,3 +32,4 @@ Every device folder follows the layout in `docs/architecture/overview.md` § Tar
 
 ## Log
 - 2026-11-28: plan written.
+- 2026-11-28: started on branch `plan/0001-restructure-modelers`. Baseline: both selftests pass from the repo root.

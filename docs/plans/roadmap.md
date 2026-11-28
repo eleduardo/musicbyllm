@@ -8,7 +8,7 @@ The stable thing every layer works against.
 
 | # | Plan | Layer | Status | Depends on |
 |---|---|---|---|---|
-| 0001 | Restructure `modelers/` to the target layout + `device.json` | modeler | ready | — |
+| 0001 | Restructure `modelers/` to the target layout + `device.json` | modeler | in-progress | — |
 | 0002 | Katana preset schema generated from the catalog + Python validator | modeler/tooling | ready | 0001 |
 
 ## Phase 1: Tooling
