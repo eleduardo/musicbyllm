@@ -1,7 +1,7 @@
 ---
 id: 0002b
 title: POD Express model catalog, preset schema and Python validator
-status: ready
+status: in-progress
 layer: modeler
 phase: 0-contract
 depends_on: [0001]
@@ -54,3 +54,4 @@ depends_on: [0001]
 
 ## Log
 - 2026-11-28: plan written.
+- 2026-11-28: started on branch `plan/0002b-podexpress-preset-schema`. Task 1 is blocked: `~/Desktop/podexpress/` does not exist, and no copy of the captures was found under `~`. Asked the human for their location. Task 2 does not depend on the captures, so it goes ahead.
