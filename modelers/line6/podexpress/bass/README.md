@@ -95,10 +95,10 @@ Preset 3           0E 00 00 00 04 00 00 00 | 03 00 00 00
 ## 3. Tools
 
 ```
-python3 reference/podx.py selftest                 # codec + app-layer checks
-python3 reference/podx.py decode capture.mmon      # readable transcript (MIDI Monitor files, .syx, or hex text)
-python3 reference/podx.py raw    capture.mmon      # transport-level hexdump
-pip install python-rtmidi && python3 reference/podx.py demo   # live: reads slots, nudges Drive, restores it
+uv run reference/podx.py selftest                 # codec + app-layer checks
+uv run reference/podx.py decode captures/*.mmon   # readable transcript (MIDI Monitor files, .syx, or hex text)
+uv run reference/podx.py raw    capture.mmon      # transport-level hexdump
+uv run --with python-rtmidi reference/podx.py demo   # live: reads slots, nudges Drive, restores it
 ```
 
 ```python
@@ -111,13 +111,26 @@ pod.set_param(2, "Drive", 0.7)
 pod.set_slot_model(4, "MM_AppNullModel_Mono")    # FX0 off
 ```
 
-`decoded/decoded_*.txt` are the transcripts of your five captures. The raw captures are not in the repo yet, so these can't be regenerated.
+Model catalog and preset schema (run from the repo root):
 
-Other files: `device.json` (manifest: device id `line6.podexpress.bass`, spec version, capabilities, paths) and `spec/PodExpressBassProtocolDefinition.md` (the protocol spec, source of truth).
+```
+uv run tools/extract_pod_catalog.py "/Applications/Line6/POD Express Edit.app"   # -> catalog/models.json
+uv run tools/check_pod_catalog.py                                               # models.json vs spec Appendix A
+uv run tools/gen_schema.py modelers/line6/podexpress/bass                       # -> schema/preset.schema.json
+uv run tools/validate_preset.py modelers/line6/podexpress/bass/schema/examples/*.json
+```
+
+Files:
+- `captures/*.mmon`: the five raw MIDI Monitor captures (evidence; never edit). `decoded/decoded_*.txt` are their transcripts, and `podx.py decode` reproduces them byte for byte.
+- `catalog/symbols.json`: the symbol table (wire IDs).
+- `catalog/models.json`: slots, allowed models per slot and every model's params (id, type, engine range, default), derived from the app's `AssetDefs.plist` and `P38SymbolTable.dat`. The vendor files are not in the repo.
+- `schema/preset.schema.json`: the preset contract (generated; do not edit). `schema/examples/` has valid and invalid presets.
+- `device.json`: manifest (device id `line6.podexpress.bass`, spec version, capabilities, paths).
+- `spec/PodExpressBassProtocolDefinition.md`: the protocol spec, source of truth.
 
 ## 4. Still open
 
 - Connect handshake. Your captures started after the app had already connected, so it's unknown whether one is needed; the device answered requests without one.
 - Slot 1, and commands 0x0B, 0x0D and 0x06.
 - Writing or saving presets.
-- Which model IDs are valid per slot. The app's `AssetDefs.plist` lists the assets compatible with device 2424839.
+- Which model IDs are valid per slot is now in `catalog/models.json`, from the assets in `AssetDefs.plist` compatible with device 2424839. Delay models in slot 7 are still inferred.
