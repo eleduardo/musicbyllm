@@ -1,0 +1,18 @@
+{
+  "id": "line6.podexpress.bass",
+  "spec_version": "1.0",
+  "name": "Line 6 POD Express Bass",
+  "spec": "spec/PodExpressBassProtocolDefinition.md",
+  "catalog": "catalog/symbols.json",
+  "reference": "reference/podx.py",
+  "capabilities": {
+    "slots": 7,
+    "can_write_slot": null,
+    "apply_cost_ms": null
+  },
+  "notes": {
+    "slots": "Stored preset locations, not the spec's signal-chain 'slots' 0-7 (spec §8.2). Seven presets observed, indices 0-6 (spec §8.6 [C]); whether the device has more is not confirmed.",
+    "can_write_slot": "Unknown: saving, renaming and storing a preset has not been captured (spec §8.6 [?], §12 open question 2).",
+    "apply_cost_ms": "Unknown: no full preset apply has been timed. The spec only gives per-message figures (about 5 ms between fragments, §5.2; SET_PARAM up to every 10 ms, §7.2)."
+  }
+}
