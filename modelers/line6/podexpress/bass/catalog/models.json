@@ -1,12 +1,14 @@
 {
   "device": "line6.podexpress.bass",
-  "source": "POD Express Edit AssetDefs.plist + P38SymbolTable.dat (tools/extract_pod_catalog.py)",
+  "source": "POD Express Edit AssetDefs.plist + P38SymbolTable.dat, with catalog/ui_overrides.json merged on top (tools/extract_pod_catalog.py)",
   "slots": [
     {
       "index": 0,
       "block": "Gate",
       "preset_key": "Gate",
       "stereo": false,
+      "can_be_off": false,
+      "null_model": null,
       "allowed_models": [
         667
       ]
@@ -16,6 +18,9 @@
       "block": "Amp",
       "preset_key": "P38GroupAmp",
       "stereo": false,
+      "can_be_off": true,
+      "null_model": null,
+      "null_model_confidence": "?",
       "allowed_models": [
         124,
         128,
@@ -31,6 +36,9 @@
       "block": "Cab",
       "preset_key": "Cab",
       "stereo": false,
+      "can_be_off": true,
+      "null_model": 82,
+      "null_model_confidence": "C",
       "allowed_models": [
         310,
         318,
@@ -46,6 +54,9 @@
       "block": "Comp",
       "preset_key": "FX0",
       "stereo": false,
+      "can_be_off": true,
+      "null_model": 607,
+      "null_model_confidence": "C",
       "allowed_models": [
         650,
         648,
@@ -58,6 +69,9 @@
       "block": "Synth",
       "preset_key": "FX1",
       "stereo": false,
+      "can_be_off": true,
+      "null_model": 607,
+      "null_model_confidence": "I",
       "allowed_models": [
         627,
         625,
@@ -70,6 +84,9 @@
       "block": "Drive",
       "preset_key": "FX2",
       "stereo": false,
+      "can_be_off": true,
+      "null_model": 607,
+      "null_model_confidence": "I",
       "allowed_models": [
         609,
         598,
@@ -82,6 +99,9 @@
       "block": "ModDelay",
       "preset_key": "FX3",
       "stereo": true,
+      "can_be_off": true,
+      "null_model": 349,
+      "null_model_confidence": "I",
       "allowed_models": [
         442,
         439,
@@ -92,10 +112,6 @@
       "note": "Delay models in slot 7 are [I] (spec §8.2, §12 item 3)."
     }
   ],
-  "null_models": {
-    "mono": 607,
-    "stereo": 349
-  },
   "ui_only_models": [
     "NoAmp",
     "NoCab",
@@ -148,8 +164,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0.56,
-          "source": "plist"
+          "default": 0.75,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 19,
@@ -198,8 +217,18 @@
           "type": "int",
           "min": 0,
           "max": 4,
-          "default": 0.3,
-          "source": "plist"
+          "default": 3,
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         }
       ]
     },
@@ -379,11 +408,18 @@
           "id": 112,
           "symbol": "Contour",
           "ui": "Contour",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "options": [
+            "Off",
+            "On"
+          ],
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         }
       ]
     },
@@ -436,11 +472,18 @@
           "id": 118,
           "symbol": "Bright",
           "ui": "Bright",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "options": [
+            "Off",
+            "On"
+          ],
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 23,
@@ -480,6 +523,7 @@
           "min": 0,
           "max": 1,
           "default": 0.5,
+          "note": "Adds audible mains hum.",
           "source": "plist"
         },
         {
@@ -518,6 +562,7 @@
       "symbol": "HD2_AmpTucknGo",
       "ui_name": "ROUND",
       "category": "AMP",
+      "note": "Defaults not re-read on the wire (ROUND was already selected in capture 08); they are the plist values.",
       "params": [
         {
           "id": 1,
@@ -607,6 +652,7 @@
           "min": 0,
           "max": 1,
           "default": 0.5,
+          "note": "Adds audible mains hum; keep low for clean tones.",
           "source": "plist"
         },
         {
@@ -682,9 +728,17 @@
           "ui": "Mid Freq",
           "type": "int",
           "min": 0,
-          "max": 1,
+          "max": 2,
           "default": 1,
-          "source": "plist"
+          "options": [
+            "220 Hz",
+            "800 Hz",
+            "3000 Hz"
+          ],
+          "source": "plist",
+          "overrides": [
+            "max"
+          ]
         },
         {
           "id": 19,
@@ -734,6 +788,7 @@
           "min": 0,
           "max": 1,
           "default": 0.33,
+          "note": "Adds audible mains hum.",
           "source": "plist"
         },
         {
@@ -780,8 +835,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 1,
-          "source": "plist"
+          "default": 0.65,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 138,
@@ -799,9 +857,17 @@
           "ui": "Grunt",
           "type": "int",
           "min": 0,
-          "max": 1,
+          "max": 2,
           "default": 1,
-          "source": "plist"
+          "options": [
+            "Cut",
+            "Flat",
+            "Boost"
+          ],
+          "source": "plist",
+          "overrides": [
+            "max"
+          ]
         },
         {
           "id": 137,
@@ -809,9 +875,17 @@
           "ui": "Attack",
           "type": "int",
           "min": 0,
-          "max": 1,
+          "max": 2,
           "default": 1,
-          "source": "plist"
+          "options": [
+            "Cut",
+            "Flat",
+            "Boost"
+          ],
+          "source": "plist",
+          "overrides": [
+            "max"
+          ]
         },
         {
           "id": 139,
@@ -820,8 +894,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 1,
-          "source": "plist"
+          "default": 0.6,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 17,
@@ -830,8 +907,12 @@
           "type": "float",
           "min": -20,
           "max": 20,
-          "default": 0.5,
-          "source": "plist"
+          "default": 5,
+          "display": "-20..+20 dB, centre 0 dB",
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 153,
@@ -841,6 +922,11 @@
           "min": 0,
           "max": 2,
           "default": 1,
+          "options": [
+            "250 Hz",
+            "500 Hz",
+            "1 kHz"
+          ],
           "source": "plist"
         },
         {
@@ -851,6 +937,7 @@
           "min": -15,
           "max": 15,
           "default": -3,
+          "display": "-15..+15 dB, centre 0 dB",
           "source": "plist"
         },
         {
@@ -860,8 +947,16 @@
           "type": "int",
           "min": 0,
           "max": 2,
-          "default": -3,
-          "source": "plist"
+          "default": 1,
+          "options": [
+            "750 Hz",
+            "1.5 kHz",
+            "3 kHz"
+          ],
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 85,
@@ -870,8 +965,12 @@
           "type": "float",
           "min": -15,
           "max": 15,
-          "default": -15,
-          "source": "plist"
+          "default": 3,
+          "display": "-15..+15 dB, centre 0 dB",
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 19,
@@ -881,7 +980,20 @@
           "min": -20,
           "max": 20,
           "default": 4,
+          "display": "-20..+20 dB, centre 0 dB",
           "source": "plist"
+        },
+        {
+          "id": 168,
+          "symbol": "Distortion",
+          "ui": "Distortion",
+          "type": "bool",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "hidden": true,
+          "note": "Not in the plist; no UI control (human confirmed 2026-11-28: MODERN has only Drive Gain and Drive Level knobs, no on/off). Hidden engine param, default On; presets should leave it at 1.",
+          "source": "wire"
         },
         {
           "id": 26,
@@ -2201,11 +2313,19 @@
           "id": 642,
           "symbol": "Type",
           "ui": "Type",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
-          "default": 0.25,
-          "source": "plist"
+          "default": 0,
+          "options": [
+            "Compress",
+            "Limit"
+          ],
+          "source": "plist",
+          "overrides": [
+            "type",
+            "default"
+          ]
         },
         {
           "id": 646,
@@ -2215,6 +2335,7 @@
           "min": 0,
           "max": 1,
           "default": 0.09,
+          "hidden": true,
           "source": "plist"
         },
         {
@@ -2225,6 +2346,7 @@
           "min": 0,
           "max": 1,
           "default": 1,
+          "hidden": true,
           "source": "plist"
         },
         {
@@ -2235,6 +2357,7 @@
           "min": -120,
           "max": 12,
           "default": 0,
+          "hidden": true,
           "source": "plist"
         }
       ]
@@ -2378,7 +2501,7 @@
       "ui_name": "NOISE GATE",
       "category": "GATE",
       "source": "plist-unlisted",
-      "note": "Not marked compatible in AssetDefs.plist (no compatibleDevices; its friendlyName is a copy of another asset's), but the device reports it in slot 0 and its params match the wire.",
+      "note": "Not marked compatible in AssetDefs.plist (no compatibleDevices; its friendlyName 'PV Panama' is copied from another asset), but the device reports it in slot 0 and its params match the wire.",
       "params": [
         {
           "id": 601,

@@ -3,12 +3,17 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Check catalog/models.json against the POD spec's Appendix A.
+"""Check catalog/models.json against the POD spec (1.1): Appendix A and §8.3.
 
 Every model and param listed in Appendix A must appear in models.json with the
-same id, symbol, type, range and default (compared as float32, the engine's
-storage type), and in the slot that Appendix A names. The Gate and extra Amp
-param ids from the Appendix A notes are checked too.
+same id, symbol, wire type (float | int | bool), range and default (compared as
+float32, the engine's storage type), UI label, selector options and hidden
+flag, and in the slot that Appendix A names. UI cells read:
+  "Mid Freq (220 Hz / 800 Hz / 3000 Hz)"  label + options in wire order
+  "Bass (dB)"                              label; the parenthesis is display-only
+  "(hidden)"                               no control in the app
+The Gate and extra Amp param ids from the Appendix A notes, and the per-slot
+null models of the §8.3 table, are checked too.
 
 Usage:
   uv run tools/check_pod_catalog.py [SPEC.md] [MODELS.json]
@@ -30,6 +35,38 @@ def f32(x):
     return struct.pack("<f", float(x))
 
 
+def parse_ui(cell):
+    """UI cell -> (label | None, options | None, hidden)."""
+    if cell == "(hidden)":
+        return None, None, True
+    m = re.match(r"^(.*?) \(([^)]*)\)$", cell)
+    if m and " / " in m.group(2):
+        return m.group(1), [o.strip() for o in m.group(2).split(" / ")], False
+    if m:
+        return m.group(1), None, False  # e.g. "(dB)": display-only
+    return cell, None, False
+
+
+def parse_null_models(text):
+    """§8.3 table -> {slot index: (can_be_off, null model id | None, confidence | None)}."""
+    body = text[text.index("### 8.3"):text.index("### 8.4")]
+    out = {}
+    for line in body.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 3 or not re.match(r"\d+ ", cells[0]):
+            continue
+        slots = [int(n) for n in re.findall(r"(\d+) [A-Z]", cells[0])]
+        if "cannot be turned off" in cells[1]:
+            entry = (False, None, None)
+        else:
+            mid = re.search(r"= \*\*(\d+)\*\*", cells[1])
+            tag = re.search(r"\[([CSI?])\]", cells[1] if not mid else cells[2])
+            entry = (True, int(mid.group(1)) if mid else None, tag.group(1) if tag else None)
+        for n in slots:
+            out[n] = entry
+    return out
+
+
 def parse_appendix_a(text):
     """Return ({model_id: {symbol, slot, params: [row dicts]}}, notes_text)."""
     start = text.index("## Appendix A")
@@ -49,10 +86,11 @@ def parse_appendix_a(text):
             continue
         if cur is not None and line.startswith("| ") and not line.startswith("| param") and not line.startswith("|---"):
             cells = [c.strip() for c in line.strip("|").split("|")]
-            name, pid, typ, rng, default, ui = cells
+            name, pid, typ, rng, default, ui_cell = cells
             lo, hi = rng.split("..")
-            models[cur]["params"].append(dict(symbol=name, id=int(pid), type=typ,
-                                              min=lo, max=hi, default=default, ui=ui))
+            ui, options, hidden = parse_ui(ui_cell)
+            models[cur]["params"].append(dict(symbol=name, id=int(pid), type=typ, min=lo, max=hi,
+                                              default=default, ui=ui, options=options, hidden=hidden))
     return models, body
 
 
@@ -87,9 +125,17 @@ def main():
             if p is None:
                 errors.append(f"{pw}: missing")
                 continue
-            for key in ("symbol", "type", "ui"):
+            if sp["type"] not in ("float", "int", "bool"):
+                errors.append(f"{pw}: spec type {sp['type']!r} is not a wire type")
+            for key in ("symbol", "type"):
                 if p[key] != sp[key]:
                     errors.append(f"{pw}: {key} {p[key]!r} != spec {sp[key]!r}")
+            if sp["ui"] is not None and p["ui"] != sp["ui"]:
+                errors.append(f"{pw}: ui {p['ui']!r} != spec {sp['ui']!r}")
+            if p.get("options") != sp["options"]:
+                errors.append(f"{pw}: options {p.get('options')!r} != spec {sp['options']!r}")
+            if bool(p.get("hidden")) != sp["hidden"]:
+                errors.append(f"{pw}: hidden {bool(p.get('hidden'))} != spec {sp['hidden']}")
             for key in ("min", "max", "default"):
                 if f32(p[key]) != f32(sp[key]):
                     errors.append(f"{pw}: {key} {p[key]!r} != spec {sp[key]!r}")
@@ -109,9 +155,22 @@ def main():
         if (name, int(pid)) not in amp_ids:
             errors.append(f"Amp param {name} {pid}: not on any Amp model in models.json")
 
+    # §8.3: per-slot null models.
+    spec_null = parse_null_models(open(spec_path, encoding="utf-8").read())
+    for slot in cat["slots"]:
+        where = f"slot {slot['index']} ({slot['block']})"
+        want = spec_null.get(slot["index"])
+        if want is None:
+            errors.append(f"{where}: not in the spec §8.3 table")
+            continue
+        got = (slot.get("can_be_off"), slot.get("null_model"), slot.get("null_model_confidence"))
+        if got != want:
+            errors.append(f"{where}: (can_be_off, null_model, confidence) {got} != spec §8.3 {want}")
+
     for e in errors:
         print("FAIL", e)
-    print(f"checked {len(spec_models)} models and {n_params} params from Appendix A: "
+    print(f"checked {len(spec_models)} models and {n_params} params from Appendix A, "
+          f"{len(spec_null)} slots from §8.3: "
           f"{'OK' if not errors else f'{len(errors)} mismatches'}")
     sys.exit(1 if errors else 0)
 
