@@ -18,8 +18,9 @@
 | Boundary | Contract | Doc |
 |---|---|---|
 | AI → Glue | a preset document for one device id, valid against that device's schema | `preset-schema.md` |
-| Glue → Driver | `Driver` interface: `capabilities()`, `apply(preset)`, `select(slot)`, `read()`, `feed(bytes)` | `layer-driver.md` |
-| Driver → Host | `outbox: [frame]`, `feed(frame)`; timing hints (pacing) | `layer-driver.md` |
+| Glue → Driver | typed envelope (commands/events) carrying an opaque JSON preset; the glue routes on `meta.schema` only (ADR-0007) | `layer-driver.md` |
+| Driver → Host | frames as raw bytes (with a `not_before_ms` pacing hint); `feed(bytes)`, `tick(now_ms)` | `layer-driver.md` |
+| Core → Platforms | Rust core, bindings carry strings, bytes and small records (UniFFI / wasm-bindgen / PyO3) | `core.md` |
 
 ## Identities
 
@@ -42,7 +43,7 @@ modelers/<vendor>/<family>/<model>/
     decoded/     decoded_*.txt         (generated)
     device.json  manifest: id, spec version, capabilities, paths
 skills/bass-tone/  SKILL.md + references/<device id>.md   (AI layer)
-core/            Rust workspace (planned): drivers/<device>, glue/, ffi/
+core/            Rust workspace (planned): crates/ mbl-proto, drv-*, mbl-glue, bindings/{mbl-ffi, mbl-wasm, mbl-py}, mbl-cli; see core.md
 apps/            ios/, android/ (planned)
 tools/           generators (catalog → schema, catalog → skill reference)
     tonelab/     dev harness: prompt/preset → validate → apply (sim|amp) → listen → refine

@@ -34,8 +34,8 @@ The production driver, interchangeable with the Python reference.
 
 | # | Plan | Layer | Status | Depends on |
 |---|---|---|---|---|
-| 0009 | `core/` Rust workspace: `Driver` trait + sans-IO Katana driver passing the §11 vectors | driver | draft | 0003 |
-| 0010 | Conformance: shared `vectors.json`, Python↔Rust oracle tests on random valid presets | driver | draft | 0009 |
+| 0009 | `core/` Rust workspace (`mbl-proto` with the ADR-0007 envelope, `drv-katana-bass110` with `build.rs` tables from the catalog), passing the §11 vectors | driver | draft | 0003 |
+| 0010 | Conformance: shared `vectors.json`; `mbl-py` (PyO3) wheel; Python↔Rust oracle tests on random valid presets (frames and events identical) | driver | draft | 0009 |
 | 0011 | Rust POD Express driver | driver | draft | 0008, 0010 |
 
 ## Phase 4: Glue
@@ -43,12 +43,15 @@ The orchestrator, built on drivers that are already tested.
 
 | # | Plan | Layer | Status | Depends on |
 |---|---|---|---|---|
-| 0012 | Library + set list model, JSON store, validation on write (against a fake driver) | glue | draft | 0002 |
-| 0013 | Session manager: discovery, apply, Katana write-ahead slot strategy, footswitch mapping, disconnect handling | glue | draft | 0010, 0012 |
-| 0014 | iPad host spike: CoreMIDI transport + UniFFI core, play a 3-song set list | app | draft | 0013 |
+| 0012 | `mbl-glue` library + set list model, JSON store, routing on `meta.schema` only, validation via the driver (against a fake driver) | glue | draft | 0010 |
+| 0013 | Session manager (sans-IO, emits actions): discovery, apply Full/Diff, Katana write-ahead slot strategy, footswitch mapping, disconnect handling; `mbl-cli` host | glue | draft | 0010, 0012 |
+| 0014 | iPad host spike: `mbl-ffi` (UniFFI) XCFramework + CoreMIDI adapter, play a 3-song set list | app | draft | 0013 |
+| 0015 | Web spike: `mbl-wasm` (wasm-bindgen) npm package + WebMIDI adapter (Chrome); apply a preset from the browser | app | draft | 0013 |
+| 0016 | Server-side validation: load the core `.wasm` (WASI) in the AI proxy, reject invalid presets before they are stored | glue | draft | 0010 |
 
 ## Inbox (unplanned ideas)
 - Hardware verification captures for Katana spec §12 (identity reply, physical knob notifications, PATCH_WRITE echo). Run them with tonelab once 0005 is done.
 - Copy the POD Express raw captures into `modelers/line6/podexpress/bass/captures/`.
 - `.gitignore` cleanup for Rust/Swift/Kotlin.
-- Decide on ADR-0005 (Rust core) before 0009 is promoted.
+- Decide on ADR-0005 (Rust core, still `proposed`) before 0009 is promoted. Background: `docs/architecture/core.md`.
+- Later: driver plugins as WASM components (desktop/Pi/web only, not iOS).

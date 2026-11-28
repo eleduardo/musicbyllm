@@ -19,6 +19,12 @@
   - Devices with many slots and fast applies (POD): apply directly.
 - Footswitch / MIDI controller events map to `next`, `prev` and `select(n)`.
 
+## How the glue uses drivers
+
+- Presets are **opaque**: the glue routes on `meta.schema` and never reads parameters (ADR-0007).
+- Song switch → `apply(Full)`. Live tweaks (refine UI, AI edits during rehearsal) → `apply(Diff)` or `set(path, value)`.
+- The session is itself sans-IO: it consumes driver events and controller input and emits **actions** (`Send(device, frames)`, `Ui(...)`), which the host performs (see `core.md`).
+
 ## Rules
 
 - No model calls on the live path.

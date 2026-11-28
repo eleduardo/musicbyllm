@@ -37,6 +37,7 @@ The layers talk through one contract: the **per-device preset schema** (`docs/ar
 - **No common parameter model across devices** (ADR-0002). Devices share the driver interface and the song *intent*, never a parameter vocabulary.
 - **The AI layer never acts** (ADR-0001). Its output is untrusted until it has been validated against the device schema. Live and set list paths never call a model.
 - **Drivers are sans-IO** (ADR-0003). They take a preset and frames in, and give frames and events out. Transport belongs to the host.
+- **Driver interface = typed envelope + opaque JSON preset** (ADR-0007). The glue reads only `meta.schema`, and drivers validate at entry.
 - **The spec wins.** Code and spec must agree. When they don't, fix one and record the change in the spec's change log. Use the confidence tags `[C]` / `[S]` / `[I]` / `[?]`.
 - **Test vectors are verbatim captured frames** (spec §11). Every implementation must pass them.
 - **Raw captures (`captures/`) are evidence.** Never edit them.

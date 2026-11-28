@@ -8,6 +8,7 @@ Open only what the task needs. Every doc starts with a 3-line summary, so a skim
 | change what the AI produces | `architecture/layer-ai.md`, then `architecture/preset-schema.md` |
 | change storage, set lists or apply logic | `architecture/layer-glue.md` |
 | write or port a driver | `architecture/layer-driver.md`, then the device spec in `modelers/` |
+| work on the Rust core, bindings or WASM | `architecture/core.md` |
 | add a new modeler | `architecture/layer-driver.md` § "Adding a device", `templates/modeler-spec.md` |
 | know why a rule exists | `decisions/` (one ADR per decision) |
 | find work | `plans/roadmap.md` |

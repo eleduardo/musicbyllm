@@ -13,7 +13,9 @@
    There are no cross-device field names.
 4. **Complete, not a diff.** A preset fully defines the device state that the driver applies. Defaults come from the catalog `init`.
 5. **Enums are labels.** Use `"BASS DI"`, not `12`. Ranges are user units (before `ofs`).
-6. **Meta block (shared by all devices):** `{ schema, name, intent?, notes?, generated_by? }`.
+6. **Meta block (shared by all devices):** `{ schema, name, intent?, notes?, generated_by? }`. `meta.schema` is the **only** field the glue reads; it routes the preset to a driver (ADR-0007).
+7. **Versioning:** a schema version is bumped when the catalog changes shape. Drivers list the versions they accept and migrate older presets; `StateRead` emits the current version. Library data is never rewritten silently.
+8. **The driver re-validates.** Validation in tonelab, the AI harness or the glue is a convenience; the driver's entry check is authoritative.
 
 ## Example (Katana, abbreviated)
 

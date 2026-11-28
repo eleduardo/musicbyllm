@@ -1,21 +1,46 @@
 # Driver layer
 
-> **Summary:** One sans-IO driver per device. It converts a preset into a sequence of frames, consumes incoming frames, and emits events and state. It never opens ports, sleeps or spawns threads; the host does that. Python reference implementations live in `modelers/`, and the production implementation in `core/drivers` (Rust).
+> **Summary:** One sans-IO driver per device. It converts a preset into a sequence of frames, consumes incoming frames, and emits events and state. It never opens ports, sleeps or spawns threads; the host does that. Python reference implementations live in `modelers/`, and the production implementation in `core/` (Rust, see `core.md`). The interface is a typed envelope carrying an opaque JSON preset (ADR-0007).
 > **Status:** proposed (ADR-0003). Python reference: plan 0003. Simulator: plan 0004. Rust: plans 0009–0011.
 
-## Interface (language-neutral)
+## Interface: a typed envelope carrying an opaque JSON preset (ADR-0007)
+
+Every driver exposes the **same small, typed command and event set**. The only device-specific thing that crosses the boundary is the **preset**: a JSON document valid against the device's schema. Frames are raw bytes.
 
 ```
-capabilities() -> { device_id, schema_id, slots, can_write_slot, apply_cost_ms, pacing }
-apply(preset)  -> [Frame]                 # full state, in safe order
-select(slot)   -> [Frame]
-write_slot(slot, preset) -> [Frame]       # if can_write_slot
-read_request(scope) -> [Frame]            # e.g. full temp patch
-feed(frame)    -> [Event]                 # Reply, ParamChanged, PatchChanged, Identity …
-state()        -> partial preset as known from replies
+Glue → Driver (commands)
+  capabilities()                       -> Capabilities
+  apply(preset_json, mode: Full|Diff)  -> Result<[Frame], ValidationErrors>
+  set(path, value_json)                -> Result<[Frame], ValidationErrors>   // one field, e.g. "Drive(2).drive-drive" = 40
+  select(slot)                         -> [Frame]
+  write_slot(slot, preset_json)        -> Result<[Frame], ValidationErrors>   // only if capabilities.can_write_slot
+  read_state()                         -> [Frame]                              // requests to send; results arrive as StateRead
+  feed(frame_bytes)                    -> [Event]
+  tick(now_ms)                         -> [Event]                              // host supplies time; the driver raises Timeout
+
+Driver → Glue (events, a closed set)
+  Identity { device_id, firmware? }
+  StateRead { preset_json }            // what the device actually holds (full or partial)
+  SlotChanged { slot }                 // the user changed the patch on the device
+  Done { op_id } | Timeout { op_id } | ProtocolError { detail }
+
+Capabilities { device_id, schema_ids[], slots, can_write_slot, apply_cost_ms, pacing_ms }
+Frame        { bytes, not_before_ms? }      // pacing hint for the host
 ```
 
-Requests and responses are correlated inside the driver, using address for the Katana and channel order for the POD. Timeouts are the host's job: it calls `timeout(request_id)`.
+### Rules
+
+- **The preset is opaque to the glue.** The glue reads only `meta.schema`, to route the preset to the driver whose `capabilities.schema_ids` contains it. It never reads device parameters (this enforces ADR-0002).
+- **The driver validates at its entry point.** It parses the JSON into typed structures (generated from the catalog) and returns field-level `ValidationErrors`. Prior validation by the glue or the AI harness is not trusted.
+- **Versioning:** a driver lists the schema versions it accepts and may migrate older ones (for example `@1.0 → @1.1`) inside `apply`. `StateRead` always emits the driver's current version.
+- **`Full` vs `Diff` vs `set`:**
+  - `Full` (clear, then write everything) is for switching songs.
+  - `Diff` and `set` are for live tweaks: refine sliders, or AI "less boomy" edits. A full apply per tweak causes dropouts and takes about 1 s on the Katana.
+- **Frames are bytes.** The glue passes them to the host's transport without looking inside them.
+- **No I/O and no clock in the driver** (ADR-0003). Time enters only through `tick`, and bytes only through `feed`.
+- **Bindings carry strings, bytes and a few small records:** the preset as a JSON `String`, frames as `Vec<u8>`, events and capabilities as records. The FFI surface stays tiny and stable across UniFFI, wasm-bindgen and PyO3.
+
+The Python reference (`modelers/*/reference/`) implements the same shape: `apply` / `set` / `feed` / `capabilities`, with `ValidationError`s naming the field. Implementations in both languages must agree byte for byte (plan 0010).
 
 ## Conformance
 
