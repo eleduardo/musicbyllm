@@ -9,7 +9,7 @@
 ## Execution order (phases 0–1)
 
 ```
-0001 ✓ ─► 0002b ─┬─► 0003b ─┐
+0001 ✓ ─► 0002b ✓ ┬─► 0003b ─┐
                  ├─► 0004b ─┤   (0003b and 0004b can run in parallel)
                  └─► 0002a ─┴─► 0003a ─┐
                                 0004a ─┴─► 0005 tonelab
@@ -22,7 +22,7 @@ The stable thing every layer works against.
 | # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
 | [0001](0001-restructure-modelers.md) | Restructure `modelers/` + `device.json` | both | done | — |
-| [0002b](0002b-podexpress-preset-schema.md) | POD model catalog (`models.json`), preset schema, validator; captures into the repo | POD | ready | 0001 |
+| [0002b](0002b-podexpress-preset-schema.md) | POD model catalog (`models.json`), preset schema, validator; commit the restored captures | POD | done | 0001 |
 | [0002a](0002a-katana-preset-schema.md) | Katana preset schema, added to the same tools | Katana | ready | 0001, 0002b |
 
 ## Phase 1: Tooling
@@ -72,3 +72,16 @@ _Plan 0008 (POD as one combined plan) was split into 0002b, 0003b and 0004b; the
 - `.gitignore` cleanup for Rust/Swift/Kotlin.
 - Decide on ADR-0005 (Rust core, still `proposed`) before 0009 is promoted. Background: `docs/architecture/core.md`.
 - Later: driver plugins as WASM components (desktop/Pi/web only, not iOS).
+- From 0002b, for 0003b (POD driver):
+  - Normalise read-back floats to the shortest decimal that round-trips as float32, the same as `catalog/models.json` does. Otherwise a `StateRead` value such as 19.899999618530273 fails `minimum: 19.9`.
+  - Int params must be sent with the type the device reports. `Contour` reads back as bool (type 3), and the plist calls it int (spec §8.4, §12 item 4).
+  - Read back the three int params with invalid catalog defaults (LA COMP `Type`, DEEP `Voice`, MODERN `HiMidFreq`). The schema assumes 0.
+- From 0002b, catalog oddities to confirm on the POD:
+  - The Gate asset is unlisted in AssetDefs, and its `Level` default is 0.55 dB, while the app's default preset uses 0.1.
+  - `default_preset_bass.json` has params that are in neither the plist nor the captures: Cab `Mic`, `Position`, `Distance` and `Angle`, and OPTICAL comp `Mix`.
+  - Can Gate really be turned off with the null model (the schema allows it, [I])?
+- POD spec §8.1: fix the `poolSize` description; it is the file length (Appendix B note, 2026-11-28).
+- POD preset schema: add tempo once tempo writing is understood (spec §12 item 6). Tempo-synced Mod/Delay currently depends on the device's own tempo.
+- POD preset schema: limit `meta.name` to the device's 16-byte name buffer once saving is understood (spec §12 item 2).
+- `device.json`: add `schema` (and, for the POD, `catalog/models.json`) to the manifest paths. `tools/` locates the schema by convention for now (`<device dir>/schema/preset.schema.json`).
+- `tools/`: add a single command that runs every tools test and check (catalog check, `gen_schema --check`, tests on both engines), e.g. for CI.

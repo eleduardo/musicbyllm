@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Invalid: param from another model",
+    "notes": "Must fail at slots.Amp.params: Contour belongs to PUNCH (HD2_AmpGCougar800), not ROUND (HD2_AmpTucknGo)."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono" },
+    "Amp": { "model": "HD2_AmpTucknGo", "params": { "Drive": 0.5, "Contour": 1 } },
+    "Comp": { "model": null },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}

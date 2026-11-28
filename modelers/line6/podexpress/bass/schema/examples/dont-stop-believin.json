@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Don't Stop Believin'",
+    "intent": "Journey, 1981. Clean, warm, round pick tone with forward mids that sits under piano and guitar. Light, even compression; no dirt, no effects.",
+    "notes": "Hand-written example. It uses partial params: anything left out takes the catalog default."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono", "params": { "Threshold": -60 } },
+    "Amp": {
+      "model": "P38_AmpSVBeastNrm",
+      "params": { "Drive": 0.3, "Bass": 0.55, "Mid": 0.62, "MidFreq": 1, "Treble": 0.6, "ChVol": 0.8, "Sag": 0.4 }
+    },
+    "Cab": { "model": "HD2_CabMicIr_8x10SVTAV", "params": { "LowCut": 40, "HighCut": 9000 } },
+    "Comp": { "model": "MM_LAStudioComp_Mono", "params": { "PeakReduction": 0.45, "Gain": 0.55 } },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}

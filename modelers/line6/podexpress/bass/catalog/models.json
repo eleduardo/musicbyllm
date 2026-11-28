@@ -1,0 +1,2416 @@
+{
+  "device": "line6.podexpress.bass",
+  "source": "POD Express Edit AssetDefs.plist + P38SymbolTable.dat (tools/extract_pod_catalog.py)",
+  "slots": [
+    {
+      "index": 0,
+      "block": "Gate",
+      "preset_key": "Gate",
+      "stereo": false,
+      "allowed_models": [
+        667
+      ]
+    },
+    {
+      "index": 2,
+      "block": "Amp",
+      "preset_key": "P38GroupAmp",
+      "stereo": false,
+      "allowed_models": [
+        124,
+        128,
+        114,
+        105,
+        135,
+        98,
+        83
+      ]
+    },
+    {
+      "index": 3,
+      "block": "Cab",
+      "preset_key": "Cab",
+      "stereo": false,
+      "allowed_models": [
+        310,
+        318,
+        320,
+        313,
+        316,
+        297,
+        323
+      ]
+    },
+    {
+      "index": 4,
+      "block": "Comp",
+      "preset_key": "FX0",
+      "stereo": false,
+      "allowed_models": [
+        650,
+        648,
+        638,
+        655
+      ]
+    },
+    {
+      "index": 5,
+      "block": "Synth",
+      "preset_key": "FX1",
+      "stereo": false,
+      "allowed_models": [
+        627,
+        625,
+        623,
+        620
+      ]
+    },
+    {
+      "index": 6,
+      "block": "Drive",
+      "preset_key": "FX2",
+      "stereo": false,
+      "allowed_models": [
+        609,
+        598,
+        608,
+        587
+      ]
+    },
+    {
+      "index": 7,
+      "block": "ModDelay",
+      "preset_key": "FX3",
+      "stereo": true,
+      "allowed_models": [
+        442,
+        439,
+        435,
+        473,
+        474
+      ],
+      "note": "Delay models in slot 7 are [I] (spec §8.2, §12 item 3)."
+    }
+  ],
+  "null_models": {
+    "mono": 607,
+    "stereo": 349
+  },
+  "ui_only_models": [
+    "NoAmp",
+    "NoCab",
+    "NoCompressor",
+    "NoDistortion",
+    "NoModulation",
+    "NoReverb",
+    "NoSynth"
+  ],
+  "models": {
+    "83": {
+      "symbol": "HD2_AmpCaliBass",
+      "ui_name": "DEEP",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.29,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.64,
+          "source": "plist"
+        },
+        {
+          "id": 18,
+          "symbol": "Mid",
+          "ui": "Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.56,
+          "source": "plist"
+        },
+        {
+          "id": 90,
+          "symbol": "HighMid",
+          "ui": "High Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.56,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.86,
+          "source": "plist"
+        },
+        {
+          "id": 23,
+          "symbol": "ChVol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.8,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.6,
+          "source": "plist"
+        },
+        {
+          "id": 27,
+          "symbol": "Sag",
+          "ui": "Sag",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.3,
+          "source": "plist"
+        },
+        {
+          "id": 61,
+          "symbol": "Voice",
+          "ui": "Voice",
+          "type": "int",
+          "min": 0,
+          "max": 4,
+          "default": 0.3,
+          "source": "plist"
+        }
+      ]
+    },
+    "98": {
+      "symbol": "HD2_AmpAguaSledge",
+      "ui_name": "STUDIO",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 99,
+          "symbol": "Gain",
+          "ui": "Gain",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.32,
+          "source": "plist"
+        },
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 18,
+          "symbol": "Mid",
+          "ui": "Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 25,
+          "symbol": "Ch Vol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 103,
+          "symbol": "Mid Freq",
+          "ui": "Mid Freq",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        }
+      ]
+    },
+    "105": {
+      "symbol": "HD2_AmpGCougar800",
+      "ui_name": "PUNCH",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.26,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.65,
+          "source": "plist"
+        },
+        {
+          "id": 110,
+          "symbol": "LowMid",
+          "ui": "Low Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.25,
+          "source": "plist"
+        },
+        {
+          "id": 90,
+          "symbol": "HighMid",
+          "ui": "High Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.6,
+          "source": "plist"
+        },
+        {
+          "id": 23,
+          "symbol": "ChVol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.88,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 111,
+          "symbol": "Boost",
+          "ui": "Boost",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.47,
+          "source": "plist"
+        },
+        {
+          "id": 112,
+          "symbol": "Contour",
+          "ui": "Contour",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        }
+      ]
+    },
+    "114": {
+      "symbol": "HD2_AmpUSDripmanNorm",
+      "ui_name": "VINTAGE",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 117,
+          "symbol": "Norm Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.3,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 18,
+          "symbol": "Mid",
+          "ui": "Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.68,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 118,
+          "symbol": "Bright",
+          "ui": "Bright",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 23,
+          "symbol": "ChVol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 27,
+          "symbol": "Sag",
+          "ui": "Sag",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 28,
+          "symbol": "Hum",
+          "ui": "Hum",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 29,
+          "symbol": "Ripple",
+          "ui": "Ripple",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 30,
+          "symbol": "Bias",
+          "ui": "Bias",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 31,
+          "symbol": "BiasX",
+          "ui": "Bias X",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        }
+      ]
+    },
+    "124": {
+      "symbol": "HD2_AmpTucknGo",
+      "ui_name": "ROUND",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.65,
+          "source": "plist"
+        },
+        {
+          "id": 110,
+          "symbol": "LowMid",
+          "ui": "Low Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 90,
+          "symbol": "HighMid",
+          "ui": "High Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "source": "plist"
+        },
+        {
+          "id": 23,
+          "symbol": "ChVol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 27,
+          "symbol": "Sag",
+          "ui": "Sag",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 28,
+          "symbol": "Hum",
+          "ui": "Hum",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 29,
+          "symbol": "Ripple",
+          "ui": "Ripple",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 30,
+          "symbol": "Bias",
+          "ui": "Bias",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.66,
+          "source": "plist"
+        },
+        {
+          "id": 31,
+          "symbol": "BiasX",
+          "ui": "Bias X",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        }
+      ]
+    },
+    "128": {
+      "symbol": "P38_AmpSVBeastNrm",
+      "ui_name": "GRIT",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.53,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.52,
+          "source": "plist"
+        },
+        {
+          "id": 18,
+          "symbol": "Mid",
+          "ui": "Mid",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.67,
+          "source": "plist"
+        },
+        {
+          "id": 130,
+          "symbol": "MidFreq",
+          "ui": "Mid Freq",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.68,
+          "source": "plist"
+        },
+        {
+          "id": 23,
+          "symbol": "ChVol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.8,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.9,
+          "source": "plist"
+        },
+        {
+          "id": 27,
+          "symbol": "Sag",
+          "ui": "Sag",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 28,
+          "symbol": "Hum",
+          "ui": "Hum",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.33,
+          "source": "plist"
+        },
+        {
+          "id": 29,
+          "symbol": "Ripple",
+          "ui": "Ripple",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.375,
+          "source": "plist"
+        },
+        {
+          "id": 30,
+          "symbol": "Bias",
+          "ui": "Bias",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 31,
+          "symbol": "BiasX",
+          "ui": "Bias X",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        }
+      ]
+    },
+    "135": {
+      "symbol": "P38_AmpObsidian7000",
+      "ui_name": "MODERN",
+      "category": "AMP",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive Gain",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Drive Level",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.6,
+          "source": "plist"
+        },
+        {
+          "id": 136,
+          "symbol": "Grunt",
+          "ui": "Grunt",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 137,
+          "symbol": "Attack",
+          "ui": "Attack",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 139,
+          "symbol": "Blend",
+          "ui": "Drive Blend",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": -20,
+          "max": 20,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 153,
+          "symbol": "LoMidFreq",
+          "ui": "Lo Mid Freq",
+          "type": "int",
+          "min": 0,
+          "max": 2,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 159,
+          "symbol": "LoMid",
+          "ui": "Lo Mid",
+          "type": "float",
+          "min": -15,
+          "max": 15,
+          "default": -3,
+          "source": "plist"
+        },
+        {
+          "id": 161,
+          "symbol": "HiMidFreq",
+          "ui": "Hi Mid Freq",
+          "type": "int",
+          "min": 0,
+          "max": 2,
+          "default": -3,
+          "source": "plist"
+        },
+        {
+          "id": 85,
+          "symbol": "HiMid",
+          "ui": "Hi Mid",
+          "type": "float",
+          "min": -15,
+          "max": 15,
+          "default": -15,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": -20,
+          "max": 20,
+          "default": 4,
+          "source": "plist"
+        },
+        {
+          "id": 26,
+          "symbol": "Master",
+          "ui": "Master",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 23,
+          "symbol": "ChVol",
+          "ui": "Ch Vol",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.8,
+          "source": "plist"
+        }
+      ]
+    },
+    "297": {
+      "symbol": "HD2_CabMicIr_1x12Epicenter",
+      "ui_name": "1x12 Epicenter",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "310": {
+      "symbol": "HD2_CabMicIr_1x15AmpegB15",
+      "ui_name": "1x15 Ampeg B15",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "313": {
+      "symbol": "HD2_CabMicIr_4x10AmpegPro",
+      "ui_name": "4x10 Ampeg Pro",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "316": {
+      "symbol": "HD2_CabMicIr_4x10Garden",
+      "ui_name": "4x10 Garden",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "318": {
+      "symbol": "HD2_CabMicIr_8x10SVTAV",
+      "ui_name": "8x10 SVT AV",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "320": {
+      "symbol": "HD2_CabMicIr_2x15USDripman",
+      "ui_name": "2x15 US Dripman",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "323": {
+      "symbol": "HD2_CabMicIr_6x10CaliPower",
+      "ui_name": "6x10 Cali Power",
+      "category": "CAB",
+      "params": [
+        {
+          "id": 278,
+          "symbol": "LowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 19.9,
+          "source": "plist"
+        },
+        {
+          "id": 281,
+          "symbol": "HighCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 20100,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "435": {
+      "symbol": "MM_ScriptModPhaser_Stereo",
+      "ui_name": "PHASER",
+      "category": "MOD",
+      "params": [
+        {
+          "id": 351,
+          "symbol": "TempoSync1",
+          "ui": "SYNC",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 428,
+          "symbol": "Rate",
+          "ui": "Rate",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 352,
+          "symbol": "SyncSelect1",
+          "ui": "Note",
+          "type": "int",
+          "min": 1,
+          "max": 19,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 384,
+          "symbol": "Spread",
+          "ui": "Spread",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.67,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 1,
+          "source": "plist"
+        }
+      ]
+    },
+    "439": {
+      "symbol": "MM_GrayFlanger_Stereo",
+      "ui_name": "FLANGER",
+      "category": "MOD",
+      "params": [
+        {
+          "id": 351,
+          "symbol": "TempoSync1",
+          "ui": "SYNC",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 428,
+          "symbol": "Rate",
+          "ui": "Rate",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 352,
+          "symbol": "SyncSelect1",
+          "ui": "Note",
+          "type": "int",
+          "min": 1,
+          "max": 19,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 436,
+          "symbol": "Width",
+          "ui": "Width",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.78,
+          "source": "plist"
+        },
+        {
+          "id": 437,
+          "symbol": "Manual",
+          "ui": "Manual",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.77,
+          "source": "plist"
+        },
+        {
+          "id": 438,
+          "symbol": "Regen",
+          "ui": "Regen",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.56,
+          "source": "plist"
+        },
+        {
+          "id": 384,
+          "symbol": "Spread",
+          "ui": "Spread",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.125,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 415,
+          "symbol": "Headroom",
+          "ui": "Headroom",
+          "type": "float",
+          "min": -12,
+          "max": 12,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "442": {
+      "symbol": "MM_PlastiChorus_Stereo",
+      "ui_name": "CHORUS",
+      "category": "MOD",
+      "params": [
+        {
+          "id": 351,
+          "symbol": "TempoSync1",
+          "ui": "SYNC",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 428,
+          "symbol": "Rate",
+          "ui": "Rate",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 352,
+          "symbol": "SyncSelect1",
+          "ui": "Note",
+          "type": "int",
+          "min": 1,
+          "max": 19,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 71,
+          "symbol": "Depth",
+          "ui": "Depth",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "source": "plist"
+        },
+        {
+          "id": 440,
+          "symbol": "Mode",
+          "ui": "Mode",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 198,
+          "symbol": "Tone",
+          "ui": "Tone",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.75,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 415,
+          "symbol": "Headroom",
+          "ui": "Headroom",
+          "type": "float",
+          "min": -12,
+          "max": 12,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 384,
+          "symbol": "Spread",
+          "ui": "Spread",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        }
+      ]
+    },
+    "473": {
+      "symbol": "MM_VintageDigitalDelay_Stereo",
+      "ui_name": "DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "id": 351,
+          "symbol": "TempoSync1",
+          "ui": "SYNC",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 377,
+          "symbol": "Time",
+          "ui": "Time",
+          "type": "float",
+          "min": 0,
+          "max": 4,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 352,
+          "symbol": "SyncSelect1",
+          "ui": "Note",
+          "type": "int",
+          "min": 1,
+          "max": 19,
+          "default": 6,
+          "source": "plist"
+        },
+        {
+          "id": 381,
+          "symbol": "Feedback",
+          "ui": "Feedback",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "source": "plist"
+        },
+        {
+          "id": 443,
+          "symbol": "BitDepth",
+          "ui": "Bit Depth",
+          "type": "int",
+          "min": 0,
+          "max": 7,
+          "default": 4,
+          "source": "plist"
+        },
+        {
+          "id": 454,
+          "symbol": "SampleRate",
+          "ui": "Sample Rate",
+          "type": "int",
+          "min": 0,
+          "max": 7,
+          "default": 3,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 428,
+          "symbol": "Rate",
+          "ui": "Rate",
+          "type": "float",
+          "min": 0.1,
+          "max": 8,
+          "default": 0.2,
+          "source": "plist"
+        },
+        {
+          "id": 71,
+          "symbol": "Depth",
+          "ui": "Depth",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.2,
+          "source": "plist"
+        },
+        {
+          "id": 414,
+          "symbol": "Scale",
+          "ui": "Scale",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.75,
+          "source": "plist"
+        },
+        {
+          "id": 415,
+          "symbol": "Headroom",
+          "ui": "Headroom",
+          "type": "float",
+          "min": -12,
+          "max": 12,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "474": {
+      "symbol": "P38_Looper_OneSwitch_Stereo",
+      "ui_name": "LOOPER",
+      "category": "DELAY",
+      "params": [
+        {
+          "id": 475,
+          "symbol": "Playback",
+          "ui": "Playback",
+          "type": "float",
+          "min": -60,
+          "max": 0,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 477,
+          "symbol": "Overdub",
+          "ui": "Overdub",
+          "type": "float",
+          "min": -60,
+          "max": 0,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 479,
+          "symbol": "lowCut",
+          "ui": "Low Cut",
+          "type": "float",
+          "min": 19.9,
+          "max": 500,
+          "default": 166,
+          "source": "plist"
+        },
+        {
+          "id": 480,
+          "symbol": "highCut",
+          "ui": "High Cut",
+          "type": "float",
+          "min": 500,
+          "max": 20100,
+          "default": 2800,
+          "source": "plist"
+        }
+      ]
+    },
+    "587": {
+      "symbol": "MM_Bighorn_Mono",
+      "ui_name": "FUZZ",
+      "category": "DIST",
+      "params": [
+        {
+          "id": 586,
+          "symbol": "Sustain",
+          "ui": "Sustain",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 198,
+          "symbol": "Tone",
+          "ui": "Tone",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        }
+      ]
+    },
+    "598": {
+      "symbol": "MM_Minotaur_Mono",
+      "ui_name": "OVERDRIVE",
+      "category": "DIST",
+      "params": [
+        {
+          "id": 99,
+          "symbol": "Gain",
+          "ui": "Gain",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.42,
+          "source": "plist"
+        },
+        {
+          "id": 198,
+          "symbol": "Tone",
+          "ui": "Tone",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.53,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.6,
+          "source": "plist"
+        }
+      ]
+    },
+    "608": {
+      "symbol": "MM_ZeroAmpBassDI_Mono",
+      "ui_name": "DISTORT",
+      "category": "DIST",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.65,
+          "source": "plist"
+        },
+        {
+          "id": 17,
+          "symbol": "Bass",
+          "ui": "Bass",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.59,
+          "source": "plist"
+        },
+        {
+          "id": 19,
+          "symbol": "Treble",
+          "ui": "Treble",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.3,
+          "source": "plist"
+        },
+        {
+          "id": 20,
+          "symbol": "Presence",
+          "ui": "Presence",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 139,
+          "symbol": "Blend",
+          "ui": "Blend",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.4,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.48,
+          "source": "plist"
+        }
+      ]
+    },
+    "609": {
+      "symbol": "MM_KinkyBoost_Mono",
+      "ui_name": "BOOST",
+      "category": "DIST",
+      "params": [
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.55,
+          "source": "plist"
+        },
+        {
+          "id": 111,
+          "symbol": "Boost",
+          "ui": "Boost",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 118,
+          "symbol": "Bright",
+          "ui": "Bright",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "620": {
+      "symbol": "MM_Mutant_Mono",
+      "ui_name": "MUTANT",
+      "category": "SYNTH",
+      "params": [
+        {
+          "id": 440,
+          "symbol": "Mode",
+          "ui": "Mode",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 616,
+          "symbol": "Peak",
+          "ui": "Peak",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.8,
+          "source": "plist"
+        },
+        {
+          "id": 99,
+          "symbol": "Gain",
+          "ui": "Gain",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.15,
+          "source": "plist"
+        },
+        {
+          "id": 617,
+          "symbol": "Range",
+          "ui": "Range",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 1,
+          "symbol": "Drive",
+          "ui": "Drive",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "623": {
+      "symbol": "MM_SynthString_Mono",
+      "ui_name": "STRING",
+      "category": "SYNTH",
+      "params": [
+        {
+          "id": 351,
+          "symbol": "TempoSync1",
+          "ui": "SYNC",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 431,
+          "symbol": "Speed",
+          "ui": "Speed",
+          "type": "float",
+          "min": 0,
+          "max": 15,
+          "default": 0.69,
+          "source": "plist"
+        },
+        {
+          "id": 352,
+          "symbol": "SyncSelect1",
+          "ui": "Note",
+          "type": "int",
+          "min": 0,
+          "max": 18,
+          "default": 6,
+          "source": "plist"
+        },
+        {
+          "id": 621,
+          "symbol": "Freq",
+          "ui": "Freq",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.89,
+          "source": "plist"
+        },
+        {
+          "id": 137,
+          "symbol": "Attack",
+          "ui": "Attack",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 622,
+          "symbol": "Pitch",
+          "ui": "Pitch",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "625": {
+      "symbol": "MM_Growler_Mono",
+      "ui_name": "GROWL",
+      "category": "SYNTH",
+      "params": [
+        {
+          "id": 351,
+          "symbol": "TempoSync1",
+          "ui": "SYNC",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 431,
+          "symbol": "Speed",
+          "ui": "Speed",
+          "type": "float",
+          "min": 0,
+          "max": 15,
+          "default": 0.84,
+          "source": "plist"
+        },
+        {
+          "id": 352,
+          "symbol": "SyncSelect1",
+          "ui": "Note",
+          "type": "int",
+          "min": 0,
+          "max": 18,
+          "default": 6,
+          "source": "plist"
+        },
+        {
+          "id": 621,
+          "symbol": "Freq",
+          "ui": "Freq",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.39,
+          "source": "plist"
+        },
+        {
+          "id": 624,
+          "symbol": "Q",
+          "ui": "Q",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.84,
+          "source": "plist"
+        },
+        {
+          "id": 622,
+          "symbol": "Pitch",
+          "ui": "Pitch",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "627": {
+      "symbol": "MM_BassOctaver_Mono",
+      "ui_name": "OCTAVE",
+      "category": "SYNTH",
+      "params": [
+        {
+          "id": 551,
+          "symbol": "Normal",
+          "ui": "Normal",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 626,
+          "symbol": "Octave",
+          "ui": "Octave",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.85,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 198,
+          "symbol": "Tone",
+          "ui": "Tone",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        }
+      ]
+    },
+    "638": {
+      "symbol": "MM_DeluxeComp_Mono",
+      "ui_name": "DELUXE",
+      "category": "COMP",
+      "params": [
+        {
+          "id": 601,
+          "symbol": "Threshold",
+          "ui": "Threshold",
+          "type": "float",
+          "min": -60,
+          "max": 0,
+          "default": -37.1,
+          "source": "plist"
+        },
+        {
+          "id": 628,
+          "symbol": "Ratio",
+          "ui": "Ratio",
+          "type": "int",
+          "min": 0,
+          "max": 5,
+          "default": 3,
+          "source": "plist"
+        },
+        {
+          "id": 137,
+          "symbol": "Attack",
+          "ui": "Attack",
+          "type": "float",
+          "min": 0,
+          "max": 0.2,
+          "default": 0.038,
+          "source": "plist"
+        },
+        {
+          "id": 635,
+          "symbol": "Release",
+          "ui": "Release",
+          "type": "float",
+          "min": 0.05,
+          "max": 2.5,
+          "default": 0.2,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 36,
+          "default": 7,
+          "source": "plist"
+        },
+        {
+          "id": 637,
+          "symbol": "Knee",
+          "ui": "Knee",
+          "type": "float",
+          "min": 0,
+          "max": 20,
+          "default": 6,
+          "source": "plist"
+        }
+      ]
+    },
+    "648": {
+      "symbol": "MM_LAStudioComp_Mono",
+      "ui_name": "LA COMP",
+      "category": "COMP",
+      "params": [
+        {
+          "id": 639,
+          "symbol": "PeakReduction",
+          "ui": "Peak Reduc.",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.62,
+          "source": "plist"
+        },
+        {
+          "id": 99,
+          "symbol": "Gain",
+          "ui": "Gain",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.62,
+          "source": "plist"
+        },
+        {
+          "id": 642,
+          "symbol": "Type",
+          "ui": "Type",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "default": 0.25,
+          "source": "plist"
+        },
+        {
+          "id": 646,
+          "symbol": "Emphasis",
+          "ui": "Emphasis",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.09,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -120,
+          "max": 12,
+          "default": 0,
+          "source": "plist"
+        }
+      ]
+    },
+    "650": {
+      "symbol": "MM_AmpegOctoComp_Mono",
+      "ui_name": "OPTICAL",
+      "category": "COMP",
+      "params": [
+        {
+          "id": 649,
+          "symbol": "Compression",
+          "ui": "Compress",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 635,
+          "symbol": "Release",
+          "ui": "Release",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.25,
+          "source": "plist"
+        },
+        {
+          "id": 139,
+          "symbol": "Blend",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 0.65,
+          "source": "plist"
+        }
+      ]
+    },
+    "655": {
+      "symbol": "MM_RochesterComp_Mono",
+      "ui_name": "LIMITER",
+      "category": "COMP",
+      "params": [
+        {
+          "id": 99,
+          "symbol": "Gain",
+          "ui": "Gain",
+          "type": "float",
+          "min": -15,
+          "max": 15,
+          "default": 3,
+          "source": "plist"
+        },
+        {
+          "id": 601,
+          "symbol": "Threshold",
+          "ui": "Threshold",
+          "type": "float",
+          "min": -40,
+          "max": 22,
+          "default": -24,
+          "source": "plist"
+        },
+        {
+          "id": 628,
+          "symbol": "Ratio",
+          "ui": "Ratio",
+          "type": "float",
+          "min": 1,
+          "max": 40,
+          "default": 10,
+          "source": "plist"
+        },
+        {
+          "id": 137,
+          "symbol": "Attack",
+          "ui": "Attack",
+          "type": "float",
+          "min": 0,
+          "max": 0.02,
+          "default": 0,
+          "source": "plist"
+        },
+        {
+          "id": 635,
+          "symbol": "Release",
+          "ui": "Release",
+          "type": "float",
+          "min": 0.1,
+          "max": 3,
+          "default": 0.1,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -20,
+          "max": 20,
+          "default": 10,
+          "source": "plist"
+        },
+        {
+          "id": 637,
+          "symbol": "Knee",
+          "ui": "Knee",
+          "type": "float",
+          "min": 0,
+          "max": 20,
+          "default": 0.44,
+          "source": "plist"
+        },
+        {
+          "id": 363,
+          "symbol": "Mix",
+          "ui": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "source": "plist"
+        }
+      ]
+    },
+    "667": {
+      "symbol": "MM_GateNoiseGateMono",
+      "ui_name": "NOISE GATE",
+      "category": "GATE",
+      "source": "plist-unlisted",
+      "note": "Not marked compatible in AssetDefs.plist (no compatibleDevices; its friendlyName is a copy of another asset's), but the device reports it in slot 0 and its params match the wire.",
+      "params": [
+        {
+          "id": 601,
+          "symbol": "Threshold",
+          "ui": "Threshold",
+          "type": "float",
+          "min": -96,
+          "max": 0,
+          "default": -48,
+          "source": "plist"
+        },
+        {
+          "id": 357,
+          "symbol": "Decay",
+          "ui": "Decay",
+          "type": "float",
+          "min": 0.01,
+          "max": 1,
+          "default": 0.5,
+          "source": "plist"
+        },
+        {
+          "id": 138,
+          "symbol": "Level",
+          "ui": "Level",
+          "type": "float",
+          "min": -60,
+          "max": 6,
+          "default": 0.55,
+          "source": "plist"
+        }
+      ]
+    }
+  }
+}

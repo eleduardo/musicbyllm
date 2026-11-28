@@ -848,3 +848,9 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 ## Appendix B: Change log
 
 - 1.0 (2026-11-28): initial definition from static analysis of POD Express Edit 1.20 and five captures (drive sweep, comp off, amp changes, preset switching, live session).
+- 1.0 notes (2026-11-28, plan 0002b): findings from deriving `catalog/models.json` out of `AssetDefs.plist` and `P38SymbolTable.dat`. No definition is changed and the version stays 1.0. They will be folded into §8.1 / Appendix A in a later spec revision.
+  - §8.1 [C]: the header's second u32, documented as `poolSize`, equals the **total file length** (16383 for 720 entries), not the pool size. Readers do not need it: the names are at `8 + 12·count + offset`.
+  - Appendix A [C]: the Gate **is** in `AssetDefs.plist` (`MM_GateNoiseGateMono`, `GATE` category), but with no `compatibleDevices`, and with friendlyName "PV Panama", copied from another asset. Its params match the wire: `Threshold` −96..0, default −48; `Decay` 0.01..1, default 0.5; `Level` −60..6, default 0.55.
+  - Appendix A [C]: the "Amp params as seen on the wire" are per-model plist params, not wire-only. `Boost` and `Contour` are on PUNCH; `Mid` and `MidFreq` are on GRIT (plus `Mid` on VINTAGE, STUDIO and DEEP). In `04_presets_switching`, the app reads exactly each model's plist param list.
+  - Appendix A [C]: three int params have defaults that are not valid ints: LA COMP `Type` 0.25, DEEP `Voice` 0.3, and MODERN `HiMidFreq` −3, which is outside 0..2. On the wire these params read back as in-range integers. The preset schema rounds and clamps the defaults to 0.
+  - [?]: the app's `default_preset_bass.json` carries params that are in neither the plist nor the captures: Cab `Mic`, `Position`, `Distance` and `Angle`, and OPTICAL comp `Mix`. Whether the device accepts them is unknown.

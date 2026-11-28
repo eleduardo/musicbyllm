@@ -1,7 +1,7 @@
 ---
 id: 0002b
 title: POD Express model catalog, preset schema and Python validator
-status: ready
+status: done
 layer: modeler
 phase: 0-contract
 depends_on: [0001]
@@ -18,7 +18,7 @@ depends_on: [0001]
 
 ## Scope
 - In:
-  - copying the raw captures into the repo
+  - verifying and committing the raw captures (already in place)
   - `tools/extract_pod_catalog.py` → `catalog/models.json`
   - `tools/gen_schema.py` (generic entry point + POD generator)
   - `tools/validate_preset.py`
@@ -26,7 +26,7 @@ depends_on: [0001]
 - Out: applying presets (0003b), the simulator (0004b), the Katana (0002a), and any spec changes beyond recording findings in §12 / Appendix B.
 
 ## Tasks
-1. **Captures.** Copy the five POD Express captures (`01_drive_sweep`, `02_compressor_block_off`, `03_amp_off_to_different_models`, `04_presets_switching`, plus the live session capture) from `~/Desktop/podexpress/` into `modelers/line6/podexpress/bass/captures/`, unmodified. **Check:** `reference/podx.py decode captures/*` regenerates transcripts identical to `decoded/` (paths aside).
+1. **Captures.** The five POD Express captures are already in `modelers/line6/podexpress/bass/captures/`. They were restored on 2026-11-28 from the copies staged during reverse engineering, because the Desktop originals were deleted. Verify them; don't re-copy. **Check:** `reference/podx.py decode captures/*` regenerates transcripts identical to `decoded/` (paths aside). Commit the captures as their own commit: `chore(podexpress): add raw captures`.
 2. **Catalog.** Write `tools/extract_pod_catalog.py`. It reads `AssetDefs.plist` and `P38SymbolTable.dat` from the installed POD Express Edit app (path as an argument; locate it under `/Applications/Line6`), and writes `catalog/models.json`:
    `{ "slots": [{index, block, preset_key, stereo, allowed_models:[id]}], "null_models": {"mono":607,"stereo":349}, "models": {id: {symbol, ui_name, category, params:[{id, symbol, ui, type, min, max, default}]}} }`.
    Add the Gate params and the extra Amp params (Boost, Contour, Mid, MidFreq), which are known only from the wire (spec Appendix A notes); mark them `"source": "wire"`. Do **not** commit the vendor's plist or `.dat` files; only the derived JSON. **Check:** every model and param in spec Appendix A appears in `models.json` with the same id, range and default, verified by a script, not by eye.
@@ -49,8 +49,33 @@ depends_on: [0001]
 6. **Docs.** Update `docs/architecture/preset-schema.md` (add the POD example, and note that schemas are device-native and differ in shape) and the POD README. Record any catalog gaps or oddities in the roadmap Inbox. **Check:** the doc examples validate.
 
 ## Done when
-- [ ] all checks pass, and the human approved the shape (task 3)
-- [ ] roadmap updated; findings are in the Inbox
+- [x] all checks pass, and the human approved the shape (task 3)
+- [x] roadmap updated; findings are in the Inbox
 
 ## Log
 - 2026-11-28: plan written.
+- 2026-11-28: started on branch `plan/0002b-podexpress-preset-schema`. Task 1 is blocked: `~/Desktop/podexpress/` does not exist, and no copy of the captures was found under `~`. Asked the human for their location. Task 2 does not depend on the captures, so it goes ahead.
+- 2026-11-28: the human restored the captures into `captures/` and changed task 1 to "verify, don't re-copy".
+  - **Task 1 done.** `podx.py decode` on all five captures reproduces `decoded/*.txt` byte for byte (538 / 9 / 382 / 547 / 601 lines). SHA-256 hashes are unchanged before and after. Committed as `chore(podexpress): add raw captures`.
+  - **Task 2 done.** `tools/extract_pod_catalog.py` writes `catalog/models.json` (7 slots, 32 models, 208 params). Two runs give byte-identical output. `tools/check_pod_catalog.py` checks it against Appendix A: 31 models and 212 params, OK. A mutated copy fails with 3 named mismatches.
+  - Ruling: the Gate and the extra Amp params come from the plist (`"source": "plist"`), not `"wire"`. The plist does contain `MM_GateNoiseGateMono`. It has no `compatibleDevices`, and its friendlyName is "PV Panama", copied from another asset. It is included as `"source": "plist-unlisted"`, with ui_name "NOISE GATE". Boost and Contour are on PUNCH; Mid and MidFreq are on GRIT, VINTAGE, STUDIO and DEEP. The wire reads in `04_presets_switching` match each model's plist param list exactly, so no param is wire-only. If this is wrong, a wire-only param would be missing from the schema; the 0003b read-back would show it.
+  - Finding: `P38SymbolTable.dat`'s second header u32 equals the file length (16383), not the pool size that §8.1 says.
+  - Finding: three int params have catalog defaults that are not valid ints: LA COMP `Type` 0.25, DEEP `Voice` 0.3, and MODERN `HiMidFreq` −3, which is outside 0..2. On the wire these params read back as in-range integers.
+- 2026-11-28: **Task 3.** Showed the human the proposed shape and an example with every slot on; the human approved it.
+  - Approved additions to the starting proposal:
+    - `params` may be partial: a missing param takes the catalog default, and the driver writes every param.
+    - `model: null` is allowed on every slot, Gate included. Gate off is [I].
+    - Keys are strict: unknown slots, params and meta fields are rejected.
+    - Int params take integers only.
+    - Per-model rules use `if`/`then`, not `oneOf`.
+    - Tempo is left out.
+- 2026-11-28: **Tasks 4–6 done. Plan done.**
+  - **Task 4.** `tools/gen_schema.py <device dir>` dispatches on `device.json` `id` through `tools/schemagen/GENERATORS`; 0002a adds `schemagen/katana.py` plus one registry line. Its options are `--check` and `--stdout`. Two runs give the same SHA-256 (`9d580ef6…` at commit time); for the Katana it currently reports "no schema generator". `tools/validate_preset.py` finds the schema through `meta.schema`. It uses `jsonschema` when installed, and otherwise a built-in checker for the keyword subset in `schemagen/common.py`. The built-in checker refuses any other keyword. Errors read `path: message`.
+  - **Task 5.** `default.json` and `dont-stop-believin.json` pass. Each `invalid-*` example fails with exactly one error: `slots.Comp.model`, `slots.Amp.params` ('Contour') and `slots.Amp.params.Drive` respectively. Both engines agree.
+  - **Task 6.** Updated `preset-schema.md` (POD example; shapes differ per device; the rule-4 and rule-5 exceptions; the commands) and the POD README. The doc's POD example validates on both engines; the Katana example is skipped until 0002a. Findings are recorded in spec Appendix B (notes only, still version 1.0) and in the roadmap Inbox.
+  - Tests: `tools/tests/test_preset_tools.py`, 22 tests. They are green with `uv run` and with `uv run --with jsonschema`; the second run adds the engine-agreement test.
+  - Ruling: a block that is off has `params` checked with `{"maxProperties": 0}`, not `false`. jsonschema reports a `false` subschema at the parent's path (`slots.Synth`, not `slots.Synth.params`). As a result, `"params": {}` is accepted on an off block, which is harmless.
+  - Ruling: the int params whose catalog default is invalid (see the task 2 finding) get a rounded and clamped `default` of 0, with a `$comment`. If that is wrong, a preset that leaves the param out gets 0 rather than the device's own value, so 0003b should read these back.
+  - Learned:
+    - The app reads exactly each model's plist param list on preset load. AssetDefs is therefore the param authority, and wire-only params were not needed.
+    - Values are float32 on the device. The catalog stores the shortest decimal that round-trips (19.9, not 19.899999618530273), so readbacks must be normalised the same way (Inbox).

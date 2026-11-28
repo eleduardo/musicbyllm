@@ -1,21 +1,22 @@
 # Preset schema (the contract)
 
 > **Summary:** Each device has one JSON Schema for a *complete* preset, generated from its catalog. The AI produces it, the Glue layer validates and stores it, and the Driver consumes it. Never hand-edit a generated schema.
-> **Status:** proposed (plan 0002b creates the POD schema and the shared tools; plan 0002a adds the Katana).
+> **Status:** proposed. The POD schema and the shared tools exist (plan 0002b); plan 0002a adds the Katana.
 
 ## Rules
 
 1. **One schema per device and spec version:** `modelers/<…>/schema/preset.schema.json`, `$id` = schema id.
-2. **Generated, not written by hand.** `tools/gen_schema` reads the catalog (`addresses.json` / `symbols.json`) and emits the schema. A catalog change regenerates the schema in the same commit.
-3. **Device-native shape.** The schema mirrors the device's own structure:
+2. **Generated, not written by hand.** `uv run tools/gen_schema.py <device dir>` reads the device's catalog and emits the schema. It dispatches on `device.json` `id` to a per-device generator in `tools/schemagen/`. The POD reads `catalog/models.json`; the Katana will read `addresses.json` (plan 0002a). A catalog change regenerates the schema in the same commit; `--check` fails if the committed schema is stale. Generators use the stdlib only and their output is deterministic.
+3. **Device-native shape.** The schema mirrors the device's own structure, so schemas **differ in shape**, not just in values:
    - Katana: blocks and variations, e.g. `Drive(1).drive-type`
-   - POD: slots and models
-   There are no cross-device field names.
-4. **Complete, not a diff.** A preset fully defines the device state that the driver applies. Defaults come from the catalog `init`.
-5. **Enums are labels.** Use `"BASS DI"`, not `12`. Ranges are user units (before `ofs`).
+   - POD: slots and models, e.g. `slots.Amp.model` + `slots.Amp.params.Drive`
+   There are no cross-device field names (ADR-0002). Each device's conventions (labels vs symbols, units, optional parts) are documented in its schema's `description`s.
+4. **Complete, not a diff.** A preset fully defines the device state that the driver applies. Defaults come from the catalog (Katana `init`, POD `default`). A schema may let a preset leave a value out *only* where the default is fixed by the catalog; the driver then writes the default, never "whatever the device has". The POD allows partial `params` this way.
+5. **Enums are labels.** Use `"BASS DI"`, not `12`. Ranges are user units (before `ofs`). Device-native exception: the POD names models by their wire symbol (`"HD2_AmpGCougar800"`, its UI name PUNCH is in the schema description), and its values are engine units (spec §8.5) because that is what the device stores.
 6. **Meta block (shared by all devices):** `{ schema, name, intent?, notes?, generated_by? }`. `meta.schema` is the **only** field the glue reads; it routes the preset to a driver (ADR-0007).
 7. **Versioning:** a schema version is bumped when the catalog changes shape. Drivers list the versions they accept and migrate older presets; `StateRead` emits the current version. Library data is never rewritten silently.
 8. **The driver re-validates.** Validation in tonelab, the AI harness or the glue is a convenience; the driver's entry check is authoritative.
+9. **Validating by hand:** `uv run tools/validate_preset.py <preset.json> ...` finds the schema through `meta.schema`, uses `jsonschema` if installed (`uv run --with jsonschema …`) and otherwise a built-in checker for the keyword subset the generators emit (`tools/schemagen/common.py`). Errors read `path: message`, e.g. `slots.Amp.params.Drive: 1.5 is greater than the maximum of 1`.
 
 ## Example (Katana, abbreviated)
 
@@ -27,3 +28,27 @@
   "Drive(2)": { "drive-type": "BASS OD", "drive-drive": 30 }
 }
 ```
+
+## Example (POD Express Bass)
+
+Schema: `modelers/line6/podexpress/bass/schema/preset.schema.json`; more in `schema/examples/`.
+
+```json
+{
+  "meta": { "schema": "line6.podexpress.bass@1.0", "name": "Don't Stop Believin'", "intent": "Journey, warm round pick tone" },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono", "params": { "Threshold": -60 } },
+    "Amp": { "model": "P38_AmpSVBeastNrm", "params": { "Drive": 0.3, "Mid": 0.62, "MidFreq": 1 } },
+    "Cab": { "model": "HD2_CabMicIr_8x10SVTAV", "params": { "HighCut": 9000 } },
+    "Comp": { "model": "MM_LAStudioComp_Mono", "params": { "PeakReduction": 0.45 } },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}
+```
+
+- Every slot except `Cab` is required (slot 1 is unknown and excluded). `model` is one of the slot's allowed models, or `null` for "block off" (the slot's null model on the wire, spec §8.3).
+- `params` holds only params of the chosen model, in engine units; any left out take the catalog default.
+- `Cab` may be omitted: the device sets it from the Amp (spec §8.2).
+- `meta.name` is not written to the device until preset saving is understood (spec §12 item 2).

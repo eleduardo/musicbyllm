@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Invalid: value out of range",
+    "notes": "Must fail at slots.Amp.params.Drive: the engine range is 0..1."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono" },
+    "Amp": { "model": "HD2_AmpTucknGo", "params": { "Drive": 1.5 } },
+    "Comp": { "model": null },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}

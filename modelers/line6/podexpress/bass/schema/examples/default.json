@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Default",
+    "intent": "Neutral starting point: the app's default bass chain with Synth and Mod/Delay off.",
+    "notes": "Every param is written out with its catalog default. Same models as POD Express Edit's default_preset_bass.json."
+  },
+  "slots": {
+    "Gate": {
+      "model": "MM_GateNoiseGateMono",
+      "params": {
+        "Threshold": -48,
+        "Decay": 0.5,
+        "Level": 0.55
+      }
+    },
+    "Amp": {
+      "model": "HD2_AmpTucknGo",
+      "params": {
+        "Drive": 0.45,
+        "Bass": 0.65,
+        "LowMid": 0.5,
+        "HighMid": 0.5,
+        "Treble": 0.7,
+        "ChVol": 1,
+        "Master": 1,
+        "Sag": 0.5,
+        "Hum": 0.5,
+        "Ripple": 0.5,
+        "Bias": 0.66,
+        "BiasX": 0.5
+      }
+    },
+    "Cab": {
+      "model": "HD2_CabMicIr_1x15AmpegB15",
+      "params": {
+        "LowCut": 19.9,
+        "HighCut": 20100,
+        "Level": 0
+      }
+    },
+    "Comp": {
+      "model": "MM_AmpegOctoComp_Mono",
+      "params": {
+        "Compression": 0.5,
+        "Release": 0.25,
+        "Blend": 1,
+        "Level": 0.65
+      }
+    },
+    "Synth": {
+      "model": null
+    },
+    "Drive": {
+      "model": "MM_Minotaur_Mono",
+      "params": {
+        "Gain": 0.42,
+        "Tone": 0.53,
+        "Level": 0.6
+      }
+    },
+    "ModDelay": {
+      "model": null
+    }
+  }
+}
