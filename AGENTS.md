@@ -19,7 +19,7 @@ The layers talk through one contract: the **per-device preset schema** (`docs/ar
 ## Where to look
 
 - **Doc map:** `docs/README.md`. Start here for anything non-trivial.
-- **A device's protocol:** `modelers/<vendor>/<family>/<model>/` (`*ProtocolDefinition.md` is the source of truth).
+- **A device's protocol:** `modelers/<vendor>/<family>/<model>/` (`spec/*ProtocolDefinition.md` is the source of truth; `device.json` lists the paths and capabilities).
 - **Why something is the way it is:** `docs/decisions/` (ADRs). Build order and fakes: ADR-0006.
 - **What to work on:** `docs/plans/roadmap.md`, then the plan file.
 
@@ -42,6 +42,7 @@ The layers talk through one contract: the **per-device preset schema** (`docs/ar
 - **Test vectors are verbatim captured frames** (spec §11). Every implementation must pass them.
 - **Raw captures (`captures/`) are evidence.** Never edit them.
 - **Katana checksum is additive**, `(128 - sum % 128) % 128`, not XOR.
+- **Python runs through `uv`.** Execute with `uv run`, and manage dependencies with `uv add` (`uv add --script <file>` for standalone scripts, which records them as PEP 723 inline metadata). Never use `pip install` or a bare `python3`.
 
 ## Dev loop
 
@@ -50,6 +51,6 @@ No amp needed: `sim_katana.py` (plan 0004) is the device fake, and `tools/tonela
 ## Commands
 
 ```bash
-python3 modelers/boss/katana/bass110/katana.py selftest
-python3 modelers/line6/podexpress/bass/podx.py selftest
+uv run modelers/boss/katana/bass110/reference/katana.py selftest
+uv run modelers/line6/podexpress/bass/reference/podx.py selftest
 ```

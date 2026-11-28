@@ -36,7 +36,7 @@ u32 cmd | u32 len | body[len]
 
 The app sends the 8-byte record header and the body as **two separate SysEx messages**. The receiver just concatenates.
 
-**IDs:** every model and parameter ID is an **index into `P38SymbolTable.dat`**, which is in the app's Resources folder. `symbols.json` holds that table. Examples:
+**IDs:** every model and parameter ID is an **index into `P38SymbolTable.dat`**, which is in the app's Resources folder. `catalog/symbols.json` holds that table. Examples:
 - 1 = `Drive`, 17 = `Bass`
 - 124 = `HD2_AmpTucknGo`
 - 607 = `MM_AppNullModel_Mono`, which means "block off"
@@ -95,12 +95,14 @@ Preset 3           0E 00 00 00 04 00 00 00 | 03 00 00 00
 ## 3. Tools
 
 ```
-python3 podx.py decode capture.mmon      # readable transcript (MIDI Monitor files, .syx, or hex text)
-python3 podx.py raw    capture.mmon      # transport-level hexdump
-pip install python-rtmidi && python3 podx.py demo   # live: reads slots, nudges Drive, restores it
+python3 reference/podx.py selftest                 # codec + app-layer checks
+python3 reference/podx.py decode capture.mmon      # readable transcript (MIDI Monitor files, .syx, or hex text)
+python3 reference/podx.py raw    capture.mmon      # transport-level hexdump
+pip install python-rtmidi && python3 reference/podx.py demo   # live: reads slots, nudges Drive, restores it
 ```
 
 ```python
+# from reference/, or with it on sys.path
 from podx import PodExpress
 pod = PodExpress()
 pod.select_preset(2)
@@ -109,7 +111,9 @@ pod.set_param(2, "Drive", 0.7)
 pod.set_slot_model(4, "MM_AppNullModel_Mono")    # FX0 off
 ```
 
-`decoded_*.txt` are the transcripts of your five captures.
+`decoded/decoded_*.txt` are the transcripts of your five captures. The raw captures are not in the repo yet, so these can't be regenerated.
+
+Other files: `device.json` (manifest: device id `line6.podexpress.bass`, spec version, capabilities, paths) and `spec/PodExpressBassProtocolDefinition.md` (the protocol spec, source of truth).
 
 ## 4. Still open
 

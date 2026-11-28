@@ -126,7 +126,7 @@ _CAT = None
 def catalog() -> list[dict]:
     global _CAT
     if _CAT is None:
-        with open(os.path.join(_HERE, "addresses.json")) as fh:
+        with open(os.path.join(_HERE, "..", "catalog", "addresses.json")) as fh:
             _CAT = json.load(fh)
         for e in _CAT:
             e["_a"] = int(e["addr"], 16)

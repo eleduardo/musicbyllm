@@ -117,7 +117,7 @@ _SYMS = None
 def symbols():
     global _SYMS
     if _SYMS is None:
-        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "symbols.json")
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalog", "symbols.json")
         _SYMS = json.load(open(p)) if os.path.exists(p) else []
     return _SYMS
 

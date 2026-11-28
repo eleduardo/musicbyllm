@@ -1,7 +1,7 @@
 ---
 id: 0001
 title: Restructure modelers/ to the target layout and add device.json manifests
-status: ready
+status: done
 layer: modeler
 depends_on: []
 ---
@@ -27,8 +27,20 @@ Every device folder follows the layout in `docs/architecture/overview.md` § Tar
 5. Update the `Commands` section in AGENTS.md and the device table in README.md. **Check:** the commands in AGENTS.md run.
 
 ## Done when
-- [ ] all checks pass
-- [ ] roadmap shows 0001 done
+- [x] all checks pass
+- [x] roadmap shows 0001 done
 
 ## Log
 - 2026-11-28: plan written.
+- 2026-11-28: started on branch `plan/0001-restructure-modelers`. Baseline: both selftests pass from the repo root.
+- 2026-11-28: done. What changed:
+  - Both devices now use `spec/ catalog/ reference/ decoded/` (+ `captures/` for the Katana), all moved with `git mv`. Only `README.md` and `device.json` remain at each device root. No `schema/` yet; plan 0002 creates it.
+  - Drivers: one-line path change each (`katana.py` `catalog()`, `podx.py` `symbols()`) to `../catalog/`. Selftests pass from the repo root, from `reference/`, and when imported from an unrelated cwd (615 catalog entries, 720 symbols).
+  - `device.json` for both devices, every capability annotated in `notes` with its spec section and confidence. Katana uses the plan's values. POD: `slots: 7` (presets 0–6 observed, §8.6), `can_write_slot` and `apply_cost_ms` are `null` (saving not captured; no apply timing).
+  - Katana `decoded/` regenerated from `captures/`: all 12 transcripts byte-identical (headers print only the basename), so no diff to commit. POD transcripts moved only; their captures aren't in the repo.
+  - AGENTS.md commands and spec pointer, root README device table and folder list, and both device READMEs updated. The Katana README's stale `messages/katana/bass110/` reference now points at `captures/`.
+- Surprises:
+  - `podx.py` silently tolerates a missing `symbols.json`, so after the move its selftest failed with an unclear `ValueError` rather than a missing-file error. The check therefore also verifies that the symbols actually load.
+  - "slot" means a stored preset location in `device.json` but a signal-chain block in the POD spec. The POD notes spell this out.
+  - Katana `apply_cost_ms: 1200` matches the spec's full-patch *read* time, not a measured apply.
+- Follow-ups in the roadmap Inbox: stale path references inside both specs and the `katana.py` docstring (spec content / non-lookup code, out of scope); make `podx.py` fail loudly on a missing catalog; measure Katana apply cost; a `device.json` schema and possibly renaming `slots`.

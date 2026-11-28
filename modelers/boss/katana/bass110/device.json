@@ -1,0 +1,18 @@
+{
+  "id": "boss.katana.bass110",
+  "spec_version": "1.0",
+  "name": "Boss Katana-Bass 110",
+  "spec": "spec/KatanaBass110ProtocolDefinition.md",
+  "catalog": "catalog/addresses.json",
+  "reference": "reference/katana.py",
+  "capabilities": {
+    "slots": 7,
+    "can_write_slot": true,
+    "apply_cost_ms": 1200
+  },
+  "notes": {
+    "slots": "Stored patch locations UserPatch(1..7) at 10 00 .. 10 06 (spec §6.2 top-level map [S]); patch numbers 0 = PANEL, 1-3 = CH A1-A3, 4-6 = CH B1-B3 are [S]/[I] (spec §8.3).",
+    "can_write_slot": "PATCH_WRITE DT1 7F 00 01 04 = 00 nn is [S], from BTS static analysis (spec §8.3); not yet observed on the wire (spec §12.3).",
+    "apply_cost_ms": "Value set by plan 0001. The spec measures a full Temporary patch READ (37 RQ1s) at about 1.2 s with BTS pacing (spec §8.2 [C]); a full apply has not been timed."
+  }
+}
