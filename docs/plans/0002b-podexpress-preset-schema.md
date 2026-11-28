@@ -18,7 +18,7 @@ depends_on: [0001]
 
 ## Scope
 - In:
-  - copying the raw captures into the repo
+  - verifying and committing the raw captures (already in place)
   - `tools/extract_pod_catalog.py` → `catalog/models.json`
   - `tools/gen_schema.py` (generic entry point + POD generator)
   - `tools/validate_preset.py`
@@ -26,7 +26,7 @@ depends_on: [0001]
 - Out: applying presets (0003b), the simulator (0004b), the Katana (0002a), and any spec changes beyond recording findings in §12 / Appendix B.
 
 ## Tasks
-1. **Captures.** Copy the five POD Express captures (`01_drive_sweep`, `02_compressor_block_off`, `03_amp_off_to_different_models`, `04_presets_switching`, plus the live session capture) from `~/Desktop/podexpress/` into `modelers/line6/podexpress/bass/captures/`, unmodified. **Check:** `reference/podx.py decode captures/*` regenerates transcripts identical to `decoded/` (paths aside).
+1. **Captures.** The five POD Express captures are already in `modelers/line6/podexpress/bass/captures/`. They were restored on 2026-11-28 from the copies staged during reverse engineering, because the Desktop originals were deleted. Verify them; don't re-copy. **Check:** `reference/podx.py decode captures/*` regenerates transcripts identical to `decoded/` (paths aside). Commit the captures as their own commit: `chore(podexpress): add raw captures`.
 2. **Catalog.** Write `tools/extract_pod_catalog.py`. It reads `AssetDefs.plist` and `P38SymbolTable.dat` from the installed POD Express Edit app (path as an argument; locate it under `/Applications/Line6`), and writes `catalog/models.json`:
    `{ "slots": [{index, block, preset_key, stereo, allowed_models:[id]}], "null_models": {"mono":607,"stereo":349}, "models": {id: {symbol, ui_name, category, params:[{id, symbol, ui, type, min, max, default}]}} }`.
    Add the Gate params and the extra Amp params (Boost, Contour, Mid, MidFreq), which are known only from the wire (spec Appendix A notes); mark them `"source": "wire"`. Do **not** commit the vendor's plist or `.dat` files; only the derived JSON. **Check:** every model and param in spec Appendix A appears in `models.json` with the same id, range and default, verified by a script, not by eye.
@@ -55,3 +55,9 @@ depends_on: [0001]
 ## Log
 - 2026-11-28: plan written.
 - 2026-11-28: started on branch `plan/0002b-podexpress-preset-schema`. Task 1 is blocked: `~/Desktop/podexpress/` does not exist, and no copy of the captures was found under `~`. Asked the human for their location. Task 2 does not depend on the captures, so it goes ahead.
+- 2026-11-28: the human restored the captures into `captures/` and changed task 1 to "verify, don't re-copy".
+  - **Task 1 done.** `podx.py decode` on all five captures reproduces `decoded/*.txt` byte for byte (538 / 9 / 382 / 547 / 601 lines). SHA-256 hashes are unchanged before and after. Committed as `chore(podexpress): add raw captures`.
+  - **Task 2 done.** `tools/extract_pod_catalog.py` writes `catalog/models.json` (7 slots, 32 models, 208 params). Two runs give byte-identical output. `tools/check_pod_catalog.py` checks it against Appendix A: 31 models and 212 params, OK. A mutated copy fails with 3 named mismatches.
+  - Ruling: the Gate and the extra Amp params come from the plist (`"source": "plist"`), not `"wire"`. The plist does contain `MM_GateNoiseGateMono`. It has no `compatibleDevices`, and its friendlyName is "PV Panama", copied from another asset. It is included as `"source": "plist-unlisted"`, with ui_name "NOISE GATE". Boost and Contour are on PUNCH; Mid and MidFreq are on GRIT, VINTAGE, STUDIO and DEEP. The wire reads in `04_presets_switching` match each model's plist param list exactly, so no param is wire-only. If this is wrong, a wire-only param would be missing from the schema; the 0003b read-back would show it.
+  - Finding: `P38SymbolTable.dat`'s second header u32 equals the file length (16383), not the pool size that §8.1 says.
+  - Finding: three int params have catalog defaults that are not valid ints: LA COMP `Type` 0.25, DEEP `Voice` 0.3, and MODERN `HiMidFreq` −3, which is outside 0..2. On the wire these params read back as in-range integers.

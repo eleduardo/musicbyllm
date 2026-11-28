@@ -22,7 +22,7 @@ The stable thing every layer works against.
 | # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
 | [0001](0001-restructure-modelers.md) | Restructure `modelers/` + `device.json` | both | done | — |
-| [0002b](0002b-podexpress-preset-schema.md) | POD model catalog (`models.json`), preset schema, validator; captures into the repo | POD | in-progress | 0001 |
+| [0002b](0002b-podexpress-preset-schema.md) | POD model catalog (`models.json`), preset schema, validator; commit the restored captures | POD | in-progress | 0001 |
 | [0002a](0002a-katana-preset-schema.md) | Katana preset schema, added to the same tools | Katana | ready | 0001, 0002b |
 
 ## Phase 1: Tooling
