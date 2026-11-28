@@ -20,6 +20,7 @@ TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 
+import extract_pod_catalog as xc  # noqa: E402
 import gen_schema  # noqa: E402
 import validate_preset as vp  # noqa: E402
 
@@ -72,13 +73,106 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(s["properties"]["meta"]["properties"]["schema"]["const"], s["$id"])
 
     def test_int_defaults_are_valid(self):
-        # Catalog defaults 0.25 / 0.3 / -3 for int params are rounded and clamped.
+        # Spec 1.1: the catalog (plist + overlay) gives valid integer defaults; no clamping in the schema.
         s = gen_schema.generate(POD)
+        self.assertNotIn("$comment", json.dumps(s))
         for name, d in s["$defs"].items():
             for pname, p in d.get("properties", {}).items():
                 if p.get("type") == "integer":
                     self.assertIsInstance(p["default"], int, f"{name}.{pname}")
                     self.assertTrue(p["minimum"] <= p["default"] <= p["maximum"], f"{name}.{pname}")
+
+
+    def test_null_model_per_slot(self):
+        s = gen_schema.generate(POD)["$defs"]
+        self.assertNotIn(None, s["slot_Gate"]["properties"]["model"]["enum"])
+        for block in ("Amp", "Cab", "Comp", "Synth", "Drive", "ModDelay"):
+            self.assertIn(None, s[f"slot_{block}"]["properties"]["model"]["enum"], block)
+        self.assertIn("HD2_AppNullModelMono = 82", s["slot_Cab"]["description"])
+        self.assertIn("MM_AppNullModel_Stereo = 349", s["slot_ModDelay"]["description"])
+
+    def test_descriptions_list_options_and_hidden(self):
+        d = gen_schema.generate(POD)["$defs"]
+        self.assertIn("0 = Compress, 1 = Limit", d["params_MM_LAStudioComp_Mono"]["properties"]["Type"]["description"])
+        self.assertIn("0 = 220 Hz, 1 = 800 Hz, 2 = 3000 Hz",
+                      d["params_P38_AmpSVBeastNrm"]["properties"]["MidFreq"]["description"])
+        self.assertIn("Hidden", d["params_P38_AmpObsidian7000"]["properties"]["Distortion"]["description"])
+        self.assertIn("Emphasis = Emphasis (hidden)", d["params_MM_LAStudioComp_Mono"]["description"])
+
+    def test_bool_and_int_are_json_integers(self):
+        props = gen_schema.generate(POD)["$defs"]["params_HD2_AmpGCougar800"]["properties"]
+        self.assertEqual((props["Contour"]["type"], props["Contour"]["minimum"], props["Contour"]["maximum"]),
+                         ("integer", 0, 1))
+
+    def test_generator_rejects_invalid_int_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "catalog"))
+            for f in ("device.json", os.path.join("catalog", "symbols.json")):
+                with open(os.path.join(POD, f)) as src, open(os.path.join(d, f), "w") as dst:
+                    dst.write(src.read())
+            with open(os.path.join(POD, "catalog", "models.json")) as fh:
+                cat = json.load(fh)
+            voice = next(p for p in cat["models"]["83"]["params"] if p["symbol"] == "Voice")
+            voice["default"] = 0.3
+            with open(os.path.join(d, "catalog", "models.json"), "w") as fh:
+                json.dump(cat, fh)
+            with self.assertRaises(SystemExit):
+                gen_schema.generate(d)
+
+
+class OverlayMergeTests(unittest.TestCase):
+    """extract_pod_catalog's overlay merge, on synthetic plist params (no vendor app needed)."""
+
+    SYMS = {"Drive": 1, "Mid": 18, "MidFreq": 130, "Contour": 112, "Distortion": 168, "Treble": 19}
+
+    def params(self):
+        return [
+            {"id": 1, "symbol": "Drive", "ui": "Drive", "type": "float", "min": 0, "max": 1, "default": 0.5, "source": "plist"},
+            {"id": 130, "symbol": "MidFreq", "ui": "Mid Freq", "type": "int", "min": 0, "max": 1, "default": 1, "source": "plist"},
+            {"id": 112, "symbol": "Contour", "ui": "Contour", "type": "int", "min": 0, "max": 1, "default": 1, "source": "plist"},
+            {"id": 19, "symbol": "Treble", "ui": "Treble", "type": "float", "min": 0, "max": 1, "default": 0.5, "source": "plist"},
+        ]
+
+    def merge(self, ov):
+        return {p["symbol"]: p for p in xc._merge_params("M", self.params(), ov, self.SYMS)}
+
+    def test_corrections_and_provenance(self):
+        out = self.merge({
+            "MidFreq": {"control": "selector", "options": ["a", "b", "c"], "max": 2},
+            "Contour": {"control": "switch", "options": ["Off", "On"], "type": "bool"},
+            "Drive": {"default": 0.65},
+        })
+        self.assertEqual((out["MidFreq"]["max"], out["MidFreq"]["options"], out["MidFreq"]["overrides"]),
+                         (2, ["a", "b", "c"], ["max"]))
+        self.assertEqual((out["Contour"]["type"], out["Contour"]["overrides"]), ("bool", ["type"]))
+        self.assertEqual(out["Drive"]["default"], 0.65)
+        self.assertNotIn("overrides", out["Treble"])
+
+    def test_added_param_is_inserted_and_marked_wire(self):
+        ov = {"Distortion": {"add": True, "id": 168, "type": "bool", "min": 0, "max": 1, "default": 1,
+                             "insert_after": "Drive", "control": "hidden"}}
+        out = xc._merge_params("M", self.params(), ov, self.SYMS)
+        self.assertEqual([p["symbol"] for p in out], ["Drive", "Distortion", "MidFreq", "Contour", "Treble"])
+        self.assertEqual((out[1]["source"], out[1]["hidden"]), ("wire", True))
+
+    def test_rejections(self):
+        bad = {
+            "unknown param": {"Mid Freq": {"control": "knob"}},
+            "selector not int": {"MidFreq": {"control": "selector", "type": "bool"}},
+            "options vs range": {"MidFreq": {"options": ["a", "b", "c"]}},
+            "invalid int default": {"MidFreq": {"default": 0.3}},
+            "typo key": {"Drive": {"defualt": 0.6}},
+            "add an existing param": {"Drive": {"add": True, "id": 1, "type": "float", "min": 0, "max": 1,
+                                                 "default": 0, "insert_after": "Treble"}},
+        }
+        for name, ov in bad.items():
+            with self.subTest(name), self.assertRaises(SystemExit):
+                xc._merge_params("M", self.params(), ov, self.SYMS)
+
+    def test_checker_passes_on_committed_catalog(self):
+        r = subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_pod_catalog.py")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 class ValidatorTests(unittest.TestCase):
@@ -146,6 +240,25 @@ class ValidatorTests(unittest.TestCase):
         doc["slots"]["Synth"] = {"model": None, "params": {"Octave": 1}}
         self.assertEqual(self.paths(doc), ["slots.Synth.params"])
 
+    def test_gate_cannot_be_off(self):
+        doc = minimal()
+        doc["slots"]["Gate"] = {"model": None}
+        self.assertEqual(self.paths(doc), ["slots.Gate.model"])
+
+    def test_bool_param_range(self):
+        doc = minimal()
+        doc["slots"]["Amp"] = {"model": "HD2_AmpGCougar800", "params": {"Contour": 2}}
+        self.assertEqual(self.paths(doc), ["slots.Amp.params.Contour"])
+
+    def test_spec_1_1_amp_params(self):
+        doc = minimal()
+        doc["slots"]["Amp"] = {"model": "P38_AmpObsidian7000", "params": {"Grunt": 2, "Attack": 0, "Distortion": 1}}
+        self.assertEqual(self.errors(doc), [])
+        doc["slots"]["Amp"] = {"model": "P38_AmpSVBeastNrm", "params": {"MidFreq": 2}}
+        self.assertEqual(self.errors(doc), [])
+        doc["slots"]["Amp"] = {"model": "HD2_AmpCaliBass", "params": {"Mid Freq": 0.5}}  # DEEP has no Mid Freq
+        self.assertEqual(self.paths(doc), ["slots.Amp.params"])
+
     def test_model_required(self):
         doc = minimal()
         doc["slots"]["Drive"] = {"params": {}}
@@ -172,8 +285,14 @@ class ValidatorTests(unittest.TestCase):
         with self.assertRaises(vp.UnsupportedSchema):
             vp.builtin_errors({"type": "object", "patternProperties": {}}, {})
 
+    def test_every_example_is_covered(self):
+        listed = {"default.json", "dont-stop-believin.json", "hotel-california.json", "grit-midfreq-3000.json",
+                  "invalid-model-for-slot.json", "invalid-param-for-model.json", "invalid-range.json",
+                  "invalid-gate-off.json", "invalid-selector-range.json"}
+        self.assertEqual(set(os.listdir(EXAMPLES)), listed)
+
     def test_examples(self):
-        for name in ("default.json", "dont-stop-believin.json"):
+        for name in ("default.json", "dont-stop-believin.json", "hotel-california.json", "grit-midfreq-3000.json"):
             with self.subTest(name=name):
                 with open(os.path.join(EXAMPLES, name)) as fh:
                     self.assertEqual(self.errors(json.load(fh)), [])
@@ -181,6 +300,8 @@ class ValidatorTests(unittest.TestCase):
             "invalid-model-for-slot.json": "slots.Comp.model",
             "invalid-param-for-model.json": "slots.Amp.params",
             "invalid-range.json": "slots.Amp.params.Drive",
+            "invalid-gate-off.json": "slots.Gate.model",
+            "invalid-selector-range.json": "slots.Amp.params.Grunt",
         }
         for name, path in expect.items():
             with self.subTest(name=name):
@@ -211,6 +332,8 @@ class EngineAgreementTests(unittest.TestCase):
         d = minimal(); d["slots"]["Drive"] = {"params": {}}; yield d
         d = minimal(); d["slots"]["Amp"]["params"]["Drive"] = True; yield d
         d = minimal(); del d["slots"]["Gate"]; d["meta"]["x"] = 1; yield d
+        d = minimal(); d["slots"]["Gate"] = {"model": None}; yield d
+        d = minimal(); d["slots"]["Amp"] = {"model": "HD2_AmpGCougar800", "params": {"Contour": 2}}; yield d
 
     def test_same_paths(self):
         for doc in self.cases():

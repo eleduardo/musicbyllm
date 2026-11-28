@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Invalid: Gate turned off",
+    "notes": "Must fail at slots.Gate.model: the Gate cannot be turned off (spec 1.1 §8.3), so its model is not nullable."
+  },
+  "slots": {
+    "Gate": { "model": null },
+    "Amp": { "model": "HD2_AmpTucknGo" },
+    "Comp": { "model": null },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}

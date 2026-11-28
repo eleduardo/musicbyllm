@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Invalid: selector position out of range",
+    "notes": "Must fail at slots.Amp.params.Grunt: MODERN Grunt is a 3-position selector, 0..2 (Cut / Flat / Boost); 3 does not exist."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono" },
+    "Amp": { "model": "P38_AmpObsidian7000", "params": { "Grunt": 3 } },
+    "Comp": { "model": null },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}
