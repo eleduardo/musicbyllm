@@ -1,7 +1,7 @@
 ---
 id: 0002b
 title: POD Express model catalog, preset schema and Python validator
-status: in-progress
+status: done
 layer: modeler
 phase: 0-contract
 depends_on: [0001]
@@ -49,8 +49,8 @@ depends_on: [0001]
 6. **Docs.** Update `docs/architecture/preset-schema.md` (add the POD example, and note that schemas are device-native and differ in shape) and the POD README. Record any catalog gaps or oddities in the roadmap Inbox. **Check:** the doc examples validate.
 
 ## Done when
-- [ ] all checks pass, and the human approved the shape (task 3)
-- [ ] roadmap updated; findings are in the Inbox
+- [x] all checks pass, and the human approved the shape (task 3)
+- [x] roadmap updated; findings are in the Inbox
 
 ## Log
 - 2026-11-28: plan written.
@@ -61,3 +61,21 @@ depends_on: [0001]
   - Ruling: the Gate and the extra Amp params come from the plist (`"source": "plist"`), not `"wire"`. The plist does contain `MM_GateNoiseGateMono`. It has no `compatibleDevices`, and its friendlyName is "PV Panama", copied from another asset. It is included as `"source": "plist-unlisted"`, with ui_name "NOISE GATE". Boost and Contour are on PUNCH; Mid and MidFreq are on GRIT, VINTAGE, STUDIO and DEEP. The wire reads in `04_presets_switching` match each model's plist param list exactly, so no param is wire-only. If this is wrong, a wire-only param would be missing from the schema; the 0003b read-back would show it.
   - Finding: `P38SymbolTable.dat`'s second header u32 equals the file length (16383), not the pool size that §8.1 says.
   - Finding: three int params have catalog defaults that are not valid ints: LA COMP `Type` 0.25, DEEP `Voice` 0.3, and MODERN `HiMidFreq` −3, which is outside 0..2. On the wire these params read back as in-range integers.
+- 2026-11-28: **Task 3.** Showed the human the proposed shape and an example with every slot on; the human approved it.
+  - Approved additions to the starting proposal:
+    - `params` may be partial: a missing param takes the catalog default, and the driver writes every param.
+    - `model: null` is allowed on every slot, Gate included. Gate off is [I].
+    - Keys are strict: unknown slots, params and meta fields are rejected.
+    - Int params take integers only.
+    - Per-model rules use `if`/`then`, not `oneOf`.
+    - Tempo is left out.
+- 2026-11-28: **Tasks 4–6 done. Plan done.**
+  - **Task 4.** `tools/gen_schema.py <device dir>` dispatches on `device.json` `id` through `tools/schemagen/GENERATORS`; 0002a adds `schemagen/katana.py` plus one registry line. Its options are `--check` and `--stdout`. Two runs give the same SHA-256 (`9d580ef6…` at commit time); for the Katana it currently reports "no schema generator". `tools/validate_preset.py` finds the schema through `meta.schema`. It uses `jsonschema` when installed, and otherwise a built-in checker for the keyword subset in `schemagen/common.py`. The built-in checker refuses any other keyword. Errors read `path: message`.
+  - **Task 5.** `default.json` and `dont-stop-believin.json` pass. Each `invalid-*` example fails with exactly one error: `slots.Comp.model`, `slots.Amp.params` ('Contour') and `slots.Amp.params.Drive` respectively. Both engines agree.
+  - **Task 6.** Updated `preset-schema.md` (POD example; shapes differ per device; the rule-4 and rule-5 exceptions; the commands) and the POD README. The doc's POD example validates on both engines; the Katana example is skipped until 0002a. Findings are recorded in spec Appendix B (notes only, still version 1.0) and in the roadmap Inbox.
+  - Tests: `tools/tests/test_preset_tools.py`, 22 tests. They are green with `uv run` and with `uv run --with jsonschema`; the second run adds the engine-agreement test.
+  - Ruling: a block that is off has `params` checked with `{"maxProperties": 0}`, not `false`. jsonschema reports a `false` subschema at the parent's path (`slots.Synth`, not `slots.Synth.params`). As a result, `"params": {}` is accepted on an off block, which is harmless.
+  - Ruling: the int params whose catalog default is invalid (see the task 2 finding) get a rounded and clamped `default` of 0, with a `$comment`. If that is wrong, a preset that leaves the param out gets 0 rather than the device's own value, so 0003b should read these back.
+  - Learned:
+    - The app reads exactly each model's plist param list on preset load. AssetDefs is therefore the param authority, and wire-only params were not needed.
+    - Values are float32 on the device. The catalog stores the shortest decimal that round-trips (19.9, not 19.899999618530273), so readbacks must be normalised the same way (Inbox).
