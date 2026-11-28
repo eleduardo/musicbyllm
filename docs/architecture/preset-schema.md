@@ -1,7 +1,7 @@
 # Preset schema (the contract)
 
 > **Summary:** Each device has one JSON Schema for a *complete* preset, generated from its catalog. The AI produces it, the Glue layer validates and stores it, and the Driver consumes it. Never hand-edit a generated schema.
-> **Status:** proposed (plan 0002 creates the Katana schema; plan 0008 the POD schema).
+> **Status:** proposed (plan 0002b creates the POD schema and the shared tools; plan 0002a adds the Katana).
 
 ## Rules
 

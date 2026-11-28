@@ -1,61 +1,74 @@
 # Roadmap
 
-> The human promotes plans from `draft` to `ready`. Agents only pick up `ready` plans whose dependencies are `done`. Plans within a phase may run in parallel when their dependencies allow.
-> **Principle:** each layer is developed against *fakes* of its neighbours, and `tonelab` runs every layer end to end in its Python form the whole time, so integration never happens as one big bang.
+> - **Phases** are the sections below, and each plan file carries a `phase:` field.
+> - **Every row links to its plan file.** `draft` plans hold only a goal and scope; the human writes their tasks and promotes them to `ready`.
+> - **Suffixes:** `a` = Boss Katana-Bass 110, `b` = Line 6 POD Express Bass. **`b` runs before `a`**, because the POD stays on the desk and the Katana doesn't. The first plan for each concern (the `b` one) builds the shared tools; the `a` plan extends them.
+> - **Agents** pick up only `ready` plans whose dependencies are `done`, in the execution order below.
+> - **Principle (ADR-0006):** each layer is developed against fakes of its neighbours, and `tonelab` runs every layer end to end in Python form the whole time.
+
+## Execution order (phases 0–1)
+
+```
+0001 ✓ ─► 0002b ─┬─► 0003b ─┐
+                 ├─► 0004b ─┤   (0003b and 0004b can run in parallel)
+                 └─► 0002a ─┴─► 0003a ─┐
+                                0004a ─┴─► 0005 tonelab
+```
+Recommended sequence: **0002b → 0003b → 0004b → 0002a → 0003a → 0004a → 0005**.
 
 ## Phase 0: Contract
 The stable thing every layer works against.
 
-| # | Plan | Layer | Status | Depends on |
+| # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
-| 0001 | Restructure `modelers/` to the target layout + `device.json` | modeler | done | — |
-| 0002 | Katana preset schema generated from the catalog + Python validator | modeler/tooling | ready | 0001 |
+| [0001](0001-restructure-modelers.md) | Restructure `modelers/` + `device.json` | both | done | — |
+| [0002b](0002b-podexpress-preset-schema.md) | POD model catalog (`models.json`), preset schema, validator; captures into the repo | POD | ready | 0001 |
+| [0002a](0002a-katana-preset-schema.md) | Katana preset schema, added to the same tools | Katana | ready | 0001, 0002b |
 
 ## Phase 1: Tooling
 An AI development loop with no hardware dependency.
 
-| # | Plan | Layer | Status | Depends on |
+| # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
-| 0003 | Katana reference `apply(preset)` → ordered frames, and `read_preset()` | driver (reference) | ready | 0002 |
-| 0004 | Katana amp simulator (virtual device, in-process and as a virtual MIDI port) | driver (tooling) | ready | 0001 |
-| 0005 | `tonelab` dev harness: prompt/preset → validate → apply (sim or amp) → read back → listening log | tooling | ready | 0003, 0004 |
+| [0003b](0003b-podexpress-reference-apply.md) | POD reference driver (ADR-0007 interface); settles two-phase reads; int wire type on hardware | POD | ready | 0002b |
+| [0004b](0004b-podexpress-simulator.md) | POD simulator + shared `tools/simkit` | POD | ready | 0002b |
+| [0003a](0003a-katana-reference-apply.md) | Katana reference driver (same interface) | Katana | ready | 0002a, 0003b |
+| [0004a](0004a-katana-simulator.md) | Katana simulator (reuses simkit) | Katana | ready | 0001, 0004b |
+| [0005](0005-tonelab.md) | `tonelab` dev harness, both devices; hardware check on the POD first | both | ready | 0003a, 0003b, 0004a, 0004b |
 
 ## Phase 2: AI layer
-A working tone generator, tested on the real amp.
+A working tone generator, tested on real hardware.
 
-| # | Plan | Layer | Status | Depends on |
+| # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
-| 0006 | `skills/bass-tone` v0 (Katana): SKILL.md, generated device reference, tone guidance, create/refine/explain modes | ai | draft | 0005 |
-| 0007 | Eval set (10–20 songs with expectations), automatic checks, listening-log format, AI-judge rubric | ai | draft | 0006 |
-| 0008 | POD Express: preset schema, reference `apply`, simulator, skill reference | modeler/ai | draft | 0005 |
+| [0006](0006-bass-tone-skill.md) | `skills/bass-tone` v0, with references for both devices | both | draft | 0005 |
+| [0007](0007-evals-and-listening-log.md) | Eval set, automatic checks, listening log, AI-judge rubric | both | draft | 0006 |
 
 ## Phase 3: Driver (production)
 The production driver, interchangeable with the Python reference.
 
-| # | Plan | Layer | Status | Depends on |
+| # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
-| 0009 | `core/` Rust workspace (`mbl-proto` with the ADR-0007 envelope, `drv-katana-bass110` with `build.rs` tables from the catalog), passing the §11 vectors | driver | draft | 0003 |
-| 0010 | Conformance: shared `vectors.json`; `mbl-py` (PyO3) wheel; Python↔Rust oracle tests on random valid presets (frames and events identical) | driver | draft | 0009 |
-| 0011 | Rust POD Express driver | driver | draft | 0008, 0010 |
+| [0009](0009-rust-core-katana.md) | `core/` workspace: `mbl-proto` + Katana driver, §11 vectors | Katana | draft | 0003a, 0003b |
+| [0010](0010-conformance-python-rust.md) | `vectors.json`, `mbl-py`, Python↔Rust oracle tests | both | draft | 0009 |
+| [0011](0011-rust-core-podexpress.md) | Rust POD driver | POD | draft | 0003b, 0010 |
 
 ## Phase 4: Glue
 The orchestrator, built on drivers that are already tested.
 
-| # | Plan | Layer | Status | Depends on |
+| # | Plan | Device | Status | Depends on |
 |---|---|---|---|---|
-| 0012 | `mbl-glue` library + set list model, JSON store, routing on `meta.schema` only, validation via the driver (against a fake driver) | glue | draft | 0010 |
-| 0013 | Session manager (sans-IO, emits actions): discovery, apply Full/Diff, Katana write-ahead slot strategy, footswitch mapping, disconnect handling; `mbl-cli` host | glue | draft | 0010, 0012 |
-| 0014 | iPad host spike: `mbl-ffi` (UniFFI) XCFramework + CoreMIDI adapter, play a 3-song set list | app | draft | 0013 |
-| 0015 | Web spike: `mbl-wasm` (wasm-bindgen) npm package + WebMIDI adapter (Chrome); apply a preset from the browser | app | draft | 0013 |
-| 0016 | Server-side validation: load the core `.wasm` (WASI) in the AI proxy, reject invalid presets before they are stored | glue | draft | 0010 |
+| [0012](0012-glue-library-setlists.md) | `mbl-glue` library + set lists | — | draft | 0010 |
+| [0013](0013-glue-session.md) | Session manager + `mbl-cli` | both | draft | 0010, 0011, 0012 |
+| [0014](0014-ipad-spike.md) | iPad spike (UniFFI + CoreMIDI) | both | draft | 0013 |
+| [0015](0015-web-spike.md) | Web spike (WASM + WebMIDI) | both | draft | 0013 |
+| [0016](0016-server-validation-wasm.md) | Server-side validation with the core `.wasm` | — | draft | 0010 |
+
+_Plan 0008 (POD as one combined plan) was split into 0002b, 0003b and 0004b; the POD skill reference moved into 0006. The number 0008 is retired._
 
 ## Inbox (unplanned ideas)
-- Hardware verification captures for Katana spec §12 (identity reply, physical knob notifications, PATCH_WRITE echo). Run them with tonelab once 0005 is done.
-- Copy the POD Express raw captures into `modelers/line6/podexpress/bass/captures/`.
+- Hardware verification captures for Katana spec §12 (identity reply, physical knob notifications, PATCH_WRITE echo). Run them with tonelab once the Katana is at the desk.
+- POD spec §12: handshake, preset save/rename, slot 1, hardware-knob events. Capture with tonelab and MIDI Monitor while the POD is on the desk.
 - `.gitignore` cleanup for Rust/Swift/Kotlin.
 - Decide on ADR-0005 (Rust core, still `proposed`) before 0009 is promoted. Background: `docs/architecture/core.md`.
 - Later: driver plugins as WASM components (desktop/Pi/web only, not iOS).
-- *(from 0001)* Spec path references are stale after the restructure. This is spec content, so it needs a change-log entry. Katana spec line 18 and the 1.0 change log cite `messages/katana/bass110/` (now `captures/`); line 22 cites `katana.py` / `addresses.json` (now `reference/` / `catalog/`). POD spec line 12 cites `podx.py` (now `reference/podx.py`). Also the `reference/katana.py` module docstring (line 4) says the spec is in the "same directory" (now `../spec/`).
-- *(from 0001)* `podx.py` `symbols()` silently returns `[]` when `symbols.json` is missing. A wrong path then surfaces as an unclear `ValueError: list.index(x)` instead of `FileNotFoundError`. Make it fail loudly (codec change, so it needs its own plan).
-- *(from 0001)* Katana `device.json` `apply_cost_ms: 1200` comes from the spec's full-patch *read* timing (§8.2), not a measured apply. Measure a real apply with the simulator/tonelab (0004/0005) and update the value.
-- *(from 0001)* `device.json` has no schema yet. Write one (and a check that `id` matches the folder path). Also decide whether `capabilities.slots` should be renamed (e.g. `preset_slots`), since the POD spec uses "slot" for signal-chain blocks 0–7.

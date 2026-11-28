@@ -1,7 +1,7 @@
 # AI layer
 
 > **Summary:** A skill (`skills/bass-tone/`) that turns a song request, or an existing preset plus feedback, into one schema-valid preset per requested device. It never touches a device or storage.
-> **Status:** proposed (plans 0006–0008). Develop it with `tools/tonelab` against the simulator (plans 0004, 0005).
+> **Status:** proposed (plans 0006–0007). Develop it with `tools/tonelab` (plan 0005) against the simulators (plans 0004b, 0004a).
 
 ## Inputs and outputs
 

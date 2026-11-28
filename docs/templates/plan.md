@@ -1,8 +1,9 @@
 ---
-id: NNNN
+id: NNNN            # suffix a = Katana, b = POD Express when a plan is split per device
 title: <imperative title>
 status: draft          # draft | ready | in-progress | done | dropped
 layer: ai | glue | driver | modeler | tooling | docs
+phase: 0-contract | 1-tooling | 2-ai | 3-driver | 4-glue
 depends_on: []
 ---
 # Plan NNNN: <title>

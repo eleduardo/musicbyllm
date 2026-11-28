@@ -1,7 +1,7 @@
 # Driver layer
 
 > **Summary:** One sans-IO driver per device. It converts a preset into a sequence of frames, consumes incoming frames, and emits events and state. It never opens ports, sleeps or spawns threads; the host does that. Python reference implementations live in `modelers/`, and the production implementation in `core/` (Rust, see `core.md`). The interface is a typed envelope carrying an opaque JSON preset (ADR-0007).
-> **Status:** proposed (ADR-0003). Python reference: plan 0003. Simulator: plan 0004. Rust: plans 0009–0011.
+> **Status:** proposed (ADR-0003). Python reference: plans 0003b (POD, first) and 0003a (Katana). Simulators: plans 0004b and 0004a. Rust: plans 0009–0011.
 
 ## Interface: a typed envelope carrying an opaque JSON preset (ADR-0007)
 
@@ -49,7 +49,7 @@ The Python reference (`modelers/*/reference/`) implements the same shape: `apply
 
 ## Simulators
 
-Every device gets a simulator (`reference/sim_<device>.py`) that models the spec's [C] and [S] behaviour. It is the device fake for the AI layer, the drivers, the glue and CI. A virtual MIDI port lets unmodified clients use it. See plan 0004.
+Every device gets a simulator (`reference/sim_<device>.py`) that models the spec's [C] and [S] behaviour. It is the device fake for the AI layer, the drivers, the glue and CI. A virtual MIDI port lets unmodified clients use it. Shared scaffolding lives in `tools/simkit/` (plan 0004b).
 
 ## Adding a device
 

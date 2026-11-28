@@ -1,11 +1,12 @@
 ---
-id: 0004
+id: 0004a
 title: Katana amp simulator
 status: ready
 layer: driver
-depends_on: [0001]
+phase: 1-tooling
+depends_on: [0001, 0004b]
 ---
-# Plan 0004: Katana amp simulator
+# Plan 0004a: Katana amp simulator
 
 ## Goal
 A virtual Katana-Bass 110 that behaves like the real amp for everything in the spec tagged [C] or [S]. Developers, agents and CI can then exercise the AI loop, the drivers and the glue without hardware. It is the "fake of the device" for every layer.
@@ -18,7 +19,7 @@ A virtual Katana-Bass 110 that behaves like the real amp for everything in the s
 - In: `modelers/boss/katana/bass110/reference/sim_katana.py` (stdlib only), with two front ends:
   - **in-process:** `KatanaSim.feed(frame) -> [reply frames]`. `katana.Katana` can use it through an injectable transport.
   - **virtual MIDI port:** `python3 sim_katana.py --port` opens a virtual port named `KATANA BASS (sim)` with `python-rtmidi`, so the unmodified client and other tools see a "device" (macOS/Linux).
-- Out: audio, physical-knob emulation beyond a test hook, the POD simulator (that's plan 0008).
+- Out: audio, physical-knob emulation beyond a test hook, the POD simulator (that's plan 0004b, which runs first; reuse its transport and virtual-port scaffolding rather than writing new versions).
 
 ## Behaviour to model
 - 7-bit memory initialized from the catalog `init` values plus the patch name `KATANA BASS     `. UserPatch(1..7) start as copies of it.

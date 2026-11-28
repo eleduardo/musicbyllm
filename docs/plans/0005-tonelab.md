@@ -3,7 +3,8 @@ id: 0005
 title: tonelab dev harness
 status: ready
 layer: tooling
-depends_on: [0003, 0004]
+phase: 1-tooling
+depends_on: [0003a, 0003b, 0004a, 0004b]
 ---
 # Plan 0005: tonelab
 
@@ -19,7 +20,7 @@ It is explicitly a **dev tool** (one song, one device, local files). It is **not
 ## Read first
 - `docs/architecture/overview.md`
 - `docs/architecture/layer-ai.md`
-- plans 0003 and 0004 (their public functions)
+- plans 0003a/0003b and 0004a/0004b (their public functions)
 
 ## Scope
 - In: `tools/tonelab/` (Python 3.9+, stdlib + `python-rtmidi`; `jsonschema` optional); device plugins discovered via `modelers/*/device.json`.
@@ -42,11 +43,12 @@ It is explicitly a **dev tool** (one song, one device, local files). It is **not
 - `sessions/` is git-ignored except for sessions you choose to keep as eval fixtures.
 
 ## Tasks
-1. Scaffold the CLI and device discovery. **Check:** `tonelab devices` lists the Katana (and the POD, without apply support).
-2. Implement `validate`, `show`, `apply --sim` and `read --sim`. **Check:** `apply --sim` with `schema/examples/dont-stop-believin.json`, then `read --sim`, gives an identical preset.
+1. Scaffold the CLI and device discovery. **Check:** `tonelab devices` lists both the POD Express and the Katana, from their `device.json` files.
+2. Implement `validate`, `show`, `apply --sim` and `read --sim`. **Check:** for each device, `apply --sim` with an example from its `schema/examples/`, then `read --sim`, gives an identical preset.
 3. Implement `gen` with a stub generator (`--cmd "cat schema/examples/default.json"`), plus the retry-on-invalid loop. **Check:** a generator that emits an invalid preset gets exactly one retry, with the errors on stdin.
 4. Implement session files and `note`. **Check:** a full create → apply → note → refine cycle leaves v1/v2 presets and notes on disk.
-5. Real amp: `apply --port KATANA`. **Check:** run by the human against the amp; record the result in the Log, including the apply time (it feeds `device.json` `apply_cost_ms`).
+5. Real hardware, POD first (it is on the desk): `apply --port POD` with every POD example, then `read`. **Check:** run by the human. Record the result in the Log, including the apply time (it feeds `device.json` `apply_cost_ms`) and the int-param wire type finding from 0003b.
+6. Real Katana, when it is available: the same check with `--port KATANA`. This may be confirmed later without blocking `done`; note it in the Log.
 
 ## Done when
 - [ ] all checks pass (task 5 is confirmed by the human)

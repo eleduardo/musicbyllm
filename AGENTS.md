@@ -25,7 +25,7 @@ The layers talk through one contract: the **per-device preset schema** (`docs/ar
 
 ## How to work (agentic workflow)
 
-1. Pick a plan with `status: ready` from `docs/plans/roadmap.md`. Don't start `draft` plans; ask instead.
+1. Pick the next `ready` plan from the **Execution order** in `docs/plans/roadmap.md`, once its dependencies are `done`. Don't start `draft` plans; ask instead. Plan ids may carry a device suffix: `a` = Katana, `b` = POD Express.
 2. Set it to `in-progress` and add a dated entry to its **Log**.
 3. Do the tasks in order. Each has acceptance checks; run them.
 4. If you discover something that changes a decision, write a new ADR (`docs/templates/adr.md`). Don't silently edit an accepted one.
@@ -46,7 +46,7 @@ The layers talk through one contract: the **per-device preset schema** (`docs/ar
 
 ## Dev loop
 
-No amp needed: `sim_katana.py` (plan 0004) is the device fake, and `tools/tonelab` (plan 0005) runs prompt → preset → validate → apply → read back. Use the real amp only for listening.
+No hardware needed: the simulators `sim_podx.py` and `sim_katana.py` (plans 0004b, 0004a) are the device fakes, and `tools/tonelab` (plan 0005) runs prompt → preset → validate → apply → read back. Use the real amp only for listening.
 
 ## Commands
 

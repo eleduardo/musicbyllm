@@ -1,14 +1,18 @@
 ---
-id: 0003
+id: 0003a
 title: Katana reference apply(preset) and read_preset()
 status: ready
 layer: driver
-depends_on: [0002]
+phase: 1-tooling
+depends_on: [0002a, 0003b]
 ---
-# Plan 0003: Katana reference apply / read
+# Plan 0003a: Katana reference apply / read
 
 ## Goal
 The Python reference driver can turn a schema-valid preset into the ordered list of frames that puts the amp in exactly that state, and can turn a full patch read back into a preset. This is the reference behaviour that the Rust driver must later match (plan 0010), and the piece tonelab uses to apply AI output.
+
+## Note
+Plan 0003b (POD) runs first and may refine the ADR-0007 interface (for example, frames the driver sends in response to `feed`). Implement whatever the interface is **after** 0003b, as recorded in `docs/architecture/layer-driver.md` and any ADR that supersedes 0007.
 
 ## Read first
 - `docs/architecture/layer-driver.md` (interface) and ADR-0007

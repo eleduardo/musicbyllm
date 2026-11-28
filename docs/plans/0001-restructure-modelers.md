@@ -3,6 +3,7 @@ id: 0001
 title: Restructure modelers/ to the target layout and add device.json manifests
 status: done
 layer: modeler
+phase: 0-contract
 depends_on: []
 ---
 # Plan 0001: Restructure modelers/
