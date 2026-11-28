@@ -10,22 +10,23 @@ The project is being restarted. The earlier Raspberry Pi pedalboard, the Go back
 
 ## Supported modelers
 
-| Device | Folder | Protocol |
-|---|---|---|
-| Boss Katana-Bass 110 (and 210) | [`modelers/boss/katana/bass110/`](modelers/boss/katana/bass110/) | Roland DT1/RQ1 SysEx, fixed address map |
-| Line 6 POD Express Bass | [`modelers/line6/podexpress/bass/`](modelers/line6/podexpress/bass/) | Line 6 "Parker" SysEx, 7-bit packed record stream |
+| Device | Device id | Folder | Spec | Protocol |
+|---|---|---|---|---|
+| Boss Katana-Bass 110 (and 210) | `boss.katana.bass110` | [`modelers/boss/katana/bass110/`](modelers/boss/katana/bass110/) | [`spec/KatanaBass110ProtocolDefinition.md`](modelers/boss/katana/bass110/spec/KatanaBass110ProtocolDefinition.md) | Roland DT1/RQ1 SysEx, fixed address map |
+| Line 6 POD Express Bass | `line6.podexpress.bass` | [`modelers/line6/podexpress/bass/`](modelers/line6/podexpress/bass/) | [`spec/PodExpressBassProtocolDefinition.md`](modelers/line6/podexpress/bass/spec/PodExpressBassProtocolDefinition.md) | Line 6 "Parker" SysEx, 7-bit packed record stream |
 
 Each modeler folder contains:
 
-- **`*ProtocolDefinition.md`**: the spec and source of truth. It is layered L0 (transport) to L5 (session), with confidence tags, test vectors and open questions.
-- **Reference driver** (`katana.py`, `podx.py`): codec, capture decoder, live client (`python-rtmidi`), and `selftest`.
-- **Catalog** (`addresses.json`, `symbols.json`): machine-readable parameter or symbol map.
-- **`decoded_*.txt`**: readable transcripts of the captures.
-- **`captures/`**: raw captures (MIDI Monitor `.mmon`, annotated hex `.midi`), where available.
+- **`device.json`**: manifest with the device id, spec version, capabilities and the paths below.
+- **`spec/*ProtocolDefinition.md`**: the spec and source of truth. It is layered L0 (transport) to L5 (session), with confidence tags, test vectors and open questions.
+- **`reference/`** (`katana.py`, `podx.py`): Python reference driver. Codec, capture decoder, live client (`python-rtmidi`), and `selftest`.
+- **`catalog/`** (`addresses.json`, `symbols.json`): machine-readable parameter or symbol map.
+- **`decoded/decoded_*.txt`**: readable transcripts of the captures (generated).
+- **`captures/`**: raw captures (MIDI Monitor `.mmon`, annotated hex `.midi`), where available. Evidence; never edited.
 
 ```bash
-cd modelers/boss/katana/bass110 && python3 katana.py selftest
-python3 katana.py decode captures/setEQ.midi
+python3 modelers/boss/katana/bass110/reference/katana.py selftest
+python3 modelers/boss/katana/bass110/reference/katana.py decode modelers/boss/katana/bass110/captures/setEQ.midi
 ```
 
 ## Direction

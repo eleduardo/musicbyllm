@@ -19,7 +19,7 @@ The layers talk through one contract: the **per-device preset schema** (`docs/ar
 ## Where to look
 
 - **Doc map:** `docs/README.md`. Start here for anything non-trivial.
-- **A device's protocol:** `modelers/<vendor>/<family>/<model>/` (`*ProtocolDefinition.md` is the source of truth).
+- **A device's protocol:** `modelers/<vendor>/<family>/<model>/` (`spec/*ProtocolDefinition.md` is the source of truth; `device.json` lists the paths and capabilities).
 - **Why something is the way it is:** `docs/decisions/` (ADRs). Build order and fakes: ADR-0006.
 - **What to work on:** `docs/plans/roadmap.md`, then the plan file.
 
@@ -50,6 +50,6 @@ No amp needed: `sim_katana.py` (plan 0004) is the device fake, and `tools/tonela
 ## Commands
 
 ```bash
-python3 modelers/boss/katana/bass110/katana.py selftest
-python3 modelers/line6/podexpress/bass/podx.py selftest
+python3 modelers/boss/katana/bass110/reference/katana.py selftest
+python3 modelers/line6/podexpress/bass/reference/podx.py selftest
 ```
