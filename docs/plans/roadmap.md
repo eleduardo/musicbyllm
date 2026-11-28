@@ -8,7 +8,7 @@ The stable thing every layer works against.
 
 | # | Plan | Layer | Status | Depends on |
 |---|---|---|---|---|
-| 0001 | Restructure `modelers/` to the target layout + `device.json` | modeler | in-progress | — |
+| 0001 | Restructure `modelers/` to the target layout + `device.json` | modeler | done | — |
 | 0002 | Katana preset schema generated from the catalog + Python validator | modeler/tooling | ready | 0001 |
 
 ## Phase 1: Tooling
@@ -55,3 +55,7 @@ The orchestrator, built on drivers that are already tested.
 - `.gitignore` cleanup for Rust/Swift/Kotlin.
 - Decide on ADR-0005 (Rust core, still `proposed`) before 0009 is promoted. Background: `docs/architecture/core.md`.
 - Later: driver plugins as WASM components (desktop/Pi/web only, not iOS).
+- *(from 0001)* Spec path references are stale after the restructure. This is spec content, so it needs a change-log entry. Katana spec line 18 and the 1.0 change log cite `messages/katana/bass110/` (now `captures/`); line 22 cites `katana.py` / `addresses.json` (now `reference/` / `catalog/`). POD spec line 12 cites `podx.py` (now `reference/podx.py`). Also the `reference/katana.py` module docstring (line 4) says the spec is in the "same directory" (now `../spec/`).
+- *(from 0001)* `podx.py` `symbols()` silently returns `[]` when `symbols.json` is missing. A wrong path then surfaces as an unclear `ValueError: list.index(x)` instead of `FileNotFoundError`. Make it fail loudly (codec change, so it needs its own plan).
+- *(from 0001)* Katana `device.json` `apply_cost_ms: 1200` comes from the spec's full-patch *read* timing (§8.2), not a measured apply. Measure a real apply with the simulator/tonelab (0004/0005) and update the value.
+- *(from 0001)* `device.json` has no schema yet. Write one (and a check that `id` matches the folder path). Also decide whether `capabilities.slots` should be renamed (e.g. `preset_slots`), since the POD spec uses "slot" for signal-chain blocks 0–7.
