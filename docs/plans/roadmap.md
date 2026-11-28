@@ -1,0 +1,54 @@
+# Roadmap
+
+> The human promotes plans from `draft` to `ready`. Agents only pick up `ready` plans whose dependencies are `done`. Plans within a phase may run in parallel when their dependencies allow.
+> **Principle:** each layer is developed against *fakes* of its neighbours, and `tonelab` runs every layer end to end in its Python form the whole time, so integration never happens as one big bang.
+
+## Phase 0: Contract
+The stable thing every layer works against.
+
+| # | Plan | Layer | Status | Depends on |
+|---|---|---|---|---|
+| 0001 | Restructure `modelers/` to the target layout + `device.json` | modeler | ready | — |
+| 0002 | Katana preset schema generated from the catalog + Python validator | modeler/tooling | ready | 0001 |
+
+## Phase 1: Tooling
+An AI development loop with no hardware dependency.
+
+| # | Plan | Layer | Status | Depends on |
+|---|---|---|---|---|
+| 0003 | Katana reference `apply(preset)` → ordered frames, and `read_preset()` | driver (reference) | ready | 0002 |
+| 0004 | Katana amp simulator (virtual device, in-process and as a virtual MIDI port) | driver (tooling) | ready | 0001 |
+| 0005 | `tonelab` dev harness: prompt/preset → validate → apply (sim or amp) → read back → listening log | tooling | ready | 0003, 0004 |
+
+## Phase 2: AI layer
+A working tone generator, tested on the real amp.
+
+| # | Plan | Layer | Status | Depends on |
+|---|---|---|---|---|
+| 0006 | `skills/bass-tone` v0 (Katana): SKILL.md, generated device reference, tone guidance, create/refine/explain modes | ai | draft | 0005 |
+| 0007 | Eval set (10–20 songs with expectations), automatic checks, listening-log format, AI-judge rubric | ai | draft | 0006 |
+| 0008 | POD Express: preset schema, reference `apply`, simulator, skill reference | modeler/ai | draft | 0005 |
+
+## Phase 3: Driver (production)
+The production driver, interchangeable with the Python reference.
+
+| # | Plan | Layer | Status | Depends on |
+|---|---|---|---|---|
+| 0009 | `core/` Rust workspace: `Driver` trait + sans-IO Katana driver passing the §11 vectors | driver | draft | 0003 |
+| 0010 | Conformance: shared `vectors.json`, Python↔Rust oracle tests on random valid presets | driver | draft | 0009 |
+| 0011 | Rust POD Express driver | driver | draft | 0008, 0010 |
+
+## Phase 4: Glue
+The orchestrator, built on drivers that are already tested.
+
+| # | Plan | Layer | Status | Depends on |
+|---|---|---|---|---|
+| 0012 | Library + set list model, JSON store, validation on write (against a fake driver) | glue | draft | 0002 |
+| 0013 | Session manager: discovery, apply, Katana write-ahead slot strategy, footswitch mapping, disconnect handling | glue | draft | 0010, 0012 |
+| 0014 | iPad host spike: CoreMIDI transport + UniFFI core, play a 3-song set list | app | draft | 0013 |
+
+## Inbox (unplanned ideas)
+- Hardware verification captures for Katana spec §12 (identity reply, physical knob notifications, PATCH_WRITE echo). Run them with tonelab once 0005 is done.
+- Copy the POD Express raw captures into `modelers/line6/podexpress/bass/captures/`.
+- `.gitignore` cleanup for Rust/Swift/Kotlin.
+- Decide on ADR-0005 (Rust core) before 0009 is promoted.

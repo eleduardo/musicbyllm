@@ -34,6 +34,10 @@ python3 katana.py decode captures/setEQ.midi
 - **AI when writing presets, plain code when playing them.** A skill for each device (spec + catalog + tone guidance) produces presets, which are validated against the catalog before saving. Live switching from the set list uses only the deterministic driver.
 - **App first, no custom hardware.** An iPad or Android app talks to the amp over USB-C (both are USB-MIDI class compliant). A Bluetooth MIDI footswitch handles hands-free switching.
 
+## Working on this repo
+
+Agents and humans: start at [`AGENTS.md`](AGENTS.md), then [`docs/README.md`](docs/README.md). Work is organized as plans in [`docs/plans/roadmap.md`](docs/plans/roadmap.md), and decisions as ADRs in [`docs/decisions/`](docs/decisions/).
+
 ## License
 
 See [LICENSE](LICENSE).
