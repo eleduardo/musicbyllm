@@ -17,6 +17,7 @@
 7. **Versioning:** a schema version is bumped when the catalog changes shape. Drivers list the versions they accept and migrate older presets; `StateRead` emits the current version. Library data is never rewritten silently.
 8. **The driver re-validates.** Validation in tonelab, the AI harness or the glue is a convenience; the driver's entry check is authoritative.
 9. **Validating by hand:** `uv run tools/validate_preset.py <preset.json> ...` finds the schema through `meta.schema`, uses `jsonschema` if installed (`uv run --with jsonschema …`) and otherwise a built-in checker for the keyword subset the generators emit (`tools/schemagen/common.py`). Errors read `path: message`, e.g. `slots.Amp.params.Drive: 1.5 is greater than the maximum of 1`.
+10. **Param names are the catalog's, verbatim.** Names are not normalised across models, even when two models share a control: the POD's STUDIO amp uses `"Ch Vol"` and `"Mid Freq"` (with spaces), while GRIT uses `ChVol` and `MidFreq`. Always take names from the chosen model's `params_<symbol>` definition in the schema, never from another model. A param in the catalog may not have a knob in the app's UI (e.g. LA COMP `Emphasis`, `Mix`, `Level`); it is still part of the device state, and a preset that leaves it out gets the catalog default (rule 4). Each model's schema description lists the app's UI label for every param, and marks params with no UI control.
 
 ## Example (Katana, abbreviated)
 

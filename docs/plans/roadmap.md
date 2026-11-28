@@ -81,6 +81,17 @@ _Plan 0008 (POD as one combined plan) was split into 0002b, 0003b and 0004b; the
   - `default_preset_bass.json` has params that are in neither the plist nor the captures: Cab `Mic`, `Position`, `Distance` and `Angle`, and OPTICAL comp `Mix`.
   - Can Gate really be turned off with the null model (the schema allows it, [I])?
 - POD spec §8.1: fix the `poolSize` description; it is the file length (Appendix B note, 2026-11-28).
+- POD UI-label pass (session with the human at the desk). **Amps done 2026-11-28**, plus captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults, input side only), 10 (Cab NONE); transcripts in `decoded/`. Overlay: `catalog/ui_overrides.json`. Still to do: Comp (rest), Drive, Synth, Mod/Delay, Cab. Then teach `extract_pod_catalog.py` to merge the overlay into `models.json` and regenerate the schema (preset-schema.md rule 10). Confirmed on the wire:
+  - **Int wire type is 0x02** (selectors: GRIT MidFreq, MODERN Grunt/Attack/LoMidFreq/HiMidFreq, DEEP Voice). **On/off switches are bool 0x03** (VINTAGE Bright, PUNCH Contour, LA COMP Type). Closes the 0003b `int_wire_type` question.
+  - Selector values are 0..n-1 in UI order. LA COMP Type: 0 = Compress, 1 = Limit.
+  - GRIT MidFreq, MODERN Grunt and Attack accept 2 → catalog max 1 is wrong; fix to 2.
+  - **MODERN has a param missing from the catalog:** `Distortion` (id 168, bool, default 1). The app reads it on every select. It has no UI control (hidden, like LA COMP Emphasis/Mix/Level); keep it at 1.
+  - **Wrong catalog defaults**, only on MODERN and DEEP (capture 08 re-taken with both directions, 306/306 reads paired): MODERN Drive 0.65, Blend 0.6, Bass 5 dB, HiMidFreq 1, HiMid 3 dB; DEEP HighMid 0.75, Voice 3. GRIT, VINTAGE, PUNCH and STUDIO match the catalog exactly, so this is not a general extractor shift: likely bad defaults in the vendor plist for these two models (DEEP Voice 0.3 vs 3 looks like a ×10 slip). ROUND was not re-read (it was already selected); default ints should follow the wire.
+  - DEEP has 9 params on the wire, no Mid Freq; its "Mid Freq" knob sent `Mid` (id 18) in capture 07. Open question for the human.
+  - **Cab NONE is `HD2_AppNullModelMono` (82), not `MM_AppNullModel_Mono` (607).** Fix spec §8.3 and the schema/driver null-model mapping per slot; check the other slots' NONE.
+  - **Gate cannot be turned off** in the app: disallow `model: null` for Gate in the schema.
+- `tools/validate_preset.py`: in auto mode, fall back to the built-in checker when the installed `jsonschema` lacks `Draft202012Validator` (it currently crashes).
+- Rig profile (for 0006): the bass and how it is played are a second AI input next to the song intent. Add an optional `meta.rig` (e.g. `"musicman-stingray"`) to the shared meta block; presets are per (song, device, rig).
 - POD preset schema: add tempo once tempo writing is understood (spec §12 item 6). Tempo-synced Mod/Delay currently depends on the device's own tempo.
 - POD preset schema: limit `meta.name` to the device's 16-byte name buffer once saving is understood (spec §12 item 2).
 - `device.json`: add `schema` (and, for the POD, `catalog/models.json`) to the manifest paths. `tools/` locates the schema by convention for now (`<device dir>/schema/preset.schema.json`).
