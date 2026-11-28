@@ -1,0 +1,751 @@
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.9155576229095459
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.9155576229095459
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.9096847772598267
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.9096847772598267
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.9072467684745789
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.9072467684745789
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.901171863079071
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.901171863079071
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8970635533332825
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8970635533332825
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.892349123954773
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.892349123954773
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8862876892089844
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8862876892089844
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8782597184181213
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8782597184181213
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8747305870056152
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8747305870056152
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.87109375
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.87109375
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8684536814689636
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8684536814689636
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8637257814407349
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8637257814407349
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8556438684463501
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8556438684463501
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8484644293785095
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8484644293785095
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.845649242401123
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.845649242401123
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8375403881072998
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8375403881072998
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8337688446044922
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8337688446044922
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8289197087287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8289197087287903
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8233432173728943
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8233432173728943
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8209051489830017
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8209051489830017
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8160829544067383
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8160829544067383
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.809374988079071
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.809374988079071
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.8035964369773865
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.8035964369773865
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7983970642089844
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7983970642089844
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7946659326553345
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7946659326553345
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7897763848304749
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7897763848304749
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7872036695480347
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7872036695480347
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7828933000564575
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7828933000564575
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7806169390678406
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7806169390678406
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7788254022598267
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7788254022598267
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7776670455932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7776670455932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7756600379943848
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7756600379943848
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7724137902259827
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7724137902259827
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7698006629943848
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7698006629943848
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.768413245677948
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.768413245677948
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.766460120677948
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.766460120677948
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.762270987033844
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.762270987033844
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7554956674575806
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7554956674575806
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.752842128276825
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.752842128276825
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7498114109039307
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7498114109039307
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7448006272315979
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7448006272315979
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.741015613079071
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.741015613079071
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7363954782485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7363954782485962
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7335668206214905
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7335668206214905
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7277747988700867
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7277747988700867
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7214304804801941
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7214304804801941
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7184536457061768
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7184536457061768
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7140355706214905
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7140355706214905
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7121228575706482
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7121228575706482
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7091056108474731
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7091056108474731
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7061153054237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7061153054237366
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7036907076835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7036907076835632
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.7001481652259827
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.7001481652259827
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6977101564407349
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6977101564407349
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.693022608757019
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.693022608757019
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6895743608474731
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6895743608474731
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6880657076835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6880657076835632
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6864762902259827
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6864762902259827
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6848868727684021
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6848868727684021
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6832839250564575
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6832839250564575
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6806707978248596
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6806707978248596
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6794719696044922
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6794719696044922
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6785290837287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6785290837287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6776939630508423
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6776939630508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6760506629943848
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6760506629943848
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6732893586158752
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6732893586158752
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.670258641242981
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.670258641242981
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6673491597175598
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6673491597175598
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6664062738418579
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6664062738418579
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6659886837005615
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6659886837005615
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6653152108192444
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6653152108192444
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6631196141242981
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6631196141242981
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6619073152542114
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6619073152542114
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.660762369632721
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.660762369632721
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6599407196044922
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6599407196044922
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6590517163276672
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6590517163276672
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6577181816101074
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6577181816101074
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.657031238079071
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.657031238079071
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6552801728248596
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6552801728248596
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.654525876045227
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.654525876045227
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6535291075706482
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6535291075706482
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6522763967514038
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6522763967514038
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6507947444915771
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6507947444915771
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6484779119491577
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6484779119491577
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6476293206214905
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6476293206214905
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6458378434181213
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6458378434181213
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6452586054801941
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6452586054801941
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6445716619491577
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6445716619491577
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6438712477684021
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6438712477684021
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6429418325424194
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6429418325424194
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6414197087287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6414197087287903
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6395339369773865
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6395339369773865
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6377020478248596
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6377020478248596
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6370151042938232
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6370151042938232
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.636112630367279
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.636112630367279
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6353043913841248
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6353043913841248
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6348868608474731
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6348868608474731
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6342537999153137
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6342537999153137
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6332435607910156
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6332435607910156
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6324218511581421
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6324218511581421
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6314250826835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6314250826835632
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6306842565536499
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6306842565536499
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6296470761299133
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6296470761299133
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6283136010169983
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6283136010169983
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.627289891242981
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.627289891242981
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.624663233757019
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.624663233757019
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6224676966667175
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6224676966667175
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6211611032485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6211611032485962
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6200835108757019
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6200835108757019
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6189520359039307
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6189520359039307
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6166083216667175
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6166083216667175
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6156519651412964
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6156519651412964
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6149784326553345
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6149784326553345
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.614399254322052
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.614399254322052
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6143184304237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6143184304237366
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6124326586723328
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6124326586723328
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6093076467514038
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6093076467514038
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6067484021186829
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6067484021186829
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6056438684463501
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6056438684463501
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6044989228248596
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6044989228248596
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6033405065536499
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6033405065536499
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.6007677912712097
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.6007677912712097
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5978987216949463
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5978987216949463
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5964978337287903
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5964978337287903
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.594814121723175
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.594814121723175
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5941137075424194
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5941137075424194
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5931708216667175
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5931708216667175
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5929418206214905
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5929418206214905
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5919315814971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5919315814971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5908944010734558
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5908944010734558
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5899784564971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5899784564971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5890759825706482
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5890759825706482
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5881465673446655
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5881465673446655
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.585708498954773
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.585708498954773
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5833917260169983
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5833917260169983
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5826643109321594
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5826643109321594
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5818965435028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5818965435028076
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5805361270904541
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5805361270904541
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.579849123954773
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.579849123954773
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5791621804237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5791621804237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5778286457061768
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5778286457061768
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5767375826835632
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5767375826835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5760236978530884
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5760236978530884
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5755522847175598
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5755522847175598
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5751212239265442
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5751212239265442
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5742995738983154
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5742995738983154
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5736261010169983
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5736261010169983
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5720905065536499
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5720905065536499
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5710667967796326
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5710667967796326
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5710667967796326
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5710667967796326
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5689385533332825
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5689385533332825
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5680899620056152
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5680899620056152
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5674434304237366
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5674434304237366
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5664466619491577
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5664466619491577
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5643453598022461
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5643453598022461
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.563281238079071
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.563281238079071
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5624595880508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5624595880508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5615301728248596
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5615301728248596
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5590652227401733
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5590652227401733
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5572332739830017
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5572332739830017
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5552262663841248
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5552262663841248
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5536907315254211
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5536907315254211
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5523437261581421
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5523437261581421
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5504714250564575
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5504714250564575
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5485317707061768
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5485317707061768
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.546821117401123
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.546821117401123
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5449622869491577
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5449622869491577
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.543251633644104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.543251633644104
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5426723957061768
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5426723957061768
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.541298508644104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.541298508644104
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5406115055084229
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5406115055084229
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.539668619632721
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.539668619632721
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5390759706497192
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5390759706497192
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5389412641525269
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5389412641525269
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5387526750564575
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5387526750564575
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.538510262966156
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.538510262966156
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5380657315254211
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5380657315254211
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5378367304801941
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5378367304801941
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5377963185310364
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5377963185310364
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5368534326553345
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5368534326553345
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5356277227401733
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5356277227401733
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5347925424575806
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5347925424575806
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5345231890678406
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5345231890678406
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5342403054237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5342403054237366
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5340113043785095
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5340113043785095
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5335668325424194
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5335668325424194
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5335264205932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5335264205932617
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.533257007598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.533257007598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5329875946044922
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5329875946044922
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5327990055084229
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5327990055084229
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.532597005367279
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.532597005367279
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.532368004322052
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.532368004322052
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.531532883644104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.531532883644104
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5315194129943848
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5315194129943848
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5312095880508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5312095880508423
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5307785272598267
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5307785272598267
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5305495858192444
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5305495858192444
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5304822325706482
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5304822325706482
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5304552912712097
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5304552912712097
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5302262902259827
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5302262902259827
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5297279357910156
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5297279357910156
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5293642282485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5293642282485962
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5291891098022461
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5291891098022461
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.529013991355896
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.529013991355896
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.528461754322052
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.528461754322052
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5279094576835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5279094576835632
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5266433358192444
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5266433358192444
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5259159207344055
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5259159207344055
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5255118608474731
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5255118608474731
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5254579782485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5254579782485962
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5244342684745789
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5244342684745789
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5230737924575806
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5230737924575806
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5222790837287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5222790837287903
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.521821141242981
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.521821141242981
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5213766098022461
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5213766098022461
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5209186673164368
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5209186673164368
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5199892520904541
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5199892520904541
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5188038945198059
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5188038945198059
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.518184244632721
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.518184244632721
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5177128314971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5177128314971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5174434185028076
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5174434185028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5173087120056152
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5173087120056152
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.516514003276825
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.516514003276825
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5159482955932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5159482955932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5149919390678406
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5149919390678406
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5143992304801941
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5143992304801941
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5139951705932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5139951705932617
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5138335227966309
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5138335227966309
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5132542848587036
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5132542848587036
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5123113989830017
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5123113989830017
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5118534564971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5118534564971924
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5113954544067383
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5113954544067383
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.511220395565033
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.511220395565033
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5102909207344055
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5102909207344055
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5099003314971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5099003314971924
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5095770359039307
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5095770359039307
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5091460347175598
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5091460347175598
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5087284445762634
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5087284445762634
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5086072087287903
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5086072087287903
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5083782076835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5083782076835632
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5073544979095459
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5073544979095459
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5070177912712097
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5070177912712097
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5070043206214905
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5070043206214905
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.505522608757019
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.505522608757019
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5052397847175598
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5052397847175598
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.505078136920929
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.505078136920929
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.5048491358757019
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.5048491358757019
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.504404604434967
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.504404604434967
+ch0 -> SET_PARAM slot=Amp param=Mid = 0.503960132598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Amp param=Mid = 0.503960132598877
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
