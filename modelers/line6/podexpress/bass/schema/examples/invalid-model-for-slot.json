@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Invalid: amp model in the Comp slot",
+    "notes": "Must fail at slots.Comp.model: HD2_AmpTucknGo is an Amp model, and slot 4 accepts only COMP models."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono" },
+    "Amp": { "model": "HD2_AmpTucknGo" },
+    "Comp": { "model": "HD2_AmpTucknGo" },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}
