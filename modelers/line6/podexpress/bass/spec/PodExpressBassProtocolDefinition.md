@@ -296,6 +296,8 @@ The CRC32 field allows lookups by hash. IDs are the entry **index**, not the has
 - Continuous knobs are `float` (`0x04`).
 - [C] (captures 06, 08) **Selectors** with three or more positions are `int` (`0x02`), numbered 0..n-1 in the order the app shows them: GRIT `MidFreq`, MODERN `Grunt`, `Attack`, `LoMidFreq`, `HiMidFreq`, DEEP `Voice`.
 - [C] **Two-position controls are `bool` (`0x03`)**, even when they are not on/off: VINTAGE `Bright`, PUNCH `Contour`, MODERN `Distortion`, and LA COMP `Type` (0 = Compress, 1 = Limit).
+- [C] (captures 04, live session) The device also reports CHORUS `TempoSync1` and `Mode`, and BOOST `Boost` and `Bright`, as `bool` (0x03) on GET; CHORUS `SyncSelect1` and DELUXE `Ratio` as `int` (0x02).
+- [I] Every other two-position param is `bool` by the same rule: `TempoSync1` on GROWL, STRING, FLANGER, PHASER and DELAY; MUTANT `Mode`, `Range` and `Drive`. None of them has been seen on the wire yet.
 - The wire type cannot be inferred from the range: `AssetDefs.plist` calls all of these `int`. Appendix A's `type` column gives the **wire** type for every param.
 
 ### 8.5 Param value ranges
@@ -442,7 +444,7 @@ pack(8 bytes of 0x80)             → [7F 00 00 00 00 00 00 00 40 00 00 00 00 00
 1. Connect handshake: capture with MIDI Monitor running **before** launching POD Express Edit.
 2. Saving, renaming and storing a preset (librarian CH 1), and backup/restore (larger multi-fragment transfers).
 3. What slot 1 is, and whether delay models live in slot 7.
-4. ~~Writing an int-typed param to learn the wire type.~~ Resolved in 1.1 (§8.4). Still to confirm for the non-amp ints (e.g. `TempoSync1`, `Mode`).
+4. ~~Writing an int-typed param to learn the wire type.~~ Resolved in 1.1 (§8.4). Still to confirm on the wire: the [I] `bool`s (`TempoSync1` on GROWL, STRING, FLANGER, PHASER, DELAY; MUTANT `Mode`, `Range`, `Drive`).
 5. Meaning of the PRESET_CHANGED fields `2` and `3`, of the STATE ids 15–18, and of the PING response.
 6. Tempo write (probably `0x0C`?) and tap tempo; tuner (`EditBuffer_TunerEnable` / `TunerValue` exist in the app).
 7. Whether hardware knob turns emit PARAM_CHANGED (turn a knob on the unit while capturing).
@@ -456,7 +458,7 @@ pack(8 bytes of 0x80)             → [7F 00 00 00 00 00 00 00 40 00 00 00 00 00
 
 Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424839) and `P38SymbolTable.dat`.
 - **id** = symbol index (wire ID).
-- **type** is the **wire** type (§8.4): `float`, `int` (0x02) or `bool` (0x03). Where the plist disagrees, the wire wins.
+- **type** is the **wire** type (§8.4): `float`, `int` (0x02) or `bool` (0x03). Where the plist disagrees, the wire wins. Every two-position (0..1) param is `bool`: [C] for the amps, LA COMP `Type`, CHORUS `TempoSync1`/`Mode` and BOOST `Boost`/`Bright` (read back as 0x03 in captures 04 and the live session); [I] for the other `TempoSync1`s and MUTANT `Mode`/`Range`/`Drive`.
 - **default** is the device's value after selecting the model. For the amps it was read back on the wire (capture 08) and corrected where the plist is wrong [C]; for other blocks it is still the plist value.
 - **UI** is the app's label. Selectors list their positions in wire order (0, 1, …). `(hidden)` = no control in the app; the param still exists and keeps its default.
 - Gate is not in the catalog. Its params, from the wire: `Threshold` 601 (dB, −48 seen), `Decay` 357, `Level` 138.
@@ -480,7 +482,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 0 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 0 | SYNC |
 | Speed | 431 | float | 0..15 | 0.84 | Speed |
 | SyncSelect1 | 352 | int | 0..18 | 6 | Note |
 | Freq | 621 | float | 0..1 | 0.39 | Freq |
@@ -493,7 +495,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Speed | 431 | float | 0..15 | 0.69 | Speed |
 | SyncSelect1 | 352 | int | 0..18 | 6 | Note |
 | Freq | 621 | float | 0..1 | 0.89 | Freq |
@@ -506,11 +508,11 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| Mode | 440 | int | 0..1 | 1 | Mode |
+| Mode | 440 | bool | 0..1 | 1 | Mode |
 | Peak | 616 | float | 0..1 | 0.8 | Peak |
 | Gain | 99 | float | 0..1 | 0.15 | Gain |
-| Range | 617 | int | 0..1 | 1 | Range |
-| Drive | 1 | int | 0..1 | 1 | Drive |
+| Range | 617 | bool | 0..1 | 1 | Range |
+| Drive | 1 | bool | 0..1 | 1 | Drive |
 | Mix | 363 | float | 0..1 | 1 | Mix |
 | Level | 138 | float | -60..6 | 0 | Level |
 
@@ -578,11 +580,11 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Rate | 428 | float | 0..1 | 0 | Rate |
 | SyncSelect1 | 352 | int | 1..19 | 1 | Note |
 | Depth | 71 | float | 0..1 | 0.45 | Depth |
-| Mode | 440 | int | 0..1 | 0 | Mode |
+| Mode | 440 | bool | 0..1 | 0 | Mode |
 | Tone | 198 | float | 0..1 | 0.75 | Tone |
 | Mix | 363 | float | 0..1 | 0.5 | Mix |
 | Level | 138 | float | -60..6 | 1 | Level |
@@ -593,7 +595,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Rate | 428 | float | 0..1 | 0 | Rate |
 | SyncSelect1 | 352 | int | 1..19 | 1 | Note |
 | Width | 436 | float | 0..1 | 0.78 | Width |
@@ -608,7 +610,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Rate | 428 | float | 0..1 | 0 | Rate |
 | SyncSelect1 | 352 | int | 1..19 | 1 | Note |
 | Spread | 384 | float | 0..1 | 0.5 | Spread |
@@ -625,8 +627,8 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
 | Drive | 1 | float | 0..1 | 0.55 | Drive |
-| Boost | 111 | int | 0..1 | 0 | Boost |
-| Bright | 118 | int | 0..1 | 0 | Bright |
+| Boost | 111 | bool | 0..1 | 0 | Boost |
+| Bright | 118 | bool | 0..1 | 0 | Bright |
 
 **OVERDRIVE**: `MM_Minotaur_Mono` = **598**
 
@@ -662,7 +664,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Time | 377 | float | 0..4 | 0.5 | Time |
 | SyncSelect1 | 352 | int | 1..19 | 6 | Note |
 | Feedback | 381 | float | 0..1 | 0.45 | Feedback |
@@ -869,6 +871,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
   - §8.4: the int wire type is resolved. Selectors are `int` (0x02), two-position controls are `bool` (0x03). Appendix A `type` is now the wire type.
   - Appendix A: GRIT `MidFreq`, MODERN `Grunt` and `Attack` are 0..2, not 0..1. `Bright`, `Contour` and LA COMP `Type` are `bool`. MODERN gains the hidden param `Distortion` (168, bool, default 1), which is not in the plist. Amp defaults corrected from read-back: MODERN `Drive` 0.65, `Blend` 0.6, `Bass` 5, `HiMidFreq` 1, `HiMid` 3; DEEP `HighMid` 0.75, `Voice` 3; LA COMP `Type` 0. GRIT, VINTAGE, PUNCH and STUDIO match the plist exactly. UI column gained selector positions and `(hidden)`.
   - Supersedes the 1.0 note on int params with invalid defaults.
+  - 2026-11-29 (still 1.1, before release): every two-position non-amp param is `bool`, not `int`. CHORUS `TempoSync1`/`Mode` and BOOST `Boost`/`Bright` are [C]: they read back as 0x03 in captures 04 and the live session, which the first 1.1 table contradicted. The other `TempoSync1`s and MUTANT `Mode`/`Range`/`Drive` are [I] by the §8.4 rule. §12 item 4 is narrowed to those.
 
 - 1.0 (2026-11-28): initial definition from static analysis of POD Express Edit 1.20 and five captures (drive sweep, comp off, amp changes, preset switching, live session).
 - 1.0 notes (2026-11-28, plan 0002b): findings from deriving `catalog/models.json` out of `AssetDefs.plist` and `P38SymbolTable.dat`. No definition is changed and the version stays 1.0. They will be folded into §8.1 / Appendix A in a later spec revision.
