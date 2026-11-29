@@ -1,0 +1,290 @@
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_PlastiChorus_Stereo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_PlastiChorus_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Mode
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=ModDelay param=Tone
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Mode
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=ModDelay param=Tone
+ch0 <- RESPONSE status=0 value=0.75
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 1
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 2
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 2
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 3
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 3
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 4
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 4
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 5
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 5
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 6
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 6
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 7
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 7
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 8
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 8
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 9
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 9
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 11
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 11
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 12
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 12
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 15
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 15
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 17
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 17
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 18
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 18
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 19
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 19
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=TempoSync1 = 0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=TempoSync1 = 0
+ch0 -> SET_PARAM slot=ModDelay param=TempoSync1 = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=TempoSync1 = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Mode = 1
+ch0 -> SET_PARAM slot=ModDelay param=Mode = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Mode = 0
+ch0 -> SET_PARAM slot=ModDelay param=Mode = 0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_GrayFlanger_Stereo
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_GrayFlanger_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Manual
+ch0 <- RESPONSE status=0 value=0.7699999809265137
+ch0 -> GET_PARAM slot=ModDelay param=Regen
+ch0 <- RESPONSE status=0 value=0.5600000023841858
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.125
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.1599999964237213
+ch0 -> GET_PARAM slot=ModDelay param=Width
+ch0 <- RESPONSE status=0 value=0.7799999713897705
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Manual
+ch0 <- RESPONSE status=0 value=0.7699999809265137
+ch0 -> GET_PARAM slot=ModDelay param=Regen
+ch0 <- RESPONSE status=0 value=0.5600000023841858
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.125
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.1599999964237213
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.7799999713897705
+ch0 -> GET_PARAM slot=ModDelay param=Width
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 1
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 1
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 13
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 13
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 19
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 19
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_ScriptModPhaser_Stereo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_ScriptModPhaser_Stereo
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.1899999976158142
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.1899999976158142
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 1
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 7
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 7
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 19
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 19
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_VintageDigitalDelay_Stereo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_VintageDigitalDelay_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Time
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Feedback
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=BitDepth
+ch0 <- RESPONSE status=0 value=4
+ch0 -> GET_PARAM slot=ModDelay param=SampleRate
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Scale
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Time
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Feedback
+ch0 -> GET_PARAM slot=ModDelay param=BitDepth
+ch0 <- RESPONSE status=0 value=4
+ch0 -> GET_PARAM slot=ModDelay param=SampleRate
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Scale
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 1
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 1
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 17
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 17
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SyncSelect1 = 19
+ch0 -> SET_PARAM slot=ModDelay param=SyncSelect1 = 19
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02

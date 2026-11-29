@@ -1,0 +1,690 @@
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 <- RESPONSE status=0 value=0.8399999737739563
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.38999998569488525
+ch0 -> GET_PARAM slot=Synth param=Q
+ch0 <- RESPONSE status=0 value=0.8399999737739563
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_SynthString_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_SynthString_Mono
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.6899999976158142
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.8899999856948853
+ch0 -> GET_PARAM slot=Synth param=Attack
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_SynthString_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_SynthString_Mono
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.6899999976158142
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.8899999856948853
+ch0 -> GET_PARAM slot=Synth param=Attack
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.6899999976158142
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.8899999856948853
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Attack
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.6899999976158142
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.8899999856948853
+ch0 -> GET_PARAM slot=Synth param=Attack
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_Mutant_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_Mutant_Mono
+ch0 -> GET_PARAM slot=Synth param=Mode
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mode
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=0.800000011920929
+ch0 -> GET_PARAM slot=Synth param=Peak
+ch0 -> GET_PARAM slot=Synth param=Gain
+ch0 <- RESPONSE status=0 value=0.15000000596046448
+ch0 -> GET_PARAM slot=Synth param=Range
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=Drive
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_Mutant_Mono
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_Mutant_Mono
+ch0 -> GET_PARAM slot=Synth param=Peak
+ch0 <- RESPONSE status=0 value=0.800000011920929
+ch0 -> GET_PARAM slot=Synth param=Mode
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Peak
+ch0 <- RESPONSE status=0 value=0.800000011920929
+ch0 -> GET_PARAM slot=Synth param=Gain
+ch0 <- RESPONSE status=0 value=0.15000000596046448
+ch0 -> GET_PARAM slot=Synth param=Range
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=Drive
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Gain
+ch0 <- RESPONSE status=0 value=0.15000000596046448
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=Range
+ch0 -> GET_PARAM slot=Synth param=Drive
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mode
+ch0 <- RESPONSE status=0 value=0.800000011920929
+ch0 -> GET_PARAM slot=Synth param=Peak
+ch0 <- RESPONSE status=0 value=0.15000000596046448
+ch0 -> GET_PARAM slot=Synth param=Gain
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=Range
+ch0 -> GET_PARAM slot=Synth param=Drive
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_AppNullModel_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_AppNullModel_Mono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_KinkyBoost_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_KinkyBoost_Mono
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_KinkyBoost_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_KinkyBoost_Mono
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_KinkyBoost_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_KinkyBoost_Mono
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_Minotaur_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_Minotaur_Mono
+ch0 -> GET_PARAM slot=Drive param=Gain
+ch0 <- RESPONSE status=0 value=0.41999998688697815
+ch0 -> GET_PARAM slot=Drive param=Gain
+ch0 <- RESPONSE status=0 value=0.41999998688697815
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 <- RESPONSE status=0 value=0.5299999713897705
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.6000000238418579
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_Minotaur_Mono
+ch0 <- RESPONSE status=0
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_Minotaur_Mono
+ch0 <- RESPONSE status=0 value=0.5299999713897705
+ch0 <- RESPONSE status=0 value=0.41999998688697815
+ch0 -> GET_PARAM slot=Drive param=Gain
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 <- RESPONSE status=0 value=0.5299999713897705
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.6000000238418579
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.6000000238418579
+ch0 -> GET_PARAM slot=Drive param=Gain
+ch0 <- RESPONSE status=0 value=0.41999998688697815
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 <- RESPONSE status=0 value=0.5299999713897705
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.6000000238418579
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_ZeroAmpBassDI_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_ZeroAmpBassDI_Mono
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Drive param=Bass
+ch0 <- RESPONSE status=0 value=0.5899999737739563
+ch0 -> GET_PARAM slot=Drive param=Treble
+ch0 <- RESPONSE status=0 value=0.30000001192092896
+ch0 -> GET_PARAM slot=Drive param=Presence
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Blend
+ch0 <- RESPONSE status=0 value=0.4000000059604645
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.47999998927116394
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_ZeroAmpBassDI_Mono
+ch0 -> GET_PARAM slot=Drive param=Bass
+ch0 <- RESPONSE status=0 value=0.5899999737739563
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_ZeroAmpBassDI_Mono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 -> GET_PARAM slot=Drive param=Bass
+ch0 <- RESPONSE status=0 value=0.5899999737739563
+ch0 -> GET_PARAM slot=Drive param=Treble
+ch0 <- RESPONSE status=0 value=0.30000001192092896
+ch0 -> GET_PARAM slot=Drive param=Presence
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Blend
+ch0 <- RESPONSE status=0 value=0.4000000059604645
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.47999998927116394
+ch0 -> GET_PARAM slot=Drive param=Treble
+ch0 <- RESPONSE status=0 value=0.30000001192092896
+ch0 -> GET_PARAM slot=Drive param=Presence
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Blend
+ch0 <- RESPONSE status=0 value=0.4000000059604645
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.47999998927116394
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Drive param=Bass
+ch0 <- RESPONSE status=0 value=0.5899999737739563
+ch0 -> GET_PARAM slot=Drive param=Treble
+ch0 <- RESPONSE status=0 value=0.30000001192092896
+ch0 -> GET_PARAM slot=Drive param=Presence
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Blend
+ch0 <- RESPONSE status=0 value=0.4000000059604645
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.47999998927116394
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_Bighorn_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_Bighorn_Mono
+ch0 -> GET_PARAM slot=Drive param=Sustain
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> GET_PARAM slot=Drive param=Sustain
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_Bighorn_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_Bighorn_Mono
+ch0 -> GET_PARAM slot=Drive param=Sustain
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Sustain
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Drive param=Tone
+ch0 -> GET_PARAM slot=Drive param=Level
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_AppNullModel_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_AppNullModel_Mono
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_AppNullModel_Mono
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_AppNullModel_Mono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_PlastiChorus_Stereo
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_PlastiChorus_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Mode
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=ModDelay param=Tone
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 -> GET_PARAM slot=ModDelay param=Mode
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=ModDelay param=Tone
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_PlastiChorus_Stereo
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_PlastiChorus_Stereo
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Mode
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=ModDelay param=Tone
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Mode
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=ModDelay param=Tone
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_GrayFlanger_Stereo
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_GrayFlanger_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Manual
+ch0 <- RESPONSE status=0 value=0.7699999809265137
+ch0 -> GET_PARAM slot=ModDelay param=Regen
+ch0 <- RESPONSE status=0 value=0.5600000023841858
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.125
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.1599999964237213
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 -> GET_PARAM slot=ModDelay param=Width
+ch0 <- RESPONSE status=0 value=0.7799999713897705
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=Manual
+ch0 <- RESPONSE status=0 value=0.7699999809265137
+ch0 -> GET_PARAM slot=ModDelay param=Regen
+ch0 <- RESPONSE status=0 value=0.5600000023841858
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.125
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.1599999964237213
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 -> GET_PARAM slot=ModDelay param=Width
+ch0 <- RESPONSE status=0 value=0.7799999713897705
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_ScriptModPhaser_Stereo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_ScriptModPhaser_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.1899999976158142
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.1899999976158142
+ch0 -> GET_PARAM slot=ModDelay param=Spread
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_VintageDigitalDelay_Stereo
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_VintageDigitalDelay_Stereo
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 -> GET_PARAM slot=ModDelay param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 -> GET_PARAM slot=ModDelay param=Time
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Feedback
+ch0 -> GET_PARAM slot=ModDelay param=BitDepth
+ch0 <- RESPONSE status=0 value=4
+ch0 -> GET_PARAM slot=ModDelay param=SampleRate
+ch0 <- RESPONSE status=0 value=3
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Scale
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=ModDelay param=Time
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Feedback
+ch0 -> GET_PARAM slot=ModDelay param=BitDepth
+ch0 <- RESPONSE status=0 value=4
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=ModDelay param=SampleRate
+ch0 -> GET_PARAM slot=ModDelay param=Mix
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=ModDelay param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Rate
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Depth
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=ModDelay param=Scale
+ch0 <- RESPONSE status=0 value=0.75
+ch0 -> GET_PARAM slot=ModDelay param=Headroom
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=P38_Looper_OneSwitch_Stereo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=P38_Looper_OneSwitch_Stereo
+ch0 -> GET_PARAM slot=ModDelay param=Playback
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Playback
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=Overdub
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=ModDelay param=lowCut
+ch0 <- RESPONSE status=0 value=20.0
+ch0 -> GET_PARAM slot=ModDelay param=highCut
+ch0 <- RESPONSE status=0 value=20000.0
+ch0 -> GET_PARAM slot=ModDelay param=Overdub
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=20.0
+ch0 -> GET_PARAM slot=ModDelay param=lowCut
+ch0 <- RESPONSE status=0 value=20000.0
+ch0 -> GET_PARAM slot=ModDelay param=highCut
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_AppNullModel_Stereo
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_AppNullModel_Stereo
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=Amp model=HD2_AmpAguaSledge
+ch0 <- SLOT_MODEL_CHANGED slot=Cab model=HD2_CabMicIr_1x12Epicenter
+ch0 <- SLOT_MODEL_CHANGED slot=Amp model=HD2_AmpAguaSledge
+ch0 -> GET_PARAM slot=Cab param=LowCut
+ch0 <- RESPONSE status=0 value=40.0
+ch0 -> GET_PARAM slot=Amp param=Gain
+ch0 <- RESPONSE status=0 value=0.3199999928474426
+ch0 -> GET_PARAM slot=Amp param=Drive
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Amp param=Bass
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Mid
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Treble
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Amp param=Ch Vol
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Master
+ch0 -> GET_PARAM slot=Amp param=Mid Freq
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=14000.0
+ch0 -> GET_PARAM slot=Cab param=HighCut
+ch0 -> GET_PARAM slot=Cab param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Amp param=Gain
+ch0 <- RESPONSE status=0 value=0.3199999928474426
+ch0 -> GET_PARAM slot=Amp param=Drive
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Bass
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Mid
+ch0 -> GET_PARAM slot=Amp param=Treble
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Ch Vol
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Amp param=Master
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Mid Freq
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Amp model=HD2_AmpTucknGo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Cab model=HD2_CabMicIr_1x15AmpegB15
+ch0 <- SLOT_MODEL_CHANGED slot=Amp model=HD2_AmpTucknGo
+ch0 <- RESPONSE status=0 value=19.899999618530273
+ch0 -> GET_PARAM slot=Cab param=LowCut
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=Amp param=Drive
+ch0 -> GET_PARAM slot=Amp param=Bass
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Amp param=LowMid
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=HighMid
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Treble
+ch0 <- RESPONSE status=0 value=0.699999988079071
+ch0 -> GET_PARAM slot=Amp param=ChVol
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Amp param=Master
+ch0 -> GET_PARAM slot=Amp param=Sag
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Hum
+ch0 -> GET_PARAM slot=Amp param=Ripple
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Bias
+ch0 <- RESPONSE status=0 value=0.6600000262260437
+ch0 -> GET_PARAM slot=Amp param=BiasX
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Cab param=HighCut
+ch0 <- RESPONSE status=0 value=20100.0
+ch0 -> GET_PARAM slot=Cab param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Amp param=Drive
+ch0 <- RESPONSE status=0 value=0.44999998807907104
+ch0 -> GET_PARAM slot=Amp param=Bass
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Amp param=LowMid
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=HighMid
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Treble
+ch0 <- RESPONSE status=0 value=0.699999988079071
+ch0 -> GET_PARAM slot=Amp param=ChVol
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Amp param=Master
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Amp param=Sag
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Hum
+ch0 -> GET_PARAM slot=Amp param=Ripple
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Amp param=Bias
+ch0 <- RESPONSE status=0 value=0.6600000262260437
+ch0 -> GET_PARAM slot=Amp param=BiasX
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02

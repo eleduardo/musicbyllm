@@ -1,0 +1,35 @@
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Drive model=MM_KinkyBoost_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Drive model=MM_KinkyBoost_Mono
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Drive
+ch0 <- RESPONSE status=0 value=0.550000011920929
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Boost
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Drive param=Bright
+ch0 <- RESPONSE status=0 value=0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Drive param=Boost = 1
+ch0 -> SET_PARAM slot=Drive param=Boost = 1
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=Drive param=Boost = 0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Drive param=Boost = 0
+ch0 -> SET_PARAM slot=Drive param=Bright = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Drive param=Bright = 1
+ch0 -> SET_PARAM slot=Drive param=Bright = 0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=Drive param=Bright = 0
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02

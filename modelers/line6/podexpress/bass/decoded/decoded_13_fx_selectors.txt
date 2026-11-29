@@ -1,0 +1,757 @@
+ch0 <- RESPONSE status=0
+ch0 -> SET_PARAM slot=ModDelay param=TempoSync1 = 0
+ch0 <- PARAM_CHANGED slot=ModDelay param=TempoSync1 = 0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.4828124940395355
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.4828124940395355
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.4457974135875702
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.4457974135875702
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.41907328367233276
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.41907328367233276
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.3690732717514038
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.3690732717514038
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.33076509833335876
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.33076509833335876
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.29267242550849915
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.29267242550849915
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.2362607717514038
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.2362607717514038
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.16508620977401733
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.16508620977401733
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.11023706942796707
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.11023706942796707
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.04973060265183449
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.04973060265183449
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.003717672312632203
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.003717672312632203
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.0
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.0016163793625310063
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.0016163793625310063
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.007165948394685984
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.007165948394685984
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.01632543094456196
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.01632543094456196
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.02957974188029766
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.02957974188029766
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.05608836188912392
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.05608836188912392
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.102747842669487
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.102747842669487
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.19331896305084229
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.19331896305084229
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.29951509833335876
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.29951509833335876
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.47155171632766724
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.47155171632766724
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.650107741355896
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.650107741355896
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.7640625238418579
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.7640625238418579
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.896713376045227
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.896713376045227
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.9805495738983154
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.9805495738983154
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.073760747909546
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.073760747909546
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.2026939392089844
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.2026939392089844
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.3791487216949463
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.3791487216949463
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.5010236501693726
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.5010236501693726
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.6322736740112305
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.6322736740112305
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.6951508522033691
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.6951508522033691
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.7033405303955078
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.7033405303955078
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.7205818891525269
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.7205818891525269
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.7400323152542114
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.7400323152542114
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.7712284326553345
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.7712284326553345
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.8224138021469116
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.8224138021469116
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.8937499523162842
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.8937499523162842
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.9362069368362427
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.9362069368362427
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.9796335697174072
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.9796335697174072
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.006465435028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.006465435028076
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.0196120738983154
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.0196120738983154
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.037661552429199
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.037661552429199
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.0632004737854004
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.0632004737854004
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.0820581912994385
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.0820581912994385
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.101724147796631
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.101724147796631
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.126131534576416
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.126131534576416
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.188523769378662
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.188523769378662
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.220958948135376
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.220958948135376
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.249030113220215
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.249030113220215
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.277747869491577
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.277747869491577
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.3029093742370605
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.3029093742370605
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.315678834915161
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.315678834915161
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.3328664302825928
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.3328664302825928
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.357327699661255
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.357327699661255
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.380603551864624
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.380603551864624
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.4046874046325684
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.4046874046325684
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.4314117431640625
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.4314117431640625
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.4549570083618164
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.4549570083618164
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.4740302562713623
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.4740302562713623
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.4992995262145996
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.4992995262145996
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.518749952316284
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.518749952316284
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.5432651042938232
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.5432651042938232
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.567079782485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.567079782485962
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.581303834915161
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.581303834915161
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.593696117401123
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.593696117401123
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.618319034576416
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.618319034576416
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.6484375
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.6484375
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.681842565536499
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.681842565536499
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.725592613220215
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.725592613220215
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7418642044067383
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7418642044067383
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7506465911865234
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7506465911865234
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7563576698303223
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7563576698303223
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7606141567230225
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7606141567230225
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7640085220336914
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7640085220336914
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7704203128814697
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7704203128814697
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7762391567230225
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7762391567230225
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7807650566101074
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7807650566101074
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7839977741241455
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7839977741241455
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7855064868927
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7855064868927
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7897629737854004
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7897629737854004
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7975215911865234
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7975215911865234
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.8086206912994385
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.8086206912994385
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.82262921333313
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.82262921333313
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.8557112216949463
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.8557112216949463
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.919827699661255
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.919827699661255
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.014547348022461
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.014547348022461
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.143965482711792
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.143965482711792
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.3106679916381836
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.3106679916381836
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.4813039302825928
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.4813039302825928
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.619342565536499
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.619342565536499
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.848168134689331
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.848168134689331
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.9091055393218994
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.9091055393218994
+ch0 -> SET_PARAM slot=ModDelay param=Time = 4.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 4.0
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.9746766090393066
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.9746766090393066
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.9528555870056152
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.9528555870056152
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.9183189868927
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.9183189868927
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.8788793087005615
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.8788793087005615
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.8363685607910156
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.8363685607910156
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.775861978530884
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.775861978530884
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.709913730621338
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.709913730621338
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.6369073390960693
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.6369073390960693
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.5416486263275146
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.5416486263275146
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.4165408611297607
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.4165408611297607
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.323706865310669
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.323706865310669
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.1937499046325684
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.1937499046325684
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.0851292610168457
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.0851292610168457
+ch0 -> SET_PARAM slot=ModDelay param=Time = 3.001347064971924
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 3.001347064971924
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.9013469219207764
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.9013469219207764
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.7448275089263916
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.7448275089263916
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.607974052429199
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.607974052429199
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.4403016567230225
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.4403016567230225
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.224299669265747
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.224299669265747
+ch0 -> SET_PARAM slot=ModDelay param=Time = 2.061152935028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 2.061152935028076
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.794019341468811
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.794019341468811
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.565301775932312
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.565301775932312
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.385506510734558
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.385506510734558
+ch0 -> SET_PARAM slot=ModDelay param=Time = 1.2176724672317505
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 1.2176724672317505
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.8971982598304749
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.8971982598304749
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.8013469576835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.8013469576835632
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.7071659564971924
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.7071659564971924
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.6568426489830017
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.6568426489830017
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.6081357598304749
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.6081357598304749
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.5500538945198059
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.5500538945198059
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.4970366358757019
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.4970366358757019
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.45328664779663086
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.45328664779663086
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.3814116418361664
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.3814116418361664
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.32887929677963257
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.32887929677963257
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.21740302443504333
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.21740302443504333
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.18270474672317505
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.18270474672317505
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.1537715494632721
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.1537715494632721
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.11487068980932236
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.11487068980932236
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.06390086561441422
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.06390086561441422
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.04870689660310745
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.04870689660310745
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.043588362634181976
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.043588362634181976
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.0420258603990078
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.0420258603990078
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Time = 0.04137931019067764
+ch0 -> SET_PARAM slot=ModDelay param=Time = 0.04137931019067764
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.44438308477401733
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.44438308477401733
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.44365569949150085
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.44365569949150085
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.4394935369491577
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.4394935369491577
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.4320177733898163
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.4320177733898163
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.42596983909606934
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.42596983909606934
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.41874998807907104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.41874998807907104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.40812230110168457
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.40812230110168457
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.3992052674293518
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.3992052674293518
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.38993802666664124
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.38993802666664124
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.37253502011299133
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.37253502011299133
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.34648436307907104
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.34648436307907104
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.31799569725990295
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.31799569725990295
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.2766702473163605
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.2766702473163605
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.24582435190677643
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.24582435190677643
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.220285564661026
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.220285564661026
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.2000538855791092
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.2000538855791092
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.17064924538135529
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.17064924538135529
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.14663253724575043
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.14663253724575043
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.12693965435028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.12693965435028076
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.10346174240112305
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.10346174240112305
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.09465248137712479
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.09465248137712479
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.07893318682909012
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.07893318682909012
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.06400862336158752
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.06400862336158752
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.04834321141242981
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.04834321141242981
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.028461745008826256
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.028461745008826256
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.004498922266066074
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.004498922266066074
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.00026939655072055757
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.00026939655072055757
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.0020474137272685766
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.0020474137272685766
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.008459052070975304
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.008459052070975304
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.028259698301553726
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.028259698301553726
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.09396551549434662
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.09396551549434662
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.15350215137004852
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.15350215137004852
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.2092672437429428
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.2092672437429428
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.2732219696044922
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.2732219696044922
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.36901938915252686
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.36901938915252686
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.4183593690395355
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.4183593690395355
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.4741244614124298
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.4741244614124298
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.5280711054801941
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.5280711054801941
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.5619342923164368
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.5619342923164368
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.5976427793502808
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.5976427793502808
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.6469019651412964
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.6469019651412964
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.6844154000282288
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.6844154000282288
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7086341381072998
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7086341381072998
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.738052248954773
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.738052248954773
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7578798532485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7578798532485962
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7936556935310364
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7936556935310364
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.819140613079071
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.819140613079071
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8361799716949463
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8361799716949463
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8504175543785095
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8504175543785095
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8711611032485962
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8711611032485962
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8841056227684021
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8841056227684021
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8964439630508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8964439630508423
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9100215435028076
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9100215435028076
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.918022632598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.918022632598877
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9393318891525269
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9393318891525269
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9602505564689636
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9602505564689636
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.980697751045227
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.980697751045227
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 1.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 1.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9984779357910156
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.994369626045227
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9984779357910156
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.994369626045227
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9854525923728943
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9854525923728943
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9753367304801941
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9753367304801941
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9523841738700867
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9523841738700867
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.9281654357910156
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.9281654357910156
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.898491382598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.898491382598877
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8483431935310364
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8483431935310364
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.8198275566101074
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.8198275566101074
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7914197444915771
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7603582739830017
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7914197444915771
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7603582739830017
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7315059304237366
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7315059304237366
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.7141163945198059
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.7141163945198059
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.6817349195480347
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.6817349195480347
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.6495285630226135
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.6495285630226135
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.6045393347740173
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.6045393347740173
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.5477505326271057
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.5477505326271057
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.4921470880508423
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.4921470880508423
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.4254714548587799
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.4254714548587799
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.3490571081638336
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.3490571081638336
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.29618802666664124
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.29618802666664124
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.24493534862995148
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.24493534862995148
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.18127693235874176
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.18127693235874176
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.13942618668079376
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.13942618668079376
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.029552802443504333
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.029552802443504333
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.0
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 6.734913768013939e-05
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 6.734913768013939e-05
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.0004175646463409066
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.0004175646463409066
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.0004579741507768631
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.0004579741507768631
+ch0 -> SET_PARAM slot=ModDelay param=Feedback = 0.0004579741507768631
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=Feedback = 0.0004579741507768631
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 0
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 0
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 1
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 1
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 2
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 2
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 3
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 3
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 4
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 4
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 5
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 5
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 6
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 6
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=BitDepth = 7
+ch0 -> SET_PARAM slot=ModDelay param=BitDepth = 7
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 0
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 0
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 1
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 1
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 2
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 2
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 3
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 3
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 4
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 4
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 5
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 5
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 6
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 6
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 <- RESPONSE status=0
+ch0 <- PARAM_CHANGED slot=ModDelay param=SampleRate = 7
+ch0 -> SET_PARAM slot=ModDelay param=SampleRate = 7
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=ModDelay model=MM_AppNullModel_Stereo
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=ModDelay model=MM_AppNullModel_Stereo
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
