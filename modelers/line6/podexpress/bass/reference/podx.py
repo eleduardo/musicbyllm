@@ -335,6 +335,13 @@ def cmd_selftest():
     ev = records(reassemble([("in", bytes.fromhex(
         "F0 00 01 0C 25 07 4D 00 18 00 00 0F 00 03 00 00 00 08 00 00 00 00 03 00 00 00 52 00 00 00 00 00 00 00 00 00 F7"))]))
     assert describe(ev[0]) == "SLOT_MODEL_CHANGED slot=Cab model=HD2_AppNullModelMono", describe(ev[0])
+    # Amp off = SET_SLOT_MODEL slot 2 -> 82 (HD2_AppNullModelMono, like the Cab), verbatim from capture 11, SQ 0x55/0x56
+    assert frames(turn_off(2), 0x55) == vec(
+        "F0 00 01 0C 25 07 4D 00 55 00 00 07 00 08 00 00 00 08 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 56 00 00 07 00 02 00 00 00 52 00 00 00 00 00 00 00 00 00 00 F7")
+    ev = records(reassemble([("in", bytes.fromhex(
+        "F0 00 01 0C 25 07 4D 00 78 00 00 0F 00 03 00 00 00 08 00 00 00 00 02 00 00 00 52 00 00 00 00 00 00 00 00 00 F7"))]))
+    assert describe(ev[0]) == "SLOT_MODEL_CHANGED slot=Amp model=HD2_AppNullModelMono", describe(ev[0])
     # int wire type (0x02): GRIT MidFreq = 2, verbatim from capture 06, SQ 0x64/0x65
     assert frames(set_param(2, "MidFreq", 2), 0x64) == vec(
         "F0 00 01 0C 25 07 4D 00 64 00 00 07 00 0A 00 00 00 10 00 00 00 00 00 00 00 00 00 00 F7",
@@ -343,9 +350,9 @@ def cmd_selftest():
     assert frames(set_param(4, "Type", 1), 0x5A) == vec(
         "F0 00 01 0C 25 07 4D 00 5A 00 00 07 00 0A 00 00 00 10 00 00 00 00 00 00 00 00 00 00 F7",
         "F0 00 01 0C 25 07 4D 00 5B 00 00 0F 04 04 00 00 00 02 02 00 00 00 03 00 00 00 01 00 00 00 00 00 00 00 00 00 F7")
-    # every slot's off model comes from the catalog; unknown or impossible ones raise
-    assert [null_model(s) for s in (3, 4, 5, 6, 7)] == [82, 607, 607, 607, 349]
-    for bad in (lambda: turn_off(0), lambda: turn_off(2), lambda: set_param(4, "Ratio", 3),
+    # every slot's off model comes from the catalog (spec 1.2 §8.3, all [C]); the Gate cannot be off
+    assert [null_model(s) for s in (2, 3, 4, 5, 6, 7)] == [82, 82, 607, 607, 607, 349]
+    for bad in (lambda: turn_off(0), lambda: set_param(4, "Ratio", 3),
                 lambda: set_param(2, "MidFreq", 1.5), lambda: set_param(2, "Contour", 2)):
         try:
             bad()
