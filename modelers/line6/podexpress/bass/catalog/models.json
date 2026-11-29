@@ -19,8 +19,8 @@
       "preset_key": "P38GroupAmp",
       "stereo": false,
       "can_be_off": true,
-      "null_model": null,
-      "null_model_confidence": "?",
+      "null_model": 82,
+      "null_model_confidence": "C",
       "allowed_models": [
         124,
         128,
@@ -71,7 +71,7 @@
       "stereo": false,
       "can_be_off": true,
       "null_model": 607,
-      "null_model_confidence": "I",
+      "null_model_confidence": "C",
       "allowed_models": [
         627,
         625,
@@ -86,7 +86,7 @@
       "stereo": false,
       "can_be_off": true,
       "null_model": 607,
-      "null_model_confidence": "I",
+      "null_model_confidence": "C",
       "allowed_models": [
         609,
         598,
@@ -101,7 +101,7 @@
       "stereo": true,
       "can_be_off": true,
       "null_model": 349,
-      "null_model_confidence": "I",
+      "null_model_confidence": "C",
       "allowed_models": [
         442,
         439,
@@ -1289,7 +1289,6 @@
           "min": 0,
           "max": 1,
           "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
             "type"
@@ -1302,8 +1301,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0,
-          "source": "plist"
+          "default": 0.19,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 352,
@@ -1312,8 +1314,11 @@
           "type": "int",
           "min": 1,
           "max": 19,
-          "default": 1,
-          "source": "plist"
+          "default": 6,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 384,
@@ -1322,8 +1327,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0.5,
-          "source": "plist"
+          "default": 0,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 363,
@@ -1332,8 +1340,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0.67,
-          "source": "plist"
+          "default": 0.5,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 138,
@@ -1360,7 +1371,6 @@
           "min": 0,
           "max": 1,
           "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
             "type"
@@ -1373,8 +1383,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0,
-          "source": "plist"
+          "default": 0.16,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 352,
@@ -1383,8 +1396,11 @@
           "type": "int",
           "min": 1,
           "max": 19,
-          "default": 1,
-          "source": "plist"
+          "default": 3,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 436,
@@ -1443,8 +1459,11 @@
           "type": "float",
           "min": -60,
           "max": 6,
-          "default": 1,
-          "source": "plist"
+          "default": 0,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 415,
@@ -1483,8 +1502,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0,
-          "source": "plist"
+          "default": 0.1,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 352,
@@ -1493,8 +1515,11 @@
           "type": "int",
           "min": 1,
           "max": 19,
-          "default": 1,
-          "source": "plist"
+          "default": 3,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 71,
@@ -1546,8 +1571,11 @@
           "type": "float",
           "min": -60,
           "max": 6,
-          "default": 1,
-          "source": "plist"
+          "default": 0,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 415,
@@ -1584,7 +1612,6 @@
           "min": 0,
           "max": 1,
           "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
             "type"
@@ -1734,8 +1761,11 @@
           "type": "float",
           "min": 19.9,
           "max": 500,
-          "default": 166,
-          "source": "plist"
+          "default": 20,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 480,
@@ -1744,8 +1774,11 @@
           "type": "float",
           "min": 500,
           "max": 20100,
-          "default": 2800,
-          "source": "plist"
+          "default": 20000,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         }
       ]
     },
@@ -1942,14 +1975,13 @@
           "id": 440,
           "symbol": "Mode",
           "ui": "Mode",
-          "type": "bool",
+          "type": "int",
           "min": 0,
-          "max": 1,
+          "max": 2,
           "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
-            "type"
+            "max"
           ]
         },
         {
@@ -1979,11 +2011,11 @@
           "type": "bool",
           "min": 0,
           "max": 1,
-          "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "default": 0,
           "source": "plist",
           "overrides": [
-            "type"
+            "type",
+            "default"
           ]
         },
         {
@@ -1994,7 +2026,6 @@
           "min": 0,
           "max": 1,
           "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
             "type"
@@ -2017,8 +2048,11 @@
           "type": "float",
           "min": -60,
           "max": 6,
-          "default": 0,
-          "source": "plist"
+          "default": 1,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         }
       ]
     },
@@ -2035,7 +2069,6 @@
           "min": 0,
           "max": 1,
           "default": 1,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
             "type"
@@ -2056,10 +2089,14 @@
           "symbol": "SyncSelect1",
           "ui": "Note",
           "type": "int",
-          "min": 0,
-          "max": 18,
+          "min": 1,
+          "max": 19,
           "default": 6,
-          "source": "plist"
+          "source": "plist",
+          "overrides": [
+            "min",
+            "max"
+          ]
         },
         {
           "id": 621,
@@ -2126,7 +2163,6 @@
           "min": 0,
           "max": 1,
           "default": 0,
-          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
           "source": "plist",
           "overrides": [
             "type"
@@ -2147,10 +2183,14 @@
           "symbol": "SyncSelect1",
           "ui": "Note",
           "type": "int",
-          "min": 0,
-          "max": 18,
+          "min": 1,
+          "max": 19,
           "default": 6,
-          "source": "plist"
+          "source": "plist",
+          "overrides": [
+            "min",
+            "max"
+          ]
         },
         {
           "id": 621,
@@ -2340,8 +2380,11 @@
           "type": "float",
           "min": 0,
           "max": 1,
-          "default": 0.62,
-          "source": "plist"
+          "default": 0.78,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 99,
@@ -2495,8 +2538,11 @@
           "type": "float",
           "min": 0,
           "max": 0.02,
-          "default": 0,
-          "source": "plist"
+          "default": 0.01,
+          "source": "plist",
+          "overrides": [
+            "default"
+          ]
         },
         {
           "id": 635,

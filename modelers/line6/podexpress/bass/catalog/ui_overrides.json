@@ -1,7 +1,7 @@
 {
   "$comment": [
     "Hand-recorded overlay for catalog/models.json. tools/extract_pod_catalog.py merges it on top of AssetDefs.plist; it is the ONLY place hand corrections live. Spec 1.1 (Appendix A, §8.3, §8.4) is the source of truth.",
-    "UI pass in POD Express Edit by the human on 2026-11-28; wire facts from captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults) and 10 (Cab NONE).",
+    "UI pass in POD Express Edit by the human on 2026-11-28; wire facts from captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults), 10 (Cab NONE) for spec 1.1, and 11 (blocks off), 12/12b (model defaults), 13/13a-c (non-amp selectors) for spec 1.2.",
     "slots.<block>: can_be_off (default true); null_model = symbol of the model that turns the slot off, or null if unknown; confidence C/I/? as in the spec.",
     "models.<symbol>: ui_name (overrides the plist's friendlyName); include_unlisted (take the asset even though the plist does not list it for this device); params.",
     "params.<symbol> keys, all optional: control (knob | selector | switch | hidden); ui (label, when the app differs from the plist); options (labels in wire order, values 0..n-1); type (WIRE type float | int | bool, when the plist is wrong); min / max / default (corrections); display (how the app shows the value, informational); note; evidence.",
@@ -15,9 +15,9 @@
       "evidence": "UI: the app has no way to turn the Gate off (human, 2026-11-28); spec §8.3"
     },
     "Amp": {
-      "null_model": null,
-      "confidence": "?",
-      "evidence": "The app offers NONE, but Amp off has not been captured (spec §8.3, §12 item 9)"
+      "null_model": "HD2_AppNullModelMono",
+      "confidence": "C",
+      "evidence": "capture 11 (Amp NONE), status 0; the same null model as the Cab (spec 1.2 §8.3)"
     },
     "Cab": {
       "null_model": "HD2_AppNullModelMono",
@@ -31,18 +31,18 @@
     },
     "Synth": {
       "null_model": "MM_AppNullModel_Mono",
-      "confidence": "I",
-      "evidence": "by analogy with Comp (spec §8.3)"
+      "confidence": "C",
+      "evidence": "captures 11, 12 (spec 1.2 §8.3)"
     },
     "Drive": {
       "null_model": "MM_AppNullModel_Mono",
-      "confidence": "I",
-      "evidence": "by analogy with Comp (spec §8.3)"
+      "confidence": "C",
+      "evidence": "captures 11, 12 (spec 1.2 §8.3)"
     },
     "ModDelay": {
       "null_model": "MM_AppNullModel_Stereo",
-      "confidence": "I",
-      "evidence": "spec §8.3"
+      "confidence": "C",
+      "evidence": "captures 11, 12 (spec 1.2 §8.3)"
     }
   },
   "models": {
@@ -212,7 +212,7 @@
     "MM_LAStudioComp_Mono": {
       "ui_name": "LA COMP",
       "params": {
-        "PeakReduction": { "control": "knob" },
+        "PeakReduction": { "control": "knob", "default": 0.78, "evidence": "capture 12b read-back (plist 0.62); spec 1.2" },
         "Gain": { "control": "knob" },
         "Type": {
           "control": "switch",
@@ -228,46 +228,70 @@
     },
     "MM_Growler_Mono": {
       "params": {
-        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13a: written 0/1 as 0x03; spec 1.2 §8.4" },
+        "SyncSelect1": { "min": 1, "max": 19, "evidence": "capture 13a: 1..19 written (19 accepted); plist 0..18 is wrong; spec 1.2 §8.4" }
       }
     },
     "MM_SynthString_Mono": {
       "params": {
-        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13a: read back as 0x03; spec 1.2 §8.4" },
+        "SyncSelect1": { "min": 1, "max": 19, "evidence": "capture 13a: 1, 9 and 19 written; plist 0..18 is wrong; spec 1.2 §8.4" }
       }
     },
     "MM_Mutant_Mono": {
       "params": {
-        "Mode": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." },
-        "Range": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." },
-        "Drive": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+        "Mode": { "type": "int", "max": 2, "evidence": "capture 13a: 0, 1 and 2 written as 0x02 (three positions; the plist says 0..1); spec 1.2 §8.4" },
+        "Range": { "type": "bool", "default": 0, "evidence": "capture 12b: read back as 0x03, default 0 (plist 1); spec 1.2" },
+        "Drive": { "type": "bool", "evidence": "capture 12b: read back as 0x03; spec 1.2 §8.4" },
+        "Level": { "default": 1, "evidence": "capture 12b read-back (plist 0); spec 1.2" }
+      }
+    },
+    "MM_RochesterComp_Mono": {
+      "params": {
+        "Attack": { "default": 0.01, "evidence": "capture 12b read-back (plist 0); spec 1.2" }
       }
     },
     "MM_KinkyBoost_Mono": {
       "params": {
-        "Boost": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" },
-        "Bright": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" }
+        "Boost": { "type": "bool", "evidence": "captures 04, live session, 13b: 0x03; spec §8.4" },
+        "Bright": { "type": "bool", "evidence": "captures 04, live session, 13b: 0x03; spec §8.4" }
       }
     },
     "MM_PlastiChorus_Stereo": {
       "params": {
-        "TempoSync1": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" },
-        "Mode": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" }
+        "TempoSync1": { "type": "bool", "evidence": "captures 04, live session, 13c: 0x03; spec §8.4" },
+        "Rate": { "default": 0.1, "evidence": "capture 12 read-back (plist 0); spec 1.2" },
+        "SyncSelect1": { "default": 3, "evidence": "capture 12 read-back (plist 1); spec 1.2" },
+        "Mode": { "type": "bool", "evidence": "captures 04, live session, 13c: 0x03; spec §8.4" },
+        "Level": { "default": 0, "evidence": "capture 12 read-back (plist 1); spec 1.2" }
       }
     },
     "MM_GrayFlanger_Stereo": {
       "params": {
-        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13c: read back as 0x03; spec 1.2 §8.4" },
+        "Rate": { "default": 0.16, "evidence": "capture 12 read-back (plist 0); spec 1.2" },
+        "SyncSelect1": { "default": 3, "evidence": "capture 12 read-back (plist 1); spec 1.2" },
+        "Level": { "default": 0, "evidence": "capture 12 read-back (plist 1); spec 1.2" }
       }
     },
     "MM_ScriptModPhaser_Stereo": {
       "params": {
-        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13c: read back as 0x03; spec 1.2 §8.4" },
+        "Rate": { "default": 0.19, "evidence": "capture 12 read-back (plist 0); spec 1.2" },
+        "SyncSelect1": { "default": 6, "evidence": "capture 12 read-back (plist 1); spec 1.2" },
+        "Spread": { "default": 0, "evidence": "capture 12 read-back (plist 0.5); spec 1.2" },
+        "Mix": { "default": 0.5, "evidence": "capture 12 read-back (plist 0.67); spec 1.2" }
       }
     },
     "MM_VintageDigitalDelay_Stereo": {
       "params": {
-        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13c: read back as 0x03; spec 1.2 §8.4" }
+      }
+    },
+    "P38_Looper_OneSwitch_Stereo": {
+      "params": {
+        "lowCut": { "default": 20, "evidence": "capture 12 read-back (plist 166); spec 1.2" },
+        "highCut": { "default": 20000, "evidence": "capture 12 read-back (plist 2800); spec 1.2" }
       }
     }
   }
