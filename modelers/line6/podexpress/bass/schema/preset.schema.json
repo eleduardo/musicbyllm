@@ -2188,7 +2188,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire id 351, int (0x02).",
+          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 0
@@ -2260,7 +2260,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire id 351, int (0x02).",
+          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2332,7 +2332,7 @@
         "Mode": {
           "type": "integer",
           "title": "Mode",
-          "description": "Mode: engine units 0..1. Wire id 440, int (0x02).",
+          "description": "Mode: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 440, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2356,7 +2356,7 @@
         "Range": {
           "type": "integer",
           "title": "Range",
-          "description": "Range: engine units 0..1. Wire id 617, int (0x02).",
+          "description": "Range: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 617, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2364,7 +2364,7 @@
         "Drive": {
           "type": "integer",
           "title": "Drive",
-          "description": "Drive: engine units 0..1. Wire id 1, int (0x02).",
+          "description": "Drive: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 1, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2404,7 +2404,7 @@
         "Boost": {
           "type": "integer",
           "title": "Boost",
-          "description": "Boost: engine units 0..1. Wire id 111, int (0x02).",
+          "description": "Boost: engine units 0..1. Wire id 111, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 0
@@ -2412,7 +2412,7 @@
         "Bright": {
           "type": "integer",
           "title": "Bright",
-          "description": "Bright: engine units 0..1. Wire id 118, int (0x02).",
+          "description": "Bright: engine units 0..1. Wire id 118, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 0
@@ -2548,7 +2548,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire id 351, int (0x02).",
+          "description": "SYNC: engine units 0..1. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2580,7 +2580,7 @@
         "Mode": {
           "type": "integer",
           "title": "Mode",
-          "description": "Mode: engine units 0..1. Wire id 440, int (0x02).",
+          "description": "Mode: engine units 0..1. Wire id 440, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 0
@@ -2636,7 +2636,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire id 351, int (0x02).",
+          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2724,7 +2724,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire id 351, int (0x02).",
+          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2780,7 +2780,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire id 351, int (0x02).",
+          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1

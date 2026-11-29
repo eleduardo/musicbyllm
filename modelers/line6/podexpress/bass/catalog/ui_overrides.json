@@ -225,6 +225,50 @@
         "Mix": { "control": "hidden" },
         "Level": { "control": "hidden" }
       }
+    },
+    "MM_Growler_Mono": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+      }
+    },
+    "MM_SynthString_Mono": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+      }
+    },
+    "MM_Mutant_Mono": {
+      "params": {
+        "Mode": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." },
+        "Range": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." },
+        "Drive": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+      }
+    },
+    "MM_KinkyBoost_Mono": {
+      "params": {
+        "Boost": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" },
+        "Bright": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" }
+      }
+    },
+    "MM_PlastiChorus_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" },
+        "Mode": { "type": "bool", "evidence": "read back as 0x03 (bool) in captures 04 and the live session; spec 1.1 §8.4 [C]" }
+      }
+    },
+    "MM_GrayFlanger_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+      }
+    },
+    "MM_ScriptModPhaser_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+      }
+    },
+    "MM_VintageDigitalDelay_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "spec 1.1 §8.4 [I]: two-position params are bool", "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire." }
+      }
     }
   }
 }

@@ -169,6 +169,15 @@ class OverlayMergeTests(unittest.TestCase):
             with self.subTest(name), self.assertRaises(SystemExit):
                 xc._merge_params("M", self.params(), ov, self.SYMS)
 
+    def test_two_position_params_are_bool(self):
+        # Spec 1.1 §8.4: every 0..1 integer param is bool on the wire ([C] or [I]).
+        with open(os.path.join(POD, "catalog", "models.json")) as fh:
+            cat = json.load(fh)
+        for m in cat["models"].values():
+            for p in m["params"]:
+                if p["type"] != "float" and (p["min"], p["max"]) == (0, 1):
+                    self.assertEqual(p["type"], "bool", f"{m['symbol']}.{p['symbol']}")
+
     def test_checker_passes_on_committed_catalog(self):
         r = subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_pod_catalog.py")],
                            capture_output=True, text=True)

@@ -1285,11 +1285,15 @@
           "id": 351,
           "symbol": "TempoSync1",
           "ui": "SYNC",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 428,
@@ -1352,11 +1356,15 @@
           "id": 351,
           "symbol": "TempoSync1",
           "ui": "SYNC",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 428,
@@ -1459,11 +1467,14 @@
           "id": 351,
           "symbol": "TempoSync1",
           "ui": "SYNC",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 428,
@@ -1499,11 +1510,14 @@
           "id": 440,
           "symbol": "Mode",
           "ui": "Mode",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 0,
-          "source": "plist"
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 198,
@@ -1566,11 +1580,15 @@
           "id": 351,
           "symbol": "TempoSync1",
           "ui": "SYNC",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 377,
@@ -1891,21 +1909,27 @@
           "id": 111,
           "symbol": "Boost",
           "ui": "Boost",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 0,
-          "source": "plist"
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 118,
           "symbol": "Bright",
           "ui": "Bright",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 0,
-          "source": "plist"
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         }
       ]
     },
@@ -1918,11 +1942,15 @@
           "id": 440,
           "symbol": "Mode",
           "ui": "Mode",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 616,
@@ -1948,21 +1976,29 @@
           "id": 617,
           "symbol": "Range",
           "ui": "Range",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 1,
           "symbol": "Drive",
           "ui": "Drive",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 363,
@@ -1995,11 +2031,15 @@
           "id": 351,
           "symbol": "TempoSync1",
           "ui": "SYNC",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 1,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 431,
@@ -2082,11 +2122,15 @@
           "id": 351,
           "symbol": "TempoSync1",
           "ui": "SYNC",
-          "type": "int",
+          "type": "bool",
           "min": 0,
           "max": 1,
           "default": 0,
-          "source": "plist"
+          "note": "Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire.",
+          "source": "plist",
+          "overrides": [
+            "type"
+          ]
         },
         {
           "id": 431,
