@@ -1,0 +1,298 @@
+{
+  "$comment": [
+    "Hand-recorded overlay for catalog/models.json. tools/extract_pod_catalog.py merges it on top of AssetDefs.plist; it is the ONLY place hand corrections live. Spec 1.1 (Appendix A, §8.3, §8.4) is the source of truth.",
+    "UI pass in POD Express Edit by the human on 2026-11-28; wire facts from captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults), 10 (Cab NONE) for spec 1.1, and 11 (blocks off), 12/12b (model defaults), 13/13a-c (non-amp selectors) for spec 1.2.",
+    "slots.<block>: can_be_off (default true); null_model = symbol of the model that turns the slot off, or null if unknown; confidence C/I/? as in the spec.",
+    "models.<symbol>: ui_name (overrides the plist's friendlyName); include_unlisted (take the asset even though the plist does not list it for this device); params.",
+    "params.<symbol> keys, all optional: control (knob | selector | switch | hidden); ui (label, when the app differs from the plist); options (labels in wire order, values 0..n-1); type (WIRE type float | int | bool, when the plist is wrong); min / max / default (corrections); display (how the app shows the value, informational); note; evidence.",
+    "Rules checked by the extractor: selector => type int, switch => type bool, options length = max - min + 1. A param that is not on the model in the plist must carry add: true plus id, type, min, max, default and insert_after (the param it follows)."
+  ],
+  "recorded": "2026-11-28",
+  "slots": {
+    "Gate": {
+      "can_be_off": false,
+      "null_model": null,
+      "evidence": "UI: the app has no way to turn the Gate off (human, 2026-11-28); spec §8.3"
+    },
+    "Amp": {
+      "null_model": "HD2_AppNullModelMono",
+      "confidence": "C",
+      "evidence": "capture 11 (Amp NONE), status 0; the same null model as the Cab (spec 1.2 §8.3)"
+    },
+    "Cab": {
+      "null_model": "HD2_AppNullModelMono",
+      "confidence": "C",
+      "evidence": "capture 10 (Cab NONE). Not MM_AppNullModel_Mono (607)."
+    },
+    "Comp": {
+      "null_model": "MM_AppNullModel_Mono",
+      "confidence": "C",
+      "evidence": "capture 02, vector V5"
+    },
+    "Synth": {
+      "null_model": "MM_AppNullModel_Mono",
+      "confidence": "C",
+      "evidence": "captures 11, 12 (spec 1.2 §8.3)"
+    },
+    "Drive": {
+      "null_model": "MM_AppNullModel_Mono",
+      "confidence": "C",
+      "evidence": "captures 11, 12 (spec 1.2 §8.3)"
+    },
+    "ModDelay": {
+      "null_model": "MM_AppNullModel_Stereo",
+      "confidence": "C",
+      "evidence": "captures 11, 12 (spec 1.2 §8.3)"
+    }
+  },
+  "models": {
+    "MM_GateNoiseGateMono": {
+      "ui_name": "NOISE GATE",
+      "include_unlisted": true,
+      "note": "Not marked compatible in AssetDefs.plist (no compatibleDevices; its friendlyName 'PV Panama' is copied from another asset), but the device reports it in slot 0 and its params match the wire."
+    },
+    "HD2_AmpTucknGo": {
+      "ui_name": "ROUND",
+      "note": "Defaults not re-read on the wire (ROUND was already selected in capture 08); they are the plist values.",
+      "params": {
+        "Drive": { "control": "knob" },
+        "Bass": { "control": "knob" },
+        "LowMid": { "control": "knob" },
+        "HighMid": { "control": "knob" },
+        "Treble": { "control": "knob" },
+        "ChVol": { "control": "knob" },
+        "Master": { "control": "knob" },
+        "Sag": { "control": "knob" },
+        "Hum": { "control": "knob", "note": "Adds audible mains hum; keep low for clean tones." },
+        "Ripple": { "control": "knob" },
+        "Bias": { "control": "knob" },
+        "BiasX": { "control": "knob" }
+      }
+    },
+    "P38_AmpSVBeastNrm": {
+      "ui_name": "GRIT",
+      "params": {
+        "Drive": { "control": "knob" },
+        "Bass": { "control": "knob" },
+        "Mid": { "control": "knob" },
+        "MidFreq": {
+          "control": "selector",
+          "options": ["220 Hz", "800 Hz", "3000 Hz"],
+          "max": 2,
+          "evidence": "capture 06: the device accepts and echoes 2; plist max 1 is wrong"
+        },
+        "Treble": { "control": "knob" },
+        "ChVol": { "control": "knob" },
+        "Master": { "control": "knob" },
+        "Sag": { "control": "knob" },
+        "Hum": { "control": "knob", "note": "Adds audible mains hum." },
+        "Ripple": { "control": "knob" },
+        "Bias": { "control": "knob" },
+        "BiasX": { "control": "knob" }
+      }
+    },
+    "HD2_AmpUSDripmanNorm": {
+      "ui_name": "VINTAGE",
+      "params": {
+        "Norm Drive": { "control": "knob" },
+        "Bass": { "control": "knob" },
+        "Mid": { "control": "knob" },
+        "Treble": { "control": "knob" },
+        "Bright": {
+          "control": "switch",
+          "options": ["Off", "On"],
+          "type": "bool",
+          "evidence": "captures 06, 08: value type 0x03"
+        },
+        "ChVol": { "control": "knob" },
+        "Master": { "control": "knob" },
+        "Sag": { "control": "knob" },
+        "Hum": { "control": "knob", "note": "Adds audible mains hum." },
+        "Ripple": { "control": "knob" },
+        "Bias": { "control": "knob" },
+        "BiasX": { "control": "knob" }
+      }
+    },
+    "HD2_AmpGCougar800": {
+      "ui_name": "PUNCH",
+      "params": {
+        "Drive": { "control": "knob" },
+        "Bass": { "control": "knob" },
+        "LowMid": { "control": "knob" },
+        "HighMid": { "control": "knob" },
+        "Treble": { "control": "knob" },
+        "ChVol": { "control": "knob" },
+        "Master": { "control": "knob" },
+        "Boost": { "control": "knob" },
+        "Contour": {
+          "control": "switch",
+          "options": ["Off", "On"],
+          "type": "bool",
+          "evidence": "captures 06, 08: value type 0x03"
+        }
+      }
+    },
+    "P38_AmpObsidian7000": {
+      "ui_name": "MODERN",
+      "params": {
+        "Drive": { "control": "knob", "default": 0.65, "evidence": "capture 08 read-back (plist 1)" },
+        "Level": { "control": "knob" },
+        "Grunt": {
+          "control": "selector",
+          "options": ["Cut", "Flat", "Boost"],
+          "max": 2,
+          "evidence": "capture 06: the device accepts and echoes 2; plist max 1 is wrong"
+        },
+        "Attack": {
+          "control": "selector",
+          "options": ["Cut", "Flat", "Boost"],
+          "max": 2,
+          "evidence": "capture 06: the device accepts and echoes 2; plist max 1 is wrong"
+        },
+        "Blend": { "control": "knob", "default": 0.6, "evidence": "capture 08 read-back (plist 1)" },
+        "Bass": { "control": "knob", "display": "-20..+20 dB, centre 0 dB", "default": 5, "evidence": "capture 08 read-back (plist 0.5)" },
+        "LoMidFreq": { "control": "selector", "options": ["250 Hz", "500 Hz", "1 kHz"] },
+        "LoMid": { "control": "knob", "display": "-15..+15 dB, centre 0 dB" },
+        "HiMidFreq": {
+          "control": "selector",
+          "options": ["750 Hz", "1.5 kHz", "3 kHz"],
+          "default": 1,
+          "evidence": "capture 08 read-back (plist -3, outside the range)"
+        },
+        "HiMid": { "control": "knob", "display": "-15..+15 dB, centre 0 dB", "default": 3, "evidence": "capture 08 read-back (plist -15)" },
+        "Treble": { "control": "knob", "display": "-20..+20 dB, centre 0 dB" },
+        "Master": { "control": "knob" },
+        "ChVol": { "control": "knob" },
+        "Distortion": {
+          "add": true,
+          "id": 168,
+          "type": "bool",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "insert_after": "Treble",
+          "control": "hidden",
+          "evidence": "captures 06, 08: the app reads it on every select; value type 0x03, default 1",
+          "note": "Not in the plist; no UI control (human confirmed 2026-11-28: MODERN has only Drive Gain and Drive Level knobs, no on/off). Hidden engine param, default On; presets should leave it at 1."
+        }
+      }
+    },
+    "HD2_AmpAguaSledge": {
+      "ui_name": "STUDIO",
+      "params": {
+        "Gain": { "control": "knob" },
+        "Drive": { "control": "knob" },
+        "Bass": { "control": "knob" },
+        "Mid": { "control": "knob" },
+        "Treble": { "control": "knob" },
+        "Ch Vol": { "control": "knob" },
+        "Master": { "control": "knob" },
+        "Mid Freq": { "control": "knob" }
+      }
+    },
+    "HD2_AmpCaliBass": {
+      "ui_name": "DEEP",
+      "params": {
+        "Drive": { "control": "knob" },
+        "Bass": { "control": "knob" },
+        "Mid": { "control": "knob" },
+        "HighMid": { "control": "knob", "default": 0.75, "evidence": "capture 08 read-back (plist 0.56)" },
+        "Treble": { "control": "knob" },
+        "ChVol": { "control": "knob" },
+        "Master": { "control": "knob" },
+        "Sag": { "control": "knob" },
+        "Voice": {
+          "control": "selector",
+          "options": ["1", "2", "3", "4", "5"],
+          "default": 3,
+          "evidence": "capture 08 read-back (plist 0.3); captures 06, 08: value type 0x02"
+        }
+      }
+    },
+    "MM_LAStudioComp_Mono": {
+      "ui_name": "LA COMP",
+      "params": {
+        "PeakReduction": { "control": "knob", "default": 0.78, "evidence": "capture 12b read-back (plist 0.62); spec 1.2" },
+        "Gain": { "control": "knob" },
+        "Type": {
+          "control": "switch",
+          "options": ["Compress", "Limit"],
+          "type": "bool",
+          "default": 0,
+          "evidence": "capture 06: value type 0x03, 0 = Compress, 1 = Limit; spec 1.1 default 0 (plist 0.25 is not a valid bool)"
+        },
+        "Emphasis": { "control": "hidden" },
+        "Mix": { "control": "hidden" },
+        "Level": { "control": "hidden" }
+      }
+    },
+    "MM_Growler_Mono": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13a: written 0/1 as 0x03; spec 1.2 §8.4" },
+        "SyncSelect1": { "min": 1, "max": 19, "evidence": "capture 13a: 1..19 written (19 accepted); plist 0..18 is wrong; spec 1.2 §8.4" }
+      }
+    },
+    "MM_SynthString_Mono": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13a: read back as 0x03; spec 1.2 §8.4" },
+        "SyncSelect1": { "min": 1, "max": 19, "evidence": "capture 13a: 1, 9 and 19 written; plist 0..18 is wrong; spec 1.2 §8.4" }
+      }
+    },
+    "MM_Mutant_Mono": {
+      "params": {
+        "Mode": { "type": "int", "max": 2, "evidence": "capture 13a: 0, 1 and 2 written as 0x02 (three positions; the plist says 0..1); spec 1.2 §8.4" },
+        "Range": { "type": "bool", "default": 0, "evidence": "capture 12b: read back as 0x03, default 0 (plist 1); spec 1.2" },
+        "Drive": { "type": "bool", "evidence": "capture 12b: read back as 0x03; spec 1.2 §8.4" },
+        "Level": { "default": 1, "evidence": "capture 12b read-back (plist 0); spec 1.2" }
+      }
+    },
+    "MM_RochesterComp_Mono": {
+      "params": {
+        "Attack": { "default": 0.01, "evidence": "capture 12b read-back (plist 0); spec 1.2" }
+      }
+    },
+    "MM_KinkyBoost_Mono": {
+      "params": {
+        "Boost": { "type": "bool", "evidence": "captures 04, live session, 13b: 0x03; spec §8.4" },
+        "Bright": { "type": "bool", "evidence": "captures 04, live session, 13b: 0x03; spec §8.4" }
+      }
+    },
+    "MM_PlastiChorus_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "captures 04, live session, 13c: 0x03; spec §8.4" },
+        "Rate": { "default": 0.1, "evidence": "capture 12 read-back (plist 0); spec 1.2" },
+        "SyncSelect1": { "default": 3, "evidence": "capture 12 read-back (plist 1); spec 1.2" },
+        "Mode": { "type": "bool", "evidence": "captures 04, live session, 13c: 0x03; spec §8.4" },
+        "Level": { "default": 0, "evidence": "capture 12 read-back (plist 1); spec 1.2" }
+      }
+    },
+    "MM_GrayFlanger_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13c: read back as 0x03; spec 1.2 §8.4" },
+        "Rate": { "default": 0.16, "evidence": "capture 12 read-back (plist 0); spec 1.2" },
+        "SyncSelect1": { "default": 3, "evidence": "capture 12 read-back (plist 1); spec 1.2" },
+        "Level": { "default": 0, "evidence": "capture 12 read-back (plist 1); spec 1.2" }
+      }
+    },
+    "MM_ScriptModPhaser_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13c: read back as 0x03; spec 1.2 §8.4" },
+        "Rate": { "default": 0.19, "evidence": "capture 12 read-back (plist 0); spec 1.2" },
+        "SyncSelect1": { "default": 6, "evidence": "capture 12 read-back (plist 1); spec 1.2" },
+        "Spread": { "default": 0, "evidence": "capture 12 read-back (plist 0.5); spec 1.2" },
+        "Mix": { "default": 0.5, "evidence": "capture 12 read-back (plist 0.67); spec 1.2" }
+      }
+    },
+    "MM_VintageDigitalDelay_Stereo": {
+      "params": {
+        "TempoSync1": { "type": "bool", "evidence": "captures 12, 13c: read back as 0x03; spec 1.2 §8.4" }
+      }
+    },
+    "P38_Looper_OneSwitch_Stereo": {
+      "params": {
+        "lowCut": { "default": 20, "evidence": "capture 12 read-back (plist 166); spec 1.2" },
+        "highCut": { "default": 20000, "evidence": "capture 12 read-back (plist 2800); spec 1.2" }
+      }
+    }
+  }
+}

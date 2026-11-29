@@ -1,0 +1,42 @@
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=Cab model=HD2_AppNullModelMono
+ch0 <- SLOT_MODEL_CHANGED slot=Cab model=HD2_AppNullModelMono
+ch0 -> SET_SLOT_MODEL slot=Cab model=HD2_AppNullModelMono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Cab model=HD2_AppNullModelMono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Cab model=HD2_CabMicIr_1x15AmpegB15
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Cab model=HD2_CabMicIr_1x15AmpegB15
+ch0 -> GET_PARAM slot=Cab param=LowCut
+ch0 <- RESPONSE status=0 value=19.899999618530273
+ch0 -> GET_PARAM slot=Cab param=LowCut
+ch0 <- RESPONSE status=0 value=19.899999618530273
+ch0 <- RESPONSE status=0 value=20100.0
+ch0 -> GET_PARAM slot=Cab param=HighCut
+ch0 -> GET_PARAM slot=Cab param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> SET_SLOT_MODEL slot=Cab model=HD2_CabMicIr_1x15AmpegB15
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Cab model=HD2_CabMicIr_1x15AmpegB15
+ch0 -> GET_PARAM slot=Cab param=LowCut
+ch0 <- RESPONSE status=0 value=19.899999618530273
+ch0 <- RESPONSE status=0 value=20100.0
+ch0 -> GET_PARAM slot=Cab param=HighCut
+ch0 -> GET_PARAM slot=Cab param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Cab param=HighCut
+ch0 <- RESPONSE status=0 value=20100.0
+ch0 -> GET_PARAM slot=Cab param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=19.899999618530273
+ch0 -> GET_PARAM slot=Cab param=LowCut
+ch0 -> GET_PARAM slot=Cab param=HighCut
+ch0 <- RESPONSE status=0 value=20100.0
+ch0 -> GET_PARAM slot=Cab param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02

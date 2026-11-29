@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Grit 3k Bite",
+    "intent": "Aggressive pick rock bass that cuts through two guitars: SVT-style grind with the mid control on its top (3 kHz) position for clank.",
+    "notes": "Hand-written example. GRIT MidFreq 2 = 3000 Hz, the third selector position (spec 1.1: the range is 0..2, not 0..1). Partial params; the rest take catalog defaults."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono", "params": { "Threshold": -55 } },
+    "Amp": {
+      "model": "P38_AmpSVBeastNrm",
+      "params": { "Drive": 0.62, "Bass": 0.55, "Mid": 0.7, "MidFreq": 2, "Treble": 0.6, "ChVol": 0.8 }
+    },
+    "Cab": { "model": "HD2_CabMicIr_8x10SVTAV", "params": { "LowCut": 45, "HighCut": 7500 } },
+    "Comp": { "model": "MM_DeluxeComp_Mono", "params": { "Threshold": -30, "Ratio": 3 } },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}

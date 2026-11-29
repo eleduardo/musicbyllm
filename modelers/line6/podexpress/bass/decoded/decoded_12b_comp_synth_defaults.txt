@@ -1,0 +1,258 @@
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Comp model=MM_AmpegOctoComp_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Comp model=MM_AmpegOctoComp_Mono
+ch0 -> GET_PARAM slot=Comp param=Compression
+ch0 <- RESPONSE status=0 value=0.5
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Comp param=Compression
+ch0 -> GET_PARAM slot=Comp param=Release
+ch0 <- RESPONSE status=0 value=0.25
+ch0 -> GET_PARAM slot=Comp param=Blend
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 -> GET_PARAM slot=Comp param=Release
+ch0 <- RESPONSE status=0 value=0.25
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Comp param=Blend
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=0.6499999761581421
+ch0 <- RESPONSE status=0
+ch0 -> SET_SLOT_MODEL slot=Comp model=MM_LAStudioComp_Mono
+ch0 <- SLOT_MODEL_CHANGED slot=Comp model=MM_LAStudioComp_Mono
+ch0 <- RESPONSE status=0 value=0.7799999713897705
+ch0 -> GET_PARAM slot=Comp param=PeakReduction
+ch0 -> GET_PARAM slot=Comp param=PeakReduction
+ch0 <- RESPONSE status=0 value=0.7799999713897705
+ch0 -> GET_PARAM slot=Comp param=Gain
+ch0 <- RESPONSE status=0 value=0.6200000047683716
+ch0 -> GET_PARAM slot=Comp param=Type
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Comp param=Emphasis
+ch0 <- RESPONSE status=0 value=0.09000000357627869
+ch0 -> GET_PARAM slot=Comp param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Comp param=Gain
+ch0 <- RESPONSE status=0 value=0.6200000047683716
+ch0 -> GET_PARAM slot=Comp param=Type
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Comp param=Emphasis
+ch0 <- RESPONSE status=0 value=0.09000000357627869
+ch0 -> GET_PARAM slot=Comp param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Comp model=MM_DeluxeComp_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Comp model=MM_DeluxeComp_Mono
+ch0 -> GET_PARAM slot=Comp param=Threshold
+ch0 <- RESPONSE status=0 value=-37.099998474121094
+ch0 -> GET_PARAM slot=Comp param=Threshold
+ch0 <- RESPONSE status=0 value=-37.099998474121094
+ch0 -> GET_PARAM slot=Comp param=Ratio
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=Comp param=Attack
+ch0 <- RESPONSE status=0 value=0.03799999877810478
+ch0 -> GET_PARAM slot=Comp param=Release
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=Comp param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=7.0
+ch0 -> GET_PARAM slot=Comp param=Knee
+ch0 <- RESPONSE status=0 value=6.0
+ch0 -> GET_PARAM slot=Comp param=Ratio
+ch0 <- RESPONSE status=0 value=3
+ch0 -> GET_PARAM slot=Comp param=Attack
+ch0 <- RESPONSE status=0 value=0.03799999877810478
+ch0 -> GET_PARAM slot=Comp param=Release
+ch0 <- RESPONSE status=0 value=0.20000000298023224
+ch0 -> GET_PARAM slot=Comp param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=7.0
+ch0 -> GET_PARAM slot=Comp param=Knee
+ch0 <- RESPONSE status=0 value=6.0
+ch0 -> SET_SLOT_MODEL slot=Comp model=MM_RochesterComp_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Comp model=MM_RochesterComp_Mono
+ch0 -> GET_PARAM slot=Comp param=Gain
+ch0 <- RESPONSE status=0 value=3.0
+ch0 -> GET_PARAM slot=Comp param=Gain
+ch0 <- RESPONSE status=0 value=3.0
+ch0 -> GET_PARAM slot=Comp param=Threshold
+ch0 <- RESPONSE status=0 value=-24.0
+ch0 -> GET_PARAM slot=Comp param=Ratio
+ch0 <- RESPONSE status=0 value=10.0
+ch0 -> GET_PARAM slot=Comp param=Attack
+ch0 <- RESPONSE status=0 value=0.009999999776482582
+ch0 -> GET_PARAM slot=Comp param=Release
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=10.0
+ch0 -> GET_PARAM slot=Comp param=Knee
+ch0 <- RESPONSE status=0 value=0.4399999976158142
+ch0 -> GET_PARAM slot=Comp param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Comp param=Threshold
+ch0 <- RESPONSE status=0 value=-24.0
+ch0 -> GET_PARAM slot=Comp param=Ratio
+ch0 <- RESPONSE status=0 value=10.0
+ch0 -> GET_PARAM slot=Comp param=Attack
+ch0 <- RESPONSE status=0 value=0.009999999776482582
+ch0 -> GET_PARAM slot=Comp param=Release
+ch0 <- RESPONSE status=0 value=0.10000000149011612
+ch0 -> GET_PARAM slot=Comp param=Level
+ch0 <- RESPONSE status=0 value=10.0
+ch0 -> GET_PARAM slot=Comp param=Knee
+ch0 <- RESPONSE status=0 value=0.4399999976158142
+ch0 -> GET_PARAM slot=Comp param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Comp model=MM_AppNullModel_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Comp model=MM_AppNullModel_Mono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_BassOctaver_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_BassOctaver_Mono
+ch0 -> GET_PARAM slot=Synth param=Normal
+ch0 <- RESPONSE status=0 value=1.0
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Normal
+ch0 <- RESPONSE status=0 value=0.8500000238418579
+ch0 -> GET_PARAM slot=Synth param=Octave
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Tone
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> GET_PARAM slot=Synth param=Octave
+ch0 <- RESPONSE status=0 value=0.8500000238418579
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Tone
+ch0 <- RESPONSE status=0 value=0.5
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_Growler_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_Growler_Mono
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.8399999737739563
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.38999998569488525
+ch0 -> GET_PARAM slot=Synth param=Q
+ch0 <- RESPONSE status=0 value=0.8399999737739563
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.8399999737739563
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.38999998569488525
+ch0 -> GET_PARAM slot=Synth param=Q
+ch0 <- RESPONSE status=0 value=0.8399999737739563
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_SynthString_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_SynthString_Mono
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 -> GET_PARAM slot=Synth param=TempoSync1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.6899999976158142
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.8899999856948853
+ch0 -> GET_PARAM slot=Synth param=Attack
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=SyncSelect1
+ch0 <- RESPONSE status=0 value=6
+ch0 -> GET_PARAM slot=Synth param=Speed
+ch0 <- RESPONSE status=0 value=0.6899999976158142
+ch0 -> GET_PARAM slot=Synth param=Freq
+ch0 <- RESPONSE status=0 value=0.8899999856948853
+ch0 -> GET_PARAM slot=Synth param=Attack
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Pitch
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=0.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_Mutant_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_Mutant_Mono
+ch0 -> GET_PARAM slot=Synth param=Mode
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mode
+ch0 -> GET_PARAM slot=Synth param=Peak
+ch0 <- RESPONSE status=0 value=0.800000011920929
+ch0 -> GET_PARAM slot=Synth param=Gain
+ch0 <- RESPONSE status=0 value=0.15000000596046448
+ch0 -> GET_PARAM slot=Synth param=Range
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=Drive
+ch0 <- RESPONSE status=0 value=1
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 -> GET_PARAM slot=Synth param=Peak
+ch0 <- RESPONSE status=0 value=0.800000011920929
+ch0 -> GET_PARAM slot=Synth param=Gain
+ch0 <- RESPONSE status=0 value=0.15000000596046448
+ch0 -> GET_PARAM slot=Synth param=Range
+ch0 <- RESPONSE status=0 value=0
+ch0 -> GET_PARAM slot=Synth param=Drive
+ch0 <- RESPONSE status=0 value=1
+ch0 -> GET_PARAM slot=Synth param=Mix
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> GET_PARAM slot=Synth param=Level
+ch0 <- RESPONSE status=0 value=1.0
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02
+ch0 -> SET_SLOT_MODEL slot=Synth model=MM_AppNullModel_Mono
+ch0 <- RESPONSE status=0
+ch0 <- SLOT_MODEL_CHANGED slot=Synth model=MM_AppNullModel_Mono
+ch0 -> PING 
+ch0 <- RESPONSE 00 00 00 02

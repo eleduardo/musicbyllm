@@ -74,14 +74,31 @@ _Plan 0008 (POD as one combined plan) was split into 0002b, 0003b and 0004b; the
 - Later: driver plugins as WASM components (desktop/Pi/web only, not iOS).
 - From 0002b, for 0003b (POD driver):
   - Normalise read-back floats to the shortest decimal that round-trips as float32, the same as `catalog/models.json` does. Otherwise a `StateRead` value such as 19.899999618530273 fails `minimum: 19.9`.
-  - Int params must be sent with the type the device reports. `Contour` reads back as bool (type 3), and the plist calls it int (spec §8.4, §12 item 4).
-  - Read back the three int params with invalid catalog defaults (LA COMP `Type`, DEEP `Voice`, MODERN `HiMidFreq`). The schema assumes 0.
+  - ~~Int params must be sent with the type the device reports.~~ Resolved by spec 1.1 §8.4: the wire type is in `models.json` `type`, and `podx.set_param` uses it.
+  - ~~Read back the three int params with invalid catalog defaults.~~ Resolved: MODERN `HiMidFreq` = 1 and DEEP `Voice` = 3 were read back (capture 08). LA COMP `Type` = 0 is the spec 1.1 default; it was read on presets, not on a fresh select.
 - From 0002b, catalog oddities to confirm on the POD:
   - The Gate asset is unlisted in AssetDefs, and its `Level` default is 0.55 dB, while the app's default preset uses 0.1.
   - `default_preset_bass.json` has params that are in neither the plist nor the captures: Cab `Mic`, `Position`, `Distance` and `Angle`, and OPTICAL comp `Mix`.
-  - Can Gate really be turned off with the null model (the schema allows it, [I])?
+  - ~~Can Gate really be turned off with the null model?~~ No: the Gate cannot be turned off (spec 1.1 §8.3). The schema no longer allows `model: null` there.
 - POD spec §8.1: fix the `poolSize` description; it is the file length (Appendix B note, 2026-11-28).
+- POD UI-label pass. **Amps done 2026-11-28**, with captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults) and 10 (Cab NONE), all in spec 1.1 and `catalog/ui_overrides.json`.
+  - ~~Teach `extract_pod_catalog.py` to merge the overlay into `models.json` and regenerate the schema.~~ Done 2026-11-29. The overlay is the only place hand corrections live.
+  - ~~Int wire type 0x02 / bool 0x03; selector values 0..n-1; GRIT MidFreq and MODERN Grunt/Attack 0..2; MODERN `Distortion`; MODERN/DEEP defaults; Cab NONE = 82; Gate cannot be off.~~ Done: in spec 1.1, `models.json`, the schema and `podx.py`. Two-position non-amp params are `bool` too: CHORUS `TempoSync1`/`Mode` and BOOST `Boost`/`Bright` are [C] (captures 04, live session); the rest are [I].
+  - ~~DEEP "Mid Freq".~~ Resolved: DEEP has no Mid Freq param on the wire, and the overlay entry was dropped.
+  - ~~Null models for Amp, Synth, Drive and Mod/Delay.~~ Resolved in spec 1.2 (§8.3): Amp = 82 (like the Cab), Synth/Drive = 607, Mod/Delay = 349, all [C]; Amp may now be off in the schema.
+  - ~~Non-amp defaults~~ and ~~ROUND defaults~~: resolved in spec 1.2. Every model's defaults were read back (captures 11, 12, 12b, 13c) and corrected in the overlay. Exceptions: the Gate was not re-read, and six of the seven cabs (all but 1x15 Ampeg B15) have no fresh-select read in any capture.
+  - ~~The [I] `bool`s (other `TempoSync1`s, MUTANT `Mode`/`Range`/`Drive`).~~ Resolved in spec 1.2: confirmed on the wire. MUTANT `Mode` turned out to be `int` 0..2, and `SyncSelect1` is 1..19 on GROWL and STRING.
+  - **Still open:**
+    - **UI labels for the non-amp selectors:** DELUXE `Ratio`, MUTANT `Mode`/`Range`/`Drive`, the Note values (`SyncSelect1`), DELAY `BitDepth`/`SampleRate`. The values are known, the labels are not, so the schema descriptions have no option labels for them yet (spec §12 item 10).
+    - **Session B captures** (next session at the desk): connect handshake (§12 item 1), preset save/rename (§12 item 2), hardware knob turns (§12 item 7), tempo write and tap tempo (§12 item 6).
+- ~~`tools/validate_preset.py`: in auto mode, fall back to the built-in checker when the installed `jsonschema` lacks `Draft202012Validator`.~~ Done 2026-11-29.
+- POD schema id vs spec version: the spec is 1.2, but `device.json` still says `spec_version` 1.0, so the schema id stays `line6.podexpress.bass@1.0` and existing presets keep validating. Decide whether the id follows the spec (then 1.0 presets need a migration, preset-schema.md rule 7) or gets its own `schema_version`.
+- POD spec §11: add the Cab-off frames (capture 10), the Amp-off frames (capture 11) and the int/bool SET_PARAM frames (capture 06) as numbered vectors; `podx.py selftest` already checks them.
+- POD spec Appendix A: the note "Gate is not in the catalog" is out of date; the Gate is in the plist, unlisted.
+- Rig profile (for 0006): the bass and how it is played are a second AI input next to the song intent. Add an optional `meta.rig` (e.g. `"musicman-stingray"`) to the shared meta block; presets are per (song, device, rig).
 - POD preset schema: add tempo once tempo writing is understood (spec §12 item 6). Tempo-synced Mod/Delay currently depends on the device's own tempo.
 - POD preset schema: limit `meta.name` to the device's 16-byte name buffer once saving is understood (spec §12 item 2).
 - `device.json`: add `schema` (and, for the POD, `catalog/models.json`) to the manifest paths. `tools/` locates the schema by convention for now (`<device dir>/schema/preset.schema.json`).
 - `tools/`: add a single command that runs every tools test and check (catalog check, `gen_schema --check`, tests on both engines), e.g. for CI.
+- POD spec, out-of-date lines left by 1.1: the §8.4 bullet "[I] Every other two-position param is `bool` … None of them has been seen on the wire yet" and the Appendix A `type` note's "[I] for the other `TempoSync1`s and MUTANT `Mode`/`Range`/`Drive`" contradict 1.2 (all confirmed; MUTANT `Mode` is `int` 0..2). The tables are right, so the catalog check passes; the prose needs a cleanup.
+- Captures: **MIDI Monitor keeps only 1000 events by default.** Captures 07, 08, 12 and 13 hit the limit and lost their beginning. Raise the limit in MIDI Monitor's preferences before any long capture (session B, backups, full preset dumps).

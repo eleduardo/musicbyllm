@@ -128,6 +128,65 @@ def sym(i):
 def sym_id(name):
     return symbols().index(name)
 
+# The model catalog (tools/extract_pod_catalog.py): per-slot null models (spec §8.3)
+# and every param's wire type (spec §8.4).
+_CAT = None
+def catalog():
+    global _CAT
+    if _CAT is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalog", "models.json")
+        if not os.path.exists(p):
+            raise FileNotFoundError(f"model catalog not found: {p} (run tools/extract_pod_catalog.py)")
+        _CAT = json.load(open(p))
+    return _CAT
+
+def slot_info(slot):
+    for s in catalog()["slots"]:
+        if s["index"] == slot:
+            return s
+    raise ValueError(f"slot {slot} is not in the catalog (slot 1 is unknown, spec §8.2)")
+
+def null_model(slot):
+    """The model ID that turns `slot` off (spec §8.3). Raises if the slot cannot be off
+    or if its null model is unknown; never guesses."""
+    s = slot_info(slot)
+    if not s["can_be_off"]:
+        raise ValueError(f"slot {slot} ({s['block']}) cannot be turned off (spec §8.3)")
+    if s["null_model"] is None:
+        raise ValueError(f"slot {slot} ({s['block']}): its null model is unknown (spec §8.3 [?])")
+    return s["null_model"]
+
+VT_OF = {"int": 0x02, "bool": 0x03, "float": 0x04}   # catalog type -> wire value type (spec §8.4)
+
+def wire_type(slot, param, model=None):
+    """Wire value type for `param` in `slot`, from the catalog. `model` (symbol or ID)
+    picks the model; without it, every model allowed in the slot that has the param
+    must agree, otherwise the call is ambiguous (e.g. Comp Ratio: DELUXE int, LIMITER float)."""
+    pid = sym_id(param) if isinstance(param, str) else param
+    models = catalog()["models"]
+    if model is not None:
+        mid = sym_id(model) if isinstance(model, str) else model
+        cands = [models[str(mid)]] if str(mid) in models else []
+    else:
+        cands = [models[str(m)] for m in slot_info(slot)["allowed_models"]]
+    types = {p["type"] for m in cands for p in m["params"] if p["id"] == pid}
+    if not types:
+        raise ValueError(f"param {sym(pid)} is not a param of {sym(model) if isinstance(model, int) else model or 'any model in slot %d' % slot}")
+    if len(types) > 1:
+        raise ValueError(f"param {sym(pid)} has different wire types in slot {slot} ({sorted(types)}); pass model=")
+    return VT_OF[types.pop()]
+
+def encode_value(vt, value):
+    if vt == VT_FLOAT:
+        return struct.pack("<f", value)
+    if vt in (VT_INT, VT_BOOL):
+        if isinstance(value, bool) or int(value) != value:
+            raise ValueError(f"value {value!r} is not an integer for wire type {vt:#04x}")
+        if vt == VT_BOOL and value not in (0, 1):
+            raise ValueError(f"bool value must be 0 or 1, got {value!r}")
+        return struct.pack("<i", int(value))
+    raise ValueError(f"cannot encode wire type {vt:#04x}")
+
 CMD = dict(PING=0x01, GET_PRESET_NAME=0x06, GET_SLOT_MODEL=0x07, SET_SLOT_MODEL=0x08,
            GET_PARAM=0x09, SET_PARAM=0x0A, GET_TEMPO=0x0B, GET_GLOBAL=0x0D, SELECT_PRESET=0x0E)
 # device -> host
@@ -170,15 +229,24 @@ def describe(rec):
     return f"{n} {b.hex(' ')}"
 
 # convenience builders (host -> device)
-def set_param(slot, param, value: float):
+def set_param(slot, param, value, model=None, vt=None):
+    """SET_PARAM with the catalog's wire type for the param (spec §8.4):
+    int -> 0x02, bool -> 0x03, float -> 0x04. `vt` overrides it (experiments only)."""
     pid = sym_id(param) if isinstance(param, str) else param
-    return record(CMD["SET_PARAM"], struct.pack("<IIIf", slot, pid, VT_FLOAT, value))
+    if vt is None:
+        vt = wire_type(slot, pid, model)
+    return record(CMD["SET_PARAM"], struct.pack("<III", slot, pid, vt) + encode_value(vt, value))
 def get_param(slot, param):
     pid = sym_id(param) if isinstance(param, str) else param
     return record(CMD["GET_PARAM"], struct.pack("<II", slot, pid))
 def set_slot_model(slot, model):
-    mid = sym_id(model) if isinstance(model, str) else model
+    """`model` None turns the slot off with that slot's null model (spec §8.3)."""
+    if model is None:
+        mid = null_model(slot)
+    else:
+        mid = sym_id(model) if isinstance(model, str) else model
     return record(CMD["SET_SLOT_MODEL"], struct.pack("<II", slot, mid))
+def turn_off(slot): return set_slot_model(slot, None)
 def get_slot_model(slot): return record(CMD["GET_SLOT_MODEL"], struct.pack("<I", slot))
 def select_preset(i): return record(CMD["SELECT_PRESET"], struct.pack("<I", i))
 def get_preset_name(i): return record(CMD["GET_PRESET_NAME"], struct.pack("<I", i))
@@ -246,6 +314,54 @@ def cmd_selftest():
         assert msgs[0]["payload"] == pl, n
     # app layer: matches a captured Drive write
     assert set_param(2, "Drive", 0.5)[:20] == bytes.fromhex("0a000000100000000200000001000000040000 00".replace(" ",""))
+
+    def frames(rec, seq):  # the app sends header and body as two SysEx messages, consecutive SQ
+        return build_fragments(0x25, 0x07, 0, seq, rec[:8]) + build_fragments(0x25, 0x07, 0, seq + 1, rec[8:])
+    def vec(*hexes): return [bytes.fromhex(h) for h in hexes]
+
+    # V8 (spec §11): SET_PARAM Amp Drive = 0.5, float, SQ 0 then 1
+    assert frames(set_param(2, "Drive", 0.5), 0) == vec(
+        "F0 00 01 0C 25 07 4D 00 00 00 00 07 00 0A 00 00 00 10 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 01 00 00 0F 00 02 00 00 00 01 00 00 00 00 04 00 00 00 00 00 00 00 3F 00 00 00 00 00 F7")
+    # V5 (spec §11): Comp off = SET_SLOT_MODEL slot 4 -> 607, SQ 0x31/0x32
+    assert frames(turn_off(4), 0x31) == vec(
+        "F0 00 01 0C 25 07 4D 00 31 00 00 07 00 08 00 00 00 08 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 32 00 00 07 00 04 00 00 00 5F 02 00 00 00 00 00 00 00 00 00 F7")
+    # Cab off = SET_SLOT_MODEL slot 3 -> 82 (HD2_AppNullModelMono), verbatim from capture 10, SQ 0x59/0x5A
+    assert frames(turn_off(3), 0x59) == vec(
+        "F0 00 01 0C 25 07 4D 00 59 00 00 07 00 08 00 00 00 08 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 5A 00 00 07 00 03 00 00 00 52 00 00 00 00 00 00 00 00 00 00 F7")
+    #   ... and the device's SLOT_MODEL_CHANGED reply decodes to slot 3 = 82
+    ev = records(reassemble([("in", bytes.fromhex(
+        "F0 00 01 0C 25 07 4D 00 18 00 00 0F 00 03 00 00 00 08 00 00 00 00 03 00 00 00 52 00 00 00 00 00 00 00 00 00 F7"))]))
+    assert describe(ev[0]) == "SLOT_MODEL_CHANGED slot=Cab model=HD2_AppNullModelMono", describe(ev[0])
+    # Amp off = SET_SLOT_MODEL slot 2 -> 82 (HD2_AppNullModelMono, like the Cab), verbatim from capture 11, SQ 0x55/0x56
+    assert frames(turn_off(2), 0x55) == vec(
+        "F0 00 01 0C 25 07 4D 00 55 00 00 07 00 08 00 00 00 08 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 56 00 00 07 00 02 00 00 00 52 00 00 00 00 00 00 00 00 00 00 F7")
+    ev = records(reassemble([("in", bytes.fromhex(
+        "F0 00 01 0C 25 07 4D 00 78 00 00 0F 00 03 00 00 00 08 00 00 00 00 02 00 00 00 52 00 00 00 00 00 00 00 00 00 F7"))]))
+    assert describe(ev[0]) == "SLOT_MODEL_CHANGED slot=Amp model=HD2_AppNullModelMono", describe(ev[0])
+    # int wire type (0x02): GRIT MidFreq = 2, verbatim from capture 06, SQ 0x64/0x65
+    assert frames(set_param(2, "MidFreq", 2), 0x64) == vec(
+        "F0 00 01 0C 25 07 4D 00 64 00 00 07 00 0A 00 00 00 10 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 65 00 00 0F 04 02 00 00 00 02 00 00 00 00 02 00 00 00 02 00 00 00 00 00 00 00 00 00 F7")
+    # bool wire type (0x03): LA COMP Type = 1 (Limit), verbatim from capture 06, SQ 0x5A/0x5B
+    assert frames(set_param(4, "Type", 1), 0x5A) == vec(
+        "F0 00 01 0C 25 07 4D 00 5A 00 00 07 00 0A 00 00 00 10 00 00 00 00 00 00 00 00 00 00 F7",
+        "F0 00 01 0C 25 07 4D 00 5B 00 00 0F 04 04 00 00 00 02 02 00 00 00 03 00 00 00 01 00 00 00 00 00 00 00 00 00 F7")
+    # every slot's off model comes from the catalog (spec 1.2 §8.3, all [C]); the Gate cannot be off
+    assert [null_model(s) for s in (2, 3, 4, 5, 6, 7)] == [82, 82, 607, 607, 607, 349]
+    for bad in (lambda: turn_off(0), lambda: set_param(4, "Ratio", 3),
+                lambda: set_param(2, "MidFreq", 1.5), lambda: set_param(2, "Contour", 2)):
+        try:
+            bad()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("expected ValueError")
+    assert set_param(4, "Ratio", 3, model="MM_DeluxeComp_Mono")[16:20] == b"\x02\x00\x00\x00"     # DELUXE: int
+    assert set_param(4, "Ratio", 3, model="MM_RochesterComp_Mono")[16:20] == b"\x04\x00\x00\x00"  # LIMITER: float
     print("selftest OK; example frame:", build_fragments(0x25, 0x07, 1, 0, b"\x01\x02\x03")[0].hex(" "))
 
 if __name__ == "__main__":
@@ -267,7 +383,8 @@ class PodExpress:
 
         pod = PodExpress()
         pod.select_preset(2)
-        pod.set_param(2, "Drive", 0.7)   # slot 2 = Amp
+        pod.set_param(2, "Drive", 0.7)   # slot 2 = Amp; wire type from the catalog
+        pod.turn_off(3)                  # Cab off: the slot's own null model (82)
     """
     FAMILY, DEV = 0x25, 0x07
     EDITOR, LIBRARIAN = 0, 1
@@ -327,9 +444,16 @@ class PodExpress:
     def select_preset(self, i):        return self._value(self.request(select_preset(i), self.LIBRARIAN))
     def preset_name(self, i):          return self._value(self.request(get_preset_name(i), self.LIBRARIAN))
     def slot_model(self, slot):        return self._value(self.request(get_slot_model(slot)))
-    def set_slot_model(self, s, m):    return self._value(self.request(set_slot_model(s, m)))
+    def set_slot_model(self, s, m):    return self._value(self.request(set_slot_model(s, m)))   # m None = off
+    def turn_off(self, s):             return self._value(self.request(turn_off(s)))
     def get_param(self, slot, p):      return self._value(self.request(get_param(slot, p)))
-    def set_param(self, slot, p, v):   return self._value(self.request(set_param(slot, p, v)))
+    def set_param(self, slot, p, v, model=None):
+        if model is None:   # resolve the wire type for the model actually in the slot
+            try:
+                return self._value(self.request(set_param(slot, p, v)))
+            except ValueError:
+                model = self.slot_model(slot)
+        return self._value(self.request(set_param(slot, p, v, model=model)))
 
 
 def live_demo():

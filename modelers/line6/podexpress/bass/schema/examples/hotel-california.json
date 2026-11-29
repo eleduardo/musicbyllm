@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Hotel California",
+    "intent": "Eagles, 1976. Warm, round, clean 70s studio fingerstyle bass with forward mids that sit under the 12-strings. Gentle LA-style compression; no dirt, no effects.",
+    "notes": "Dialed in by ear in POD Express Edit on 2026-11-28 with a Music Man StingRay (active, EQ centered, treble rolled back a little, fingers over the end of the neck). Values are complete and explicit. Comp Type 0 is assumed to be 'Compress' (int-to-label mapping not yet confirmed). Rig: musicman-stingray.",
+    "generated_by": "claude (hand-tuned with the human)"
+  },
+  "slots": {
+    "Gate": {
+      "model": "MM_GateNoiseGateMono",
+      "params": { "Threshold": -60, "Decay": 0.5, "Level": 0.55 }
+    },
+    "Comp": {
+      "model": "MM_LAStudioComp_Mono",
+      "params": { "PeakReduction": 0.30, "Gain": 0.55, "Type": 0, "Emphasis": 0.10, "Mix": 1.0, "Level": 0 }
+    },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "Amp": {
+      "model": "HD2_AmpAguaSledge",
+      "params": { "Gain": 0.25, "Drive": 0.05, "Bass": 0.60, "Mid": 0.65, "Mid Freq": 0.25, "Treble": 0.35, "Ch Vol": 0.80, "Master": 0.50 }
+    },
+    "Cab": {
+      "model": "HD2_CabMicIr_1x15AmpegB15",
+      "params": { "LowCut": 40, "HighCut": 13500, "Level": 0 }
+    },
+    "ModDelay": { "model": null }
+  }
+}

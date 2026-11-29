@@ -8,7 +8,7 @@
 Usage:
   uv run tools/validate_preset.py PRESET.json [...]
   uv run --with jsonschema tools/validate_preset.py PRESET.json   # use jsonschema
-  options: --engine auto|jsonschema|builtin   (auto = jsonschema if installed)
+  options: --engine auto|jsonschema|builtin   (auto = jsonschema >= 4.0 if installed, else built-in)
 
 The schema is found through `meta.schema` (`<device id>@<spec version>`): every
 `modelers/**/device.json` maps its id to `<device dir>/schema/preset.schema.json`.
@@ -36,6 +36,10 @@ from schemagen.common import ANNOTATION_KEYWORDS, SUPPORTED_KEYWORDS, load_devic
 
 
 class UnsupportedSchema(Exception):
+    pass
+
+
+class EngineUnavailable(RuntimeError):
     pass
 
 
@@ -166,19 +170,32 @@ def _fmt(path):
 
 
 # ---------------------------------------------------------------- engines
+def _jsonschema_problem():
+    """None if a usable jsonschema is installed, else why not. The schemas are
+    draft 2020-12, which needs jsonschema >= 4.0 (Draft202012Validator)."""
+    try:
+        import jsonschema  # optional dependency
+    except ImportError:
+        return "jsonschema is not installed (try: uv run --with jsonschema ...)"
+    if not hasattr(jsonschema, "Draft202012Validator"):
+        version = getattr(jsonschema, "__version__", "unknown")
+        return f"jsonschema {version} has no Draft202012Validator (needs >= 4.0; try: uv run --with 'jsonschema>=4' ...)"
+    return None
+
+
 def jsonschema_errors(schema, instance):
-    import jsonschema  # optional dependency
+    problem = _jsonschema_problem()
+    if problem:
+        raise EngineUnavailable(problem)
+    import jsonschema
     v = jsonschema.Draft202012Validator(schema)
     errs = sorted(v.iter_errors(instance), key=lambda e: [str(p) for p in e.absolute_path])
     return [(_fmt(list(e.absolute_path)), e.message) for e in errs]
 
 
 def have_jsonschema():
-    try:
-        import jsonschema  # noqa: F401
-        return True
-    except ImportError:
-        return False
+    """True if a jsonschema that can check draft 2020-12 is installed."""
+    return _jsonschema_problem() is None
 
 
 def validate(doc, engine="auto"):
@@ -202,7 +219,7 @@ def main():
     ap.add_argument("--engine", choices=["auto", "jsonschema", "builtin"], default="auto")
     a = ap.parse_args()
     if a.engine == "jsonschema" and not have_jsonschema():
-        sys.exit("error: jsonschema is not installed (try: uv run --with jsonschema ...)")
+        sys.exit(f"error: {_jsonschema_problem()}")
     status = 0
     for path in a.presets:
         try:

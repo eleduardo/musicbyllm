@@ -1,13 +1,14 @@
 # PodExpressBassProtocolDefinition
 
-**Spec version** 1.0 · 2026-11-28
+**Spec version** 1.2 · 2026-11-29
 **Device** Line 6 POD Express Bass (device ID `0x250007` / 2424839); firmware as shipped with POD Express Edit 1.20
 **Purpose** A transport-agnostic, language-agnostic definition of the USB protocol. It is written so that it can be loaded as context to implement clients ("targets") layer by layer.
 
 **Provenance**
 - static analysis of the POD Express Edit 1.20 macOS binary
 - `P38SymbolTable.dat` and `AssetDefs.plist` from its Resources folder
-- five MIDI Monitor captures from a real POD Express Bass
+- MIDI Monitor captures from a real POD Express Bass: 01–04 and the live session; 06 selectors, 07 DEEP knob, 08 amp defaults, 10 Cab NONE (spec 1.1); 11 blocks off, 12/12b model defaults, 13/13a–c non-amp selectors (spec 1.2). Captures 07, 08, 12 and 13 hit MIDI Monitor's 1000-event limit and lost their beginning; the gaps are covered by later captures
+- a UI pass in POD Express Edit (knob labels, selector positions) recorded in `catalog/ui_overrides.json`
 
 Reference implementation: `podx.py`.
 
@@ -266,9 +267,18 @@ The CRC32 field allows lookups by hash. IDs are the entry **index**, not the has
 
 ### 8.3 Turning blocks on and off [C]
 
-- There is no enable flag on the wire. A block is turned **off** by setting its slot to the **null model**:
-  - mono slots: `MM_AppNullModel_Mono` = **607**
-  - stereo slot 7: `MM_AppNullModel_Stereo` = **349**
+- There is no enable flag on the wire. A block is turned **off** by setting its slot to a **null model**. The null model is **per slot**, not per mono/stereo:
+
+  | Slot | Null model | Evidence |
+  |---|---|---|
+  | 2 Amp | `HD2_AppNullModelMono` = **82** | [C] capture 11 |
+  | 3 Cab | `HD2_AppNullModelMono` = **82** | [C] capture 10 (Cab NONE) |
+  | 4 Comp | `MM_AppNullModel_Mono` = **607** | [C] capture 02, vector V5; 12b |
+  | 5 Synth, 6 Drive | `MM_AppNullModel_Mono` = **607** | [C] captures 11, 12 |
+  | 7 Mod/Delay | `MM_AppNullModel_Stereo` = **349** | [C] captures 11, 12 |
+  | 0 Gate | **cannot be turned off** in the app | [C] UI; the slot always holds `MM_GateNoiseGateMono` |
+
+- A target MUST use the null model for the slot it is turning off. The Amp and Cab (the HD2 blocks) use 82; the effect slots use the `MM_` null models. Sending 607 to the Amp or Cab is not known to work.
 - Turning it back **on** means setting a real model again. The device restores that model's last or default params [I].
 - The editor's "NONE" entries (`NoComp`, `NoSynth`, …) are UI-only and do not exist in the symbol table.
 - Preset JSON files contain `graphSlot_EnabledState`. Whether that is also a wire param is [?].
@@ -283,8 +293,13 @@ The CRC32 field allows lookups by hash. IDs are the entry **index**, not the has
 | `0x11` | string | fixed buffer (17 bytes seen). Content ends at the first NUL; bytes after it are junk. |
 
 - For SET_PARAM a target MUST send the type the device uses for that param. The safest approach is to GET the param first and reuse the returned type.
-- Continuous knobs are `float`. Switches such as `Contour` came back as `bool`.
-- Params that Appendix A marks `int` have not been written on the wire yet; whether they need type 2 or 3 is [?].
+- Continuous knobs are `float` (`0x04`).
+- [C] (captures 06, 08) **Selectors** with three or more positions are `int` (`0x02`), numbered 0..n-1 in the order the app shows them: GRIT `MidFreq`, MODERN `Grunt`, `Attack`, `LoMidFreq`, `HiMidFreq`, DEEP `Voice`.
+- [C] **Two-position controls are `bool` (`0x03`)**, even when they are not on/off: VINTAGE `Bright`, PUNCH `Contour`, MODERN `Distortion`, LA COMP `Type` (0 = Compress, 1 = Limit), `TempoSync1` (SYNC) on every Synth and Mod/Delay model, CHORUS `Mode`, MUTANT `Range` and `Drive`, BOOST `Boost` and `Bright` (1.2).
+- [C] (1.2) Non-amp selectors are `int`: DELUXE `Ratio` 0..5, MUTANT `Mode` 0..2 (three positions; the plist says bool), DELAY `BitDepth` and `SampleRate` 0..7, and `SyncSelect1` (Note) **1..19 on every model**, Synth included (the plist says 0..18 for GROWL and STRING).
+- [C] (captures 04, live session) The device also reports CHORUS `TempoSync1` and `Mode`, and BOOST `Boost` and `Bright`, as `bool` (0x03) on GET; CHORUS `SyncSelect1` and DELUXE `Ratio` as `int` (0x02).
+- [I] Every other two-position param is `bool` by the same rule: `TempoSync1` on GROWL, STRING, FLANGER, PHASER and DELAY; MUTANT `Mode`, `Range` and `Drive`. None of them has been seen on the wire yet.
+- The wire type cannot be inferred from the range: `AssetDefs.plist` calls all of these `int`. Appendix A's `type` column gives the **wire** type for every param.
 
 ### 8.5 Param value ranges
 
@@ -430,11 +445,13 @@ pack(8 bytes of 0x80)             → [7F 00 00 00 00 00 00 00 40 00 00 00 00 00
 1. Connect handshake: capture with MIDI Monitor running **before** launching POD Express Edit.
 2. Saving, renaming and storing a preset (librarian CH 1), and backup/restore (larger multi-fragment transfers).
 3. What slot 1 is, and whether delay models live in slot 7.
-4. Writing an int-typed param (e.g. TempoSync1, Mode) to learn the wire type (2 vs 3).
+4. ~~Writing an int-typed param to learn the wire type.~~ Resolved in 1.1 and 1.2 (§8.4): every non-float param has now been read or written on the wire.
 5. Meaning of the PRESET_CHANGED fields `2` and `3`, of the STATE ids 15–18, and of the PING response.
 6. Tempo write (probably `0x0C`?) and tap tempo; tuner (`EditBuffer_TunerEnable` / `TunerValue` exist in the app).
 7. Whether hardware knob turns emit PARAM_CHANGED (turn a knob on the unit while capturing).
 8. Non-zero status codes: send an invalid slot or param on purpose.
+9. ~~Null models for Amp, Synth, Drive, Mod/Delay.~~ Resolved in 1.2 (§8.3).
+10. ~~Defaults of every model.~~ Resolved in 1.2: every model's defaults were read back (captures 06, 08, 11, 12, 12b, 13c). Option labels for the non-amp selectors (DELUXE Ratio, MUTANT Mode/Range/Drive, Note values, Bit Depth, Sample Rate) still come from the UI pass.
 
 ---
 
@@ -442,7 +459,9 @@ pack(8 bytes of 0x80)             → [7F 00 00 00 00 00 00 00 40 00 00 00 00 00
 
 Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424839) and `P38SymbolTable.dat`.
 - **id** = symbol index (wire ID).
-- **type** is the editor's notion: int params might be type 2 or 3 on the wire (§8.4).
+- **type** is the **wire** type (§8.4): `float`, `int` (0x02) or `bool` (0x03). Where the plist disagrees, the wire wins. Every two-position (0..1) param is `bool`: [C] for the amps, LA COMP `Type`, CHORUS `TempoSync1`/`Mode` and BOOST `Boost`/`Bright` (read back as 0x03 in captures 04 and the live session); [I] for the other `TempoSync1`s and MUTANT `Mode`/`Range`/`Drive`.
+- **default** is the device's value after selecting the model, read back on the wire for **every** model (1.1: amps; 1.2: all other blocks) and corrected where the plist is wrong [C].
+- **UI** is the app's label. Selectors list their positions in wire order (0, 1, …). `(hidden)` = no control in the app; the param still exists and keeps its default.
 - Gate is not in the catalog. Its params, from the wire: `Threshold` 601 (dB, −48 seen), `Decay` 357, `Level` 138.
 - Amp params as seen on the wire (some models only): `Boost` 111, `Contour` 112 (bool), `Mid` 18, `MidFreq` 130.
 
@@ -464,9 +483,9 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 0 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 0 | SYNC |
 | Speed | 431 | float | 0..15 | 0.84 | Speed |
-| SyncSelect1 | 352 | int | 0..18 | 6 | Note |
+| SyncSelect1 | 352 | int | 1..19 | 6 | Note |
 | Freq | 621 | float | 0..1 | 0.39 | Freq |
 | Q | 624 | float | 0..1 | 0.84 | Q |
 | Pitch | 622 | float | 0..1 | 0 | Pitch |
@@ -477,9 +496,9 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Speed | 431 | float | 0..15 | 0.69 | Speed |
-| SyncSelect1 | 352 | int | 0..18 | 6 | Note |
+| SyncSelect1 | 352 | int | 1..19 | 6 | Note |
 | Freq | 621 | float | 0..1 | 0.89 | Freq |
 | Attack | 137 | float | 0..1 | 1 | Attack |
 | Pitch | 622 | float | 0..1 | 0 | Pitch |
@@ -490,13 +509,13 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| Mode | 440 | int | 0..1 | 1 | Mode |
+| Mode | 440 | int | 0..2 | 1 | Mode |
 | Peak | 616 | float | 0..1 | 0.8 | Peak |
 | Gain | 99 | float | 0..1 | 0.15 | Gain |
-| Range | 617 | int | 0..1 | 1 | Range |
-| Drive | 1 | int | 0..1 | 1 | Drive |
+| Range | 617 | bool | 0..1 | 0 | Range |
+| Drive | 1 | bool | 0..1 | 1 | Drive |
 | Mix | 363 | float | 0..1 | 1 | Mix |
-| Level | 138 | float | -60..6 | 0 | Level |
+| Level | 138 | float | -60..6 | 1 | Level |
 
 ### COMP — slot 4 (FX0)
 
@@ -516,12 +535,12 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| PeakReduction | 639 | float | 0..1 | 0.62 | Peak Reduc. |
+| PeakReduction | 639 | float | 0..1 | 0.78 | Peak Reduc. |
 | Gain | 99 | float | 0..1 | 0.62 | Gain |
-| Type | 642 | int | 0..1 | 0.25 | Type |
-| Emphasis | 646 | float | 0..1 | 0.09 | Emphasis |
-| Mix | 363 | float | 0..1 | 1 | Mix |
-| Level | 138 | float | -120..12 | 0 | Level |
+| Type | 642 | bool | 0..1 | 0 | Type (Compress / Limit) |
+| Emphasis | 646 | float | 0..1 | 0.09 | (hidden) |
+| Mix | 363 | float | 0..1 | 1 | (hidden) |
+| Level | 138 | float | -120..12 | 0 | (hidden) |
 
 **DELUXE**: `MM_DeluxeComp_Mono` = **638**
 
@@ -542,7 +561,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | Gain | 99 | float | -15..15 | 3 | Gain |
 | Threshold | 601 | float | -40..22 | -24 | Threshold |
 | Ratio | 628 | float | 1..40 | 10 | Ratio |
-| Attack | 137 | float | 0..0.01999999955296516 | 0 | Attack |
+| Attack | 137 | float | 0..0.01999999955296516 | 0.01 | Attack |
 | Release | 635 | float | 0.1000000014901161..3 | 0.1 | Release |
 | Level | 138 | float | -20..20 | 10 | Level |
 | Knee | 637 | float | 0..20 | 0.44 | Knee |
@@ -562,14 +581,14 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
-| Rate | 428 | float | 0..1 | 0 | Rate |
-| SyncSelect1 | 352 | int | 1..19 | 1 | Note |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
+| Rate | 428 | float | 0..1 | 0.1 | Rate |
+| SyncSelect1 | 352 | int | 1..19 | 3 | Note |
 | Depth | 71 | float | 0..1 | 0.45 | Depth |
-| Mode | 440 | int | 0..1 | 0 | Mode |
+| Mode | 440 | bool | 0..1 | 0 | Mode |
 | Tone | 198 | float | 0..1 | 0.75 | Tone |
 | Mix | 363 | float | 0..1 | 0.5 | Mix |
-| Level | 138 | float | -60..6 | 1 | Level |
+| Level | 138 | float | -60..6 | 0 | Level |
 | Headroom | 415 | float | -12..12 | 0 | Headroom |
 | Spread | 384 | float | 0..1 | 1 | Spread |
 
@@ -577,26 +596,26 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
-| Rate | 428 | float | 0..1 | 0 | Rate |
-| SyncSelect1 | 352 | int | 1..19 | 1 | Note |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
+| Rate | 428 | float | 0..1 | 0.16 | Rate |
+| SyncSelect1 | 352 | int | 1..19 | 3 | Note |
 | Width | 436 | float | 0..1 | 0.78 | Width |
 | Manual | 437 | float | 0..1 | 0.77 | Manual |
 | Regen | 438 | float | 0..1 | 0.56 | Regen |
 | Spread | 384 | float | 0..1 | 0.125 | Spread |
 | Mix | 363 | float | 0..1 | 0.5 | Mix |
-| Level | 138 | float | -60..6 | 1 | Level |
+| Level | 138 | float | -60..6 | 0 | Level |
 | Headroom | 415 | float | -12..12 | 0 | Headroom |
 
 **PHASER**: `MM_ScriptModPhaser_Stereo` = **435**
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
-| Rate | 428 | float | 0..1 | 0 | Rate |
-| SyncSelect1 | 352 | int | 1..19 | 1 | Note |
-| Spread | 384 | float | 0..1 | 0.5 | Spread |
-| Mix | 363 | float | 0..1 | 0.67 | Mix |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
+| Rate | 428 | float | 0..1 | 0.19 | Rate |
+| SyncSelect1 | 352 | int | 1..19 | 6 | Note |
+| Spread | 384 | float | 0..1 | 0 | Spread |
+| Mix | 363 | float | 0..1 | 0.5 | Mix |
 | Level | 138 | float | -60..6 | 1 | Level |
 
 ### DIST — slot 6 (FX2)
@@ -609,8 +628,8 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
 | Drive | 1 | float | 0..1 | 0.55 | Drive |
-| Boost | 111 | int | 0..1 | 0 | Boost |
-| Bright | 118 | int | 0..1 | 0 | Bright |
+| Boost | 111 | bool | 0..1 | 0 | Boost |
+| Bright | 118 | bool | 0..1 | 0 | Bright |
 
 **OVERDRIVE**: `MM_Minotaur_Mono` = **598**
 
@@ -646,7 +665,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| TempoSync1 | 351 | int | 0..1 | 1 | SYNC |
+| TempoSync1 | 351 | bool | 0..1 | 1 | SYNC |
 | Time | 377 | float | 0..4 | 0.5 | Time |
 | SyncSelect1 | 352 | int | 1..19 | 6 | Note |
 | Feedback | 381 | float | 0..1 | 0.45 | Feedback |
@@ -665,12 +684,12 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 |---|---|---|---|---|---|
 | Playback | 475 | float | -60..0 | 0 | Playback |
 | Overdub | 477 | float | -60..0 | 0 | Overdub |
-| lowCut | 479 | float | 19.89999961853027..500 | 166 | Low Cut |
-| highCut | 480 | float | 500..20100.0 | 2800 | High Cut |
+| lowCut | 479 | float | 19.89999961853027..500 | 20 | Low Cut |
+| highCut | 480 | float | 500..20100.0 | 20000 | High Cut |
 
 ### CAB — slot 3
 
-- **NONE** (`NoCab`): UI-only "none". On the wire, use the null model for the slot (see §8.3).
+- **NONE** (`NoCab`): UI-only "none". On the wire: `HD2_AppNullModelMono` = **82** (§8.3) [C].
 
 
 **1x15 Ampeg B15**: `HD2_CabMicIr_1x15AmpegB15` = **310**
@@ -758,7 +777,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | Drive | 1 | float | 0..1 | 0.53 | Drive |
 | Bass | 17 | float | 0..1 | 0.52 | Bass |
 | Mid | 18 | float | 0..1 | 0.67 | Mid |
-| MidFreq | 130 | int | 0..1 | 1 | Mid Freq |
+| MidFreq | 130 | int | 0..2 | 1 | Mid Freq (220 Hz / 800 Hz / 3000 Hz) |
 | Treble | 19 | float | 0..1 | 0.68 | Treble |
 | ChVol | 23 | float | 0..1 | 0.8 | Ch Vol |
 | Master | 26 | float | 0..1 | 0.9 | Master |
@@ -776,7 +795,7 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | Bass | 17 | float | 0..1 | 0.5 | Bass |
 | Mid | 18 | float | 0..1 | 0.68 | Mid |
 | Treble | 19 | float | 0..1 | 0.5 | Treble |
-| Bright | 118 | int | 0..1 | 1 | Bright |
+| Bright | 118 | bool | 0..1 | 1 | Bright (Off / On) |
 | ChVol | 23 | float | 0..1 | 0.7 | Ch Vol |
 | Master | 26 | float | 0..1 | 1 | Master |
 | Sag | 27 | float | 0..1 | 0.5 | Sag |
@@ -797,23 +816,24 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | ChVol | 23 | float | 0..1 | 0.88 | Ch Vol |
 | Master | 26 | float | 0..1 | 1 | Master |
 | Boost | 111 | float | 0..1 | 0.47 | Boost |
-| Contour | 112 | int | 0..1 | 1 | Contour |
+| Contour | 112 | bool | 0..1 | 1 | Contour (Off / On) |
 
 **MODERN**: `P38_AmpObsidian7000` = **135**
 
 | param | id | type | engine min..max | default | UI |
 |---|---|---|---|---|---|
-| Drive | 1 | float | 0..1 | 1 | Drive Gain |
+| Drive | 1 | float | 0..1 | 0.65 | Drive Gain |
 | Level | 138 | float | 0..1 | 0.6 | Drive Level |
-| Grunt | 136 | int | 0..1 | 1 | Grunt |
-| Attack | 137 | int | 0..1 | 1 | Attack |
-| Blend | 139 | float | 0..1 | 1 | Drive Blend |
-| Bass | 17 | float | -20..20 | 0.5 | Bass |
-| LoMidFreq | 153 | int | 0..2 | 1 | Lo Mid Freq |
-| LoMid | 159 | float | -15..15 | -3 | Lo Mid |
-| HiMidFreq | 161 | int | 0..2 | -3 | Hi Mid Freq |
-| HiMid | 85 | float | -15..15 | -15 | Hi Mid |
-| Treble | 19 | float | -20..20 | 4 | Treble |
+| Grunt | 136 | int | 0..2 | 1 | Grunt (Cut / Flat / Boost) |
+| Attack | 137 | int | 0..2 | 1 | Attack (Cut / Flat / Boost) |
+| Blend | 139 | float | 0..1 | 0.6 | Drive Blend |
+| Bass | 17 | float | -20..20 | 5 | Bass (dB) |
+| LoMidFreq | 153 | int | 0..2 | 1 | Lo Mid Freq (250 Hz / 500 Hz / 1 kHz) |
+| LoMid | 159 | float | -15..15 | -3 | Lo Mid (dB) |
+| HiMidFreq | 161 | int | 0..2 | 1 | Hi Mid Freq (750 Hz / 1.5 kHz / 3 kHz) |
+| HiMid | 85 | float | -15..15 | 3 | Hi Mid (dB) |
+| Treble | 19 | float | -20..20 | 4 | Treble (dB) |
+| Distortion | 168 | bool | 0..1 | 1 | (hidden) |
 | Master | 26 | float | 0..1 | 0.5 | Master |
 | ChVol | 23 | float | 0..1 | 0.8 | Ch Vol |
 
@@ -837,15 +857,35 @@ Generated from `AssetDefs.plist` (assets whose `compatibleDevices` contains 2424
 | Drive | 1 | float | 0..1 | 0.29 | Drive |
 | Bass | 17 | float | 0..1 | 0.64 | Bass |
 | Mid | 18 | float | 0..1 | 0.56 | Mid |
-| HighMid | 90 | float | 0..1 | 0.56 | High Mid |
+| HighMid | 90 | float | 0..1 | 0.75 | High Mid |
 | Treble | 19 | float | 0..1 | 0.86 | Treble |
 | ChVol | 23 | float | 0..1 | 0.8 | Ch Vol |
 | Master | 26 | float | 0..1 | 0.6 | Master |
 | Sag | 27 | float | 0..1 | 0.3 | Sag |
-| Voice | 61 | int | 0..4 | 0.3 | Voice |
+| Voice | 61 | int | 0..4 | 3 | Voice (1 / 2 / 3 / 4 / 5) |
 ---
 
 ## Appendix B: Change log
+
+- **1.2 (2026-11-29)**: captures 11, 12, 12b, 13a–c.
+  - §8.3: every slot's null model is confirmed. **The Amp uses `HD2_AppNullModelMono` (82)**, the same as the Cab; Synth and Drive use 607; Mod/Delay uses 349.
+  - §8.4: every non-float param seen on the wire. MUTANT `Mode` is an `int` 0..2 (the plist says bool). `SyncSelect1` is 1..19 on GROWL and STRING too (the plist says 0..18).
+  - Appendix A defaults corrected from read-back:
+    - LA COMP `PeakReduction` 0.78; LIMITER `Attack` 0.01
+    - MUTANT `Range` 0, `Level` 1
+    - CHORUS `SyncSelect1` 3, `Rate` 0.1, `Level` 0
+    - FLANGER `SyncSelect1` 3, `Rate` 0.16, `Level` 0
+    - PHASER `SyncSelect1` 6, `Rate` 0.19, `Spread` 0, `Mix` 0.5
+    - LOOPER `lowCut` 20, `highCut` 20000
+  - Models whose defaults match the plist: ROUND, GRIT, VINTAGE, PUNCH, STUDIO, OPTICAL, DELUXE, OCTAVE, GROWL, STRING, all four Drive models, DELAY. The Gate was not re-read.
+  - DEEP has no Mid Freq control (human, UI); its 9 params are complete.
+
+- **1.1 (2026-11-28)**: UI pass over the amps and captures 06, 07, 08 and 10.
+  - §8.3: null models are per slot. Cab NONE is `HD2_AppNullModelMono` (82), not 607. The Gate cannot be turned off.
+  - §8.4: the int wire type is resolved. Selectors are `int` (0x02), two-position controls are `bool` (0x03). Appendix A `type` is now the wire type.
+  - Appendix A: GRIT `MidFreq`, MODERN `Grunt` and `Attack` are 0..2, not 0..1. `Bright`, `Contour` and LA COMP `Type` are `bool`. MODERN gains the hidden param `Distortion` (168, bool, default 1), which is not in the plist. Amp defaults corrected from read-back: MODERN `Drive` 0.65, `Blend` 0.6, `Bass` 5, `HiMidFreq` 1, `HiMid` 3; DEEP `HighMid` 0.75, `Voice` 3; LA COMP `Type` 0. GRIT, VINTAGE, PUNCH and STUDIO match the plist exactly. UI column gained selector positions and `(hidden)`.
+  - Supersedes the 1.0 note on int params with invalid defaults.
+  - 2026-11-29 (still 1.1, before release): every two-position non-amp param is `bool`, not `int`. CHORUS `TempoSync1`/`Mode` and BOOST `Boost`/`Bright` are [C]: they read back as 0x03 in captures 04 and the live session, which the first 1.1 table contradicted. The other `TempoSync1`s and MUTANT `Mode`/`Range`/`Drive` are [I] by the §8.4 rule. §12 item 4 is narrowed to those.
 
 - 1.0 (2026-11-28): initial definition from static analysis of POD Express Edit 1.20 and five captures (drive sweep, comp off, amp changes, preset switching, live session).
 - 1.0 notes (2026-11-28, plan 0002b): findings from deriving `catalog/models.json` out of `AssetDefs.plist` and `P38SymbolTable.dat`. No definition is changed and the version stays 1.0. They will be folded into §8.1 / Appendix A in a later spec revision.
