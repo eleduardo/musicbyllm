@@ -28,11 +28,8 @@ POD = os.path.join(REPO, "modelers", "line6", "podexpress", "bass")
 SCHEMA_FILE = os.path.join(POD, "schema", "preset.schema.json")
 EXAMPLES = os.path.join(POD, "schema", "examples")
 
-try:
-    import jsonschema  # noqa: F401
-    HAVE_JSONSCHEMA = True
-except ImportError:
-    HAVE_JSONSCHEMA = False
+# A jsonschema that can check draft 2020-12 (>= 4.0); an older one counts as absent.
+HAVE_JSONSCHEMA = vp.have_jsonschema()
 
 
 def minimal():
@@ -347,7 +344,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("slots.Amp.params.Drive: ", bad.stdout)
 
 
-@unittest.skipUnless(HAVE_JSONSCHEMA, "jsonschema not installed")
+@unittest.skipUnless(HAVE_JSONSCHEMA, "no jsonschema >= 4.0 installed")
 class EngineAgreementTests(unittest.TestCase):
     """The built-in checker and jsonschema must flag the same paths."""
 
