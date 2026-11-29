@@ -86,6 +86,7 @@ class GeneratorTests(unittest.TestCase):
         for block in ("Amp", "Cab", "Comp", "Synth", "Drive", "ModDelay"):
             self.assertIn(None, s[f"slot_{block}"]["properties"]["model"]["enum"], block)
         self.assertIn("HD2_AppNullModelMono = 82", s["slot_Cab"]["description"])
+        self.assertIn("HD2_AppNullModelMono = 82", s["slot_Amp"]["description"])  # spec 1.2: Amp off = 82
         self.assertIn("MM_AppNullModel_Stereo = 349", s["slot_ModDelay"]["description"])
 
     def test_descriptions_list_options_and_hidden(self):
@@ -265,6 +266,19 @@ class ValidatorTests(unittest.TestCase):
         doc["slots"]["Amp"] = {"model": "HD2_AmpCaliBass", "params": {"Mid Freq": 0.5}}  # DEEP has no Mid Freq
         self.assertEqual(self.paths(doc), ["slots.Amp.params"])
 
+    def test_spec_1_2_params(self):
+        doc = minimal()
+        doc["slots"]["Amp"] = {"model": None}                      # Amp off is allowed (82)
+        self.assertEqual(self.errors(doc), [])
+        doc["slots"]["Synth"] = {"model": "MM_Mutant_Mono", "params": {"Mode": 2}}
+        self.assertEqual(self.errors(doc), [])
+        doc["slots"]["Synth"]["params"]["Mode"] = 3
+        self.assertEqual(self.paths(doc), ["slots.Synth.params.Mode"])
+        doc["slots"]["Synth"] = {"model": "MM_Growler_Mono", "params": {"SyncSelect1": 19}}
+        self.assertEqual(self.errors(doc), [])
+        doc["slots"]["Synth"]["params"]["SyncSelect1"] = 0        # 1..19, not 0..18
+        self.assertEqual(self.paths(doc), ["slots.Synth.params.SyncSelect1"])
+
     def test_model_required(self):
         doc = minimal()
         doc["slots"]["Drive"] = {"params": {}}
@@ -313,12 +327,14 @@ class ValidatorTests(unittest.TestCase):
 
     def test_every_example_is_covered(self):
         listed = {"default.json", "dont-stop-believin.json", "hotel-california.json", "grit-midfreq-3000.json",
+                  "amp-off-di.json", "mutant-mode-2.json",
                   "invalid-model-for-slot.json", "invalid-param-for-model.json", "invalid-range.json",
                   "invalid-gate-off.json", "invalid-selector-range.json"}
         self.assertEqual(set(os.listdir(EXAMPLES)), listed)
 
     def test_examples(self):
-        for name in ("default.json", "dont-stop-believin.json", "hotel-california.json", "grit-midfreq-3000.json"):
+        for name in ("default.json", "dont-stop-believin.json", "hotel-california.json", "grit-midfreq-3000.json",
+                     "amp-off-di.json", "mutant-mode-2.json"):
             with self.subTest(name=name):
                 with open(os.path.join(EXAMPLES, name)) as fh:
                     self.assertEqual(self.errors(json.load(fh)), [])

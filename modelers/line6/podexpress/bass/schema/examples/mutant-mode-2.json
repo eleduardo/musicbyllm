@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Funk Envelope",
+    "intent": "70s funk envelope-filter bass: quacky auto-wah on a round, clean amp, played with fingers or slap.",
+    "notes": "Hand-written example. MUTANT Mode 2 is the third position of a three-position selector (int 0..2, spec 1.2 §8.4; the plist says 0..1). Its UI label is not recorded yet."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono" },
+    "Amp": { "model": "HD2_AmpTucknGo", "params": { "Drive": 0.35, "Bass": 0.6, "Treble": 0.6 } },
+    "Comp": { "model": "MM_AmpegOctoComp_Mono" },
+    "Synth": { "model": "MM_Mutant_Mono", "params": { "Mode": 2, "Peak": 0.7, "Gain": 0.3, "Mix": 0.8 } },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}

@@ -124,7 +124,7 @@
     "slot_Amp": {
       "type": "object",
       "title": "Amp",
-      "description": "Slot 2 (preset key `P38GroupAmp`, mono). null = block off; the null model for this slot is not known yet (spec §8.3 [?]), so a driver may refuse it.",
+      "description": "Slot 2 (preset key `P38GroupAmp`, mono). null = block off (wire: HD2_AppNullModelMono = 82, spec §8.3 [C]).",
       "additionalProperties": false,
       "required": [
         "model"
@@ -141,7 +141,7 @@
             "HD2_AmpCaliBass",
             null
           ],
-          "description": "HD2_AmpTucknGo = ROUND; P38_AmpSVBeastNrm = GRIT; HD2_AmpUSDripmanNorm = VINTAGE; HD2_AmpGCougar800 = PUNCH; P38_AmpObsidian7000 = MODERN; HD2_AmpAguaSledge = STUDIO; HD2_AmpCaliBass = DEEP; null = block off; the null model for this slot is not known yet (spec §8.3 [?]), so a driver may refuse it."
+          "description": "HD2_AmpTucknGo = ROUND; P38_AmpSVBeastNrm = GRIT; HD2_AmpUSDripmanNorm = VINTAGE; HD2_AmpGCougar800 = PUNCH; P38_AmpObsidian7000 = MODERN; HD2_AmpAguaSledge = STUDIO; HD2_AmpCaliBass = DEEP; null = block off (wire: HD2_AppNullModelMono = 82, spec §8.3 [C])."
         },
         "params": {
           "type": "object"
@@ -607,7 +607,7 @@
     "slot_Synth": {
       "type": "object",
       "title": "Synth",
-      "description": "Slot 5 (preset key `FX1`, mono). null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [I]).",
+      "description": "Slot 5 (preset key `FX1`, mono). null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [C]).",
       "additionalProperties": false,
       "required": [
         "model"
@@ -621,7 +621,7 @@
             "MM_Mutant_Mono",
             null
           ],
-          "description": "MM_BassOctaver_Mono = OCTAVE; MM_Growler_Mono = GROWL; MM_SynthString_Mono = STRING; MM_Mutant_Mono = MUTANT; null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [I])."
+          "description": "MM_BassOctaver_Mono = OCTAVE; MM_Growler_Mono = GROWL; MM_SynthString_Mono = STRING; MM_Mutant_Mono = MUTANT; null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [C])."
         },
         "params": {
           "type": "object"
@@ -728,7 +728,7 @@
     "slot_Drive": {
       "type": "object",
       "title": "Drive",
-      "description": "Slot 6 (preset key `FX2`, mono). null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [I]).",
+      "description": "Slot 6 (preset key `FX2`, mono). null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [C]).",
       "additionalProperties": false,
       "required": [
         "model"
@@ -742,7 +742,7 @@
             "MM_Bighorn_Mono",
             null
           ],
-          "description": "MM_KinkyBoost_Mono = BOOST; MM_Minotaur_Mono = OVERDRIVE; MM_ZeroAmpBassDI_Mono = DISTORT; MM_Bighorn_Mono = FUZZ; null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [I])."
+          "description": "MM_KinkyBoost_Mono = BOOST; MM_Minotaur_Mono = OVERDRIVE; MM_ZeroAmpBassDI_Mono = DISTORT; MM_Bighorn_Mono = FUZZ; null = block off (wire: MM_AppNullModel_Mono = 607, spec §8.3 [C])."
         },
         "params": {
           "type": "object"
@@ -849,7 +849,7 @@
     "slot_ModDelay": {
       "type": "object",
       "title": "ModDelay",
-      "description": "Slot 7 (preset key `FX3`, stereo). Delay models in slot 7 are [I] (spec §8.2, §12 item 3). null = block off (wire: MM_AppNullModel_Stereo = 349, spec §8.3 [I]).",
+      "description": "Slot 7 (preset key `FX3`, stereo). Delay models in slot 7 are [I] (spec §8.2, §12 item 3). null = block off (wire: MM_AppNullModel_Stereo = 349, spec §8.3 [C]).",
       "additionalProperties": false,
       "required": [
         "model"
@@ -864,7 +864,7 @@
             "P38_Looper_OneSwitch_Stereo",
             null
           ],
-          "description": "MM_PlastiChorus_Stereo = CHORUS; MM_GrayFlanger_Stereo = FLANGER; MM_ScriptModPhaser_Stereo = PHASER; MM_VintageDigitalDelay_Stereo = DELAY; P38_Looper_OneSwitch_Stereo = LOOPER; null = block off (wire: MM_AppNullModel_Stereo = 349, spec §8.3 [I])."
+          "description": "MM_PlastiChorus_Stereo = CHORUS; MM_GrayFlanger_Stereo = FLANGER; MM_ScriptModPhaser_Stereo = PHASER; MM_VintageDigitalDelay_Stereo = DELAY; P38_Looper_OneSwitch_Stereo = LOOPER; null = block off (wire: MM_AppNullModel_Stereo = 349, spec §8.3 [C])."
         },
         "params": {
           "type": "object"
@@ -1959,7 +1959,7 @@
           "description": "Peak Reduc.: engine units 0..1. Wire id 639, float (0x04).",
           "minimum": 0,
           "maximum": 1,
-          "default": 0.62
+          "default": 0.78
         },
         "Gain": {
           "type": "number",
@@ -2103,7 +2103,7 @@
           "description": "Attack: engine units 0..0.02. Wire id 137, float (0x04).",
           "minimum": 0,
           "maximum": 0.02,
-          "default": 0
+          "default": 0.01
         },
         "Release": {
           "type": "number",
@@ -2188,7 +2188,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
+          "description": "SYNC: engine units 0..1. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 0
@@ -2204,9 +2204,9 @@
         "SyncSelect1": {
           "type": "integer",
           "title": "Note",
-          "description": "Note: engine units 0..18. Wire id 352, int (0x02).",
-          "minimum": 0,
-          "maximum": 18,
+          "description": "Note: engine units 1..19. Wire id 352, int (0x02).",
+          "minimum": 1,
+          "maximum": 19,
           "default": 6
         },
         "Freq": {
@@ -2260,7 +2260,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
+          "description": "SYNC: engine units 0..1. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2276,9 +2276,9 @@
         "SyncSelect1": {
           "type": "integer",
           "title": "Note",
-          "description": "Note: engine units 0..18. Wire id 352, int (0x02).",
-          "minimum": 0,
-          "maximum": 18,
+          "description": "Note: engine units 1..19. Wire id 352, int (0x02).",
+          "minimum": 1,
+          "maximum": 19,
           "default": 6
         },
         "Freq": {
@@ -2332,9 +2332,9 @@
         "Mode": {
           "type": "integer",
           "title": "Mode",
-          "description": "Mode: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 440, bool (0x03).",
+          "description": "Mode: engine units 0..2. Wire id 440, int (0x02).",
           "minimum": 0,
-          "maximum": 1,
+          "maximum": 2,
           "default": 1
         },
         "Peak": {
@@ -2356,15 +2356,15 @@
         "Range": {
           "type": "integer",
           "title": "Range",
-          "description": "Range: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 617, bool (0x03).",
+          "description": "Range: engine units 0..1. Wire id 617, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
-          "default": 1
+          "default": 0
         },
         "Drive": {
           "type": "integer",
           "title": "Drive",
-          "description": "Drive: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 1, bool (0x03).",
+          "description": "Drive: engine units 0..1. Wire id 1, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2383,7 +2383,7 @@
           "description": "Level: engine units -60..6. Wire id 138, float (0x04).",
           "minimum": -60,
           "maximum": 6,
-          "default": 0
+          "default": 1
         }
       }
     },
@@ -2559,7 +2559,7 @@
           "description": "Rate: engine units 0..1. Wire id 428, float (0x04).",
           "minimum": 0,
           "maximum": 1,
-          "default": 0
+          "default": 0.1
         },
         "SyncSelect1": {
           "type": "integer",
@@ -2567,7 +2567,7 @@
           "description": "Note: engine units 1..19. Wire id 352, int (0x02).",
           "minimum": 1,
           "maximum": 19,
-          "default": 1
+          "default": 3
         },
         "Depth": {
           "type": "number",
@@ -2607,7 +2607,7 @@
           "description": "Level: engine units -60..6. Wire id 138, float (0x04).",
           "minimum": -60,
           "maximum": 6,
-          "default": 1
+          "default": 0
         },
         "Headroom": {
           "type": "number",
@@ -2636,7 +2636,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
+          "description": "SYNC: engine units 0..1. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2647,7 +2647,7 @@
           "description": "Rate: engine units 0..1. Wire id 428, float (0x04).",
           "minimum": 0,
           "maximum": 1,
-          "default": 0
+          "default": 0.16
         },
         "SyncSelect1": {
           "type": "integer",
@@ -2655,7 +2655,7 @@
           "description": "Note: engine units 1..19. Wire id 352, int (0x02).",
           "minimum": 1,
           "maximum": 19,
-          "default": 1
+          "default": 3
         },
         "Width": {
           "type": "number",
@@ -2703,7 +2703,7 @@
           "description": "Level: engine units -60..6. Wire id 138, float (0x04).",
           "minimum": -60,
           "maximum": 6,
-          "default": 1
+          "default": 0
         },
         "Headroom": {
           "type": "number",
@@ -2724,7 +2724,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
+          "description": "SYNC: engine units 0..1. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2735,7 +2735,7 @@
           "description": "Rate: engine units 0..1. Wire id 428, float (0x04).",
           "minimum": 0,
           "maximum": 1,
-          "default": 0
+          "default": 0.19
         },
         "SyncSelect1": {
           "type": "integer",
@@ -2743,7 +2743,7 @@
           "description": "Note: engine units 1..19. Wire id 352, int (0x02).",
           "minimum": 1,
           "maximum": 19,
-          "default": 1
+          "default": 6
         },
         "Spread": {
           "type": "number",
@@ -2751,7 +2751,7 @@
           "description": "Spread: engine units 0..1. Wire id 384, float (0x04).",
           "minimum": 0,
           "maximum": 1,
-          "default": 0.5
+          "default": 0
         },
         "Mix": {
           "type": "number",
@@ -2759,7 +2759,7 @@
           "description": "Mix: engine units 0..1. Wire id 363, float (0x04).",
           "minimum": 0,
           "maximum": 1,
-          "default": 0.67
+          "default": 0.5
         },
         "Level": {
           "type": "number",
@@ -2780,7 +2780,7 @@
         "TempoSync1": {
           "type": "integer",
           "title": "SYNC",
-          "description": "SYNC: engine units 0..1. Wire type bool is inferred (spec §8.4 [I]); not yet seen on the wire. Wire id 351, bool (0x03).",
+          "description": "SYNC: engine units 0..1. Wire id 351, bool (0x03).",
           "minimum": 0,
           "maximum": 1,
           "default": 1
@@ -2903,7 +2903,7 @@
           "description": "Low Cut: engine units 19.9..500. Wire id 479, float (0x04).",
           "minimum": 19.9,
           "maximum": 500,
-          "default": 166
+          "default": 20
         },
         "highCut": {
           "type": "number",
@@ -2911,7 +2911,7 @@
           "description": "High Cut: engine units 500..20100. Wire id 480, float (0x04).",
           "minimum": 500,
           "maximum": 20100,
-          "default": 2800
+          "default": 20000
         }
       }
     }

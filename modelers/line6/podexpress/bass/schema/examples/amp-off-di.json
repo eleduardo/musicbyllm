@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "schema": "line6.podexpress.bass@1.0",
+    "name": "Studio DI",
+    "intent": "Clean direct-input bass for recording: no amp or cab colouring, just gentle optical compression to even out the dynamics.",
+    "notes": "Hand-written example. Amp and Cab are off (both send HD2_AppNullModelMono = 82 on the wire, spec 1.2 §8.3). The Gate cannot be off."
+  },
+  "slots": {
+    "Gate": { "model": "MM_GateNoiseGateMono", "params": { "Threshold": -65 } },
+    "Amp": { "model": null },
+    "Cab": { "model": null },
+    "Comp": { "model": "MM_AmpegOctoComp_Mono", "params": { "Compression": 0.35, "Release": 0.3 } },
+    "Synth": { "model": null },
+    "Drive": { "model": null },
+    "ModDelay": { "model": null }
+  }
+}
