@@ -290,6 +290,26 @@ class ValidatorTests(unittest.TestCase):
         del doc["meta"]
         self.assertEqual([e[0] for e in self.errors(doc)], ["meta.schema"])
 
+    def test_old_jsonschema_falls_back_to_builtin(self):
+        # An installed jsonschema without Draft202012Validator (< 4.0) must not crash auto mode.
+        import types
+        fake = types.ModuleType("jsonschema")
+        fake.__version__ = "3.2.0"
+        saved = sys.modules.get("jsonschema")
+        sys.modules["jsonschema"] = fake
+        try:
+            self.assertFalse(vp.have_jsonschema())
+            self.assertEqual(vp.validate(minimal(), engine="auto"), [])
+            bad = minimal(); bad["slots"]["Amp"]["params"]["Drive"] = 1.5
+            self.assertEqual([e[0] for e in vp.validate(bad, engine="auto")], ["slots.Amp.params.Drive"])
+            with self.assertRaises(vp.EngineUnavailable):
+                vp.validate(minimal(), engine="jsonschema")
+        finally:
+            if saved is None:
+                del sys.modules["jsonschema"]
+            else:
+                sys.modules["jsonschema"] = saved
+
     def test_builtin_refuses_unknown_keywords(self):
         with self.assertRaises(vp.UnsupportedSchema):
             vp.builtin_errors({"type": "object", "patternProperties": {}}, {})
