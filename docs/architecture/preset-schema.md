@@ -49,7 +49,7 @@ Schema: `modelers/line6/podexpress/bass/schema/preset.schema.json`; more in `sch
 }
 ```
 
-- Every slot except `Cab` is required (slot 1 is unknown and excluded). `model` is one of the slot's allowed models, or `null` for "block off". The null model is **per slot** (spec §8.3): the driver sends Cab NONE as `HD2_AppNullModelMono` (82) and Comp off as `MM_AppNullModel_Mono` (607), and each slot's schema description names its own. The **Gate cannot be turned off**, so `slots.Gate.model` is not nullable. The Amp's null model is not known yet, so a driver may refuse `Amp: null`.
+- Every slot except `Cab` is required (slot 1 is unknown and excluded). `model` is one of the slot's allowed models, or `null` for "block off". The null model is **per slot** (spec §8.3): the driver sends Cab NONE as `HD2_AppNullModelMono` (82) and Comp off as `MM_AppNullModel_Mono` (607), and each slot's schema description names its own. The **Gate cannot be turned off**, so `slots.Gate.model` is not nullable. Every other slot may be off; the Amp sends `HD2_AppNullModelMono` (82), like the Cab (spec 1.2).
 - `params` holds only params of the chosen model, in engine units; any left out take the catalog default.
 - **Hidden params** (no control in the app, e.g. LA COMP `Emphasis`/`Mix`/`Level`, MODERN `Distortion`) are valid like any other (rule 10). Their descriptions say "Hidden"; leave them out unless there is a reason to move them.
 - `Cab` may be omitted: the device sets it from the Amp (spec §8.2).
