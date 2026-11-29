@@ -74,23 +74,26 @@ _Plan 0008 (POD as one combined plan) was split into 0002b, 0003b and 0004b; the
 - Later: driver plugins as WASM components (desktop/Pi/web only, not iOS).
 - From 0002b, for 0003b (POD driver):
   - Normalise read-back floats to the shortest decimal that round-trips as float32, the same as `catalog/models.json` does. Otherwise a `StateRead` value such as 19.899999618530273 fails `minimum: 19.9`.
-  - Int params must be sent with the type the device reports. `Contour` reads back as bool (type 3), and the plist calls it int (spec §8.4, §12 item 4).
-  - Read back the three int params with invalid catalog defaults (LA COMP `Type`, DEEP `Voice`, MODERN `HiMidFreq`). The schema assumes 0.
+  - ~~Int params must be sent with the type the device reports.~~ Resolved by spec 1.1 §8.4: the wire type is in `models.json` `type`, and `podx.set_param` uses it.
+  - ~~Read back the three int params with invalid catalog defaults.~~ Resolved: MODERN `HiMidFreq` = 1 and DEEP `Voice` = 3 were read back (capture 08). LA COMP `Type` = 0 is the spec 1.1 default; it was read on presets, not on a fresh select.
 - From 0002b, catalog oddities to confirm on the POD:
   - The Gate asset is unlisted in AssetDefs, and its `Level` default is 0.55 dB, while the app's default preset uses 0.1.
   - `default_preset_bass.json` has params that are in neither the plist nor the captures: Cab `Mic`, `Position`, `Distance` and `Angle`, and OPTICAL comp `Mix`.
-  - Can Gate really be turned off with the null model (the schema allows it, [I])?
+  - ~~Can Gate really be turned off with the null model?~~ No: the Gate cannot be turned off (spec 1.1 §8.3). The schema no longer allows `model: null` there.
 - POD spec §8.1: fix the `poolSize` description; it is the file length (Appendix B note, 2026-11-28).
-- POD UI-label pass (session with the human at the desk). **Amps done 2026-11-28**, plus captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults, input side only), 10 (Cab NONE); transcripts in `decoded/`. Overlay: `catalog/ui_overrides.json`. Still to do: Comp (rest), Drive, Synth, Mod/Delay, Cab. Then teach `extract_pod_catalog.py` to merge the overlay into `models.json` and regenerate the schema (preset-schema.md rule 10). Confirmed on the wire:
-  - **Int wire type is 0x02** (selectors: GRIT MidFreq, MODERN Grunt/Attack/LoMidFreq/HiMidFreq, DEEP Voice). **On/off switches are bool 0x03** (VINTAGE Bright, PUNCH Contour, LA COMP Type). Closes the 0003b `int_wire_type` question.
-  - Selector values are 0..n-1 in UI order. LA COMP Type: 0 = Compress, 1 = Limit.
-  - GRIT MidFreq, MODERN Grunt and Attack accept 2 → catalog max 1 is wrong; fix to 2.
-  - **MODERN has a param missing from the catalog:** `Distortion` (id 168, bool, default 1). The app reads it on every select. It has no UI control (hidden, like LA COMP Emphasis/Mix/Level); keep it at 1.
-  - **Wrong catalog defaults**, only on MODERN and DEEP (capture 08 re-taken with both directions, 306/306 reads paired): MODERN Drive 0.65, Blend 0.6, Bass 5 dB, HiMidFreq 1, HiMid 3 dB; DEEP HighMid 0.75, Voice 3. GRIT, VINTAGE, PUNCH and STUDIO match the catalog exactly, so this is not a general extractor shift: likely bad defaults in the vendor plist for these two models (DEEP Voice 0.3 vs 3 looks like a ×10 slip). ROUND was not re-read (it was already selected); default ints should follow the wire.
-  - DEEP has 9 params on the wire, no Mid Freq; its "Mid Freq" knob sent `Mid` (id 18) in capture 07. Open question for the human.
-  - **Cab NONE is `HD2_AppNullModelMono` (82), not `MM_AppNullModel_Mono` (607).** Fix spec §8.3 and the schema/driver null-model mapping per slot; check the other slots' NONE.
-  - **Gate cannot be turned off** in the app: disallow `model: null` for Gate in the schema.
-- `tools/validate_preset.py`: in auto mode, fall back to the built-in checker when the installed `jsonschema` lacks `Draft202012Validator` (it currently crashes).
+- POD UI-label pass. **Amps done 2026-11-28**, with captures 06 (selectors), 07 (DEEP knob), 08 (amp defaults) and 10 (Cab NONE), all in spec 1.1 and `catalog/ui_overrides.json`.
+  - ~~Teach `extract_pod_catalog.py` to merge the overlay into `models.json` and regenerate the schema.~~ Done 2026-11-29. The overlay is the only place hand corrections live.
+  - ~~Int wire type 0x02 / bool 0x03; selector values 0..n-1; GRIT MidFreq and MODERN Grunt/Attack 0..2; MODERN `Distortion`; MODERN/DEEP defaults; Cab NONE = 82; Gate cannot be off.~~ Done: in spec 1.1, `models.json`, the schema and `podx.py`. Two-position non-amp params are `bool` too: CHORUS `TempoSync1`/`Mode` and BOOST `Boost`/`Bright` are [C] (captures 04, live session); the rest are [I].
+  - ~~DEEP "Mid Freq".~~ Resolved: DEEP has no Mid Freq param on the wire, and the overlay entry was dropped.
+  - **Still open:**
+    - **Null models** for Amp (unknown; the schema still allows `Amp: null`, the driver must refuse it) and confirmation of Synth, Drive and Mod/Delay ([I]); spec §12 item 9.
+    - **Non-amp defaults:** only amps were read back; the other blocks still use plist defaults (spec §12 item 10).
+    - **ROUND defaults** were not re-read (ROUND was already selected in capture 08).
+    - **Session B captures** (next session at the desk): the UI pass for Comp (the rest), Drive, Synth, Mod/Delay and Cab (labels, options, hidden params), the NONE of each slot, fresh-select defaults for every non-amp model and for ROUND, and reads of the [I] bools (the other `TempoSync1`s, MUTANT `Mode`/`Range`/`Drive`).
+- ~~`tools/validate_preset.py`: in auto mode, fall back to the built-in checker when the installed `jsonschema` lacks `Draft202012Validator`.~~ Done 2026-11-29.
+- POD schema id vs spec version: the spec is 1.1, but `device.json` still says `spec_version` 1.0, so the schema id stays `line6.podexpress.bass@1.0` and existing presets keep validating. Decide whether the id follows the spec (then 1.0 presets need a migration, preset-schema.md rule 7) or gets its own `schema_version`.
+- POD spec §11: add the Cab-off frames (capture 10) and the int/bool SET_PARAM frames (capture 06) as numbered vectors; `podx.py selftest` already checks them.
+- POD spec Appendix A: the note "Gate is not in the catalog" is out of date; the Gate is in the plist, unlisted.
 - Rig profile (for 0006): the bass and how it is played are a second AI input next to the song intent. Add an optional `meta.rig` (e.g. `"musicman-stingray"`) to the shared meta block; presets are per (song, device, rig).
 - POD preset schema: add tempo once tempo writing is understood (spec §12 item 6). Tempo-synced Mod/Delay currently depends on the device's own tempo.
 - POD preset schema: limit `meta.name` to the device's 16-byte name buffer once saving is understood (spec §12 item 2).

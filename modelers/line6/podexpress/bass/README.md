@@ -39,9 +39,27 @@ The app sends the 8-byte record header and the body as **two separate SysEx mess
 **IDs:** every model and parameter ID is an **index into `P38SymbolTable.dat`**, which is in the app's Resources folder. `catalog/symbols.json` holds that table. Examples:
 - 1 = `Drive`, 17 = `Bass`
 - 124 = `HD2_AmpTucknGo`
-- 607 = `MM_AppNullModel_Mono`, which means "block off"
+- 607 = `MM_AppNullModel_Mono`, the null model that turns Comp (and, inferred, Synth and Drive) off
 
-**Value types:** `2` = int, `3` = bool, `4` = float32, `0x11` = string (16-byte buffer).
+**Value types:** `2` = int, `3` = bool, `4` = float32, `0x11` = string (16-byte buffer). The device insists on the right one per param (spec §8.4):
+- knobs are **float** (`0x04`)
+- selectors with three or more positions are **int** (`0x02`), numbered 0..n-1 in the order the app shows them (GRIT Mid Freq 0 = 220 Hz, 1 = 800 Hz, 2 = 3000 Hz)
+- two-position controls are **bool** (`0x03`), even when they are not on/off (LA COMP Type: 0 = Compress, 1 = Limit)
+
+The plist calls all non-float params `int`, so the wire type comes from `catalog/models.json` (`type`), which takes it from the spec.
+
+**Turning a block off:** there is no enable flag; you set the slot to its **own** null model (spec §8.3):
+
+| slot | null model |
+|---|---|
+| 0 Gate | none: the Gate cannot be turned off |
+| 2 Amp | unknown (the app offers NONE; not captured) |
+| 3 Cab | `HD2_AppNullModelMono` = 82 (not 607) |
+| 4 Comp | `MM_AppNullModel_Mono` = 607 |
+| 5 Synth, 6 Drive | 607 (inferred) |
+| 7 Mod/Delay | `MM_AppNullModel_Stereo` = 349 (inferred) |
+
+**Hidden params:** some params have no control in the app but are still part of the device state, e.g. LA COMP `Emphasis`, `Mix`, `Level` and MODERN `Distortion` (not in the plist at all; keep it at 1). They are in the catalog with `hidden: true`.
 
 ### Slots
 
@@ -87,7 +105,10 @@ A status of 0 means OK.
 
 ```
 Drive = 0.5        0A 00 00 00 10 00 00 00 | 02 00 00 00 01 00 00 00 04 00 00 00 00 00 00 3F
-Comp (FX0) off     08 00 00 00 08 00 00 00 | 04 00 00 00 5F 02 00 00        (607 = null model)
+Comp (FX0) off     08 00 00 00 08 00 00 00 | 04 00 00 00 5F 02 00 00        (607 = Comp's null model)
+Cab off            08 00 00 00 08 00 00 00 | 03 00 00 00 52 00 00 00        (82 = Cab's null model)
+GRIT MidFreq = 2   0A 00 00 00 10 00 00 00 | 02 00 00 00 82 00 00 00 02 00 00 00 02 00 00 00   (int)
+LA COMP Type = 1   0A 00 00 00 10 00 00 00 | 04 00 00 00 82 02 00 00 03 00 00 00 01 00 00 00   (bool)
 Amp → SV Beast     08 00 00 00 08 00 00 00 | 02 00 00 00 80 00 00 00        (128)
 Preset 3           0E 00 00 00 04 00 00 00 | 03 00 00 00
 ```
@@ -107,15 +128,17 @@ from podx import PodExpress
 pod = PodExpress()
 pod.select_preset(2)
 print(pod.preset_name(2), pod.slot_model(2))
-pod.set_param(2, "Drive", 0.7)
-pod.set_slot_model(4, "MM_AppNullModel_Mono")    # FX0 off
+pod.set_param(2, "Drive", 0.7)                   # wire type (float) comes from the catalog
+pod.set_param(2, "MidFreq", 2)                   # int; ambiguous params need model=..., e.g. Comp Ratio
+pod.turn_off(4)                                  # Comp off with the slot's own null model (607)
+pod.turn_off(3)                                  # Cab off: 82
 ```
 
 Model catalog and preset schema (run from the repo root):
 
 ```
-uv run tools/extract_pod_catalog.py "/Applications/Line6/POD Express Edit.app"   # -> catalog/models.json
-uv run tools/check_pod_catalog.py                                               # models.json vs spec Appendix A
+uv run tools/extract_pod_catalog.py "/Applications/Line6/POD Express Edit.app"   # plist + overlay -> catalog/models.json
+uv run tools/check_pod_catalog.py                                               # models.json vs spec Appendix A and §8.3
 uv run tools/gen_schema.py modelers/line6/podexpress/bass                       # -> schema/preset.schema.json
 uv run tools/validate_preset.py modelers/line6/podexpress/bass/schema/examples/*.json
 ```
@@ -123,8 +146,9 @@ uv run tools/validate_preset.py modelers/line6/podexpress/bass/schema/examples/*
 Files:
 - `captures/*.mmon`: the five raw MIDI Monitor captures (evidence; never edit). `decoded/decoded_*.txt` are their transcripts, and `podx.py decode` reproduces them byte for byte.
 - `catalog/symbols.json`: the symbol table (wire IDs).
-- `catalog/models.json`: slots, allowed models per slot and every model's params (id, type, engine range, default), derived from the app's `AssetDefs.plist` and `P38SymbolTable.dat`. The vendor files are not in the repo.
-- `schema/preset.schema.json`: the preset contract (generated; do not edit). `schema/examples/` has valid and invalid presets.
+- `catalog/models.json`: slots (with each slot's null model and whether it can be off), allowed models per slot, and every model's params: id, **wire** type, engine range, default, UI label, selector `options` in wire order, `hidden`. Derived from the app's `AssetDefs.plist` and `P38SymbolTable.dat` (not in the repo) with the overlay merged on top.
+- `catalog/ui_overrides.json`: the hand-recorded overlay, and the **only** place hand corrections live: wire types, UI labels and options, hidden params, range and default fixes from read-back, the wire-only MODERN `Distortion`, per-slot null models. Edit it, re-run the extractor, then `gen_schema.py`.
+- `schema/preset.schema.json`: the preset contract (generated; do not edit). int and bool params are both JSON integers (bool = 0 | 1); descriptions list option labels and mark hidden params. The Gate's `model` is not nullable. `schema/examples/` has valid and invalid presets.
 - `device.json`: manifest (device id `line6.podexpress.bass`, spec version, capabilities, paths).
 - `spec/PodExpressBassProtocolDefinition.md`: the protocol spec, source of truth.
 
@@ -134,3 +158,5 @@ Files:
 - Slot 1, and commands 0x0B, 0x0D and 0x06.
 - Writing or saving presets.
 - Which model IDs are valid per slot is now in `catalog/models.json`, from the assets in `AssetDefs.plist` compatible with device 2424839. Delay models in slot 7 are still inferred.
+- The Amp's null model (Amp NONE), and confirming the inferred Synth/Drive/Mod ones (spec §8.3, §12 item 9).
+- Defaults of the non-amp models (only amps were read back; ROUND was not re-read), and the inferred `bool` types of the other `TempoSync1`s and MUTANT `Mode`/`Range`/`Drive` (spec §12 items 4 and 10).

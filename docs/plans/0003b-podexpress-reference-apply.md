@@ -32,7 +32,8 @@ depends_on: [0002b]
 - **`select(slot)`** = SELECT_PRESET.
 - **`read_state()`** is **two-phase:** get each slot's model, then get the params of those models.
   - **Interface question:** the second phase can only be built after the first replies arrive. ADR-0007 has no way for `feed` to return frames. Decide on the smallest change (for example, `feed` returns `[Event]` that may include `Send{frames}`, or an `outbox()` the host drains after `feed`). Write it up as a new ADR that supersedes 0007, and update `layer-driver.md`, **before** finishing this plan.
-- **Value types (§8.4):** float → type 4, bool → type 3. For catalog `int` the wire type is unknown (§12 item 4). Make it a driver setting (`int_wire_type`, default 2), and log a warning event when one is written. The human resolves it on hardware (task 6).
+- **Value types (§8.4):** ~~float → type 4, bool → type 3. For catalog `int` the wire type is unknown (§12 item 4). Make it a driver setting (`int_wire_type`, default 2), and log a warning event when one is written. The human resolves it on hardware (task 6).~~ **Resolved by spec 1.1 §8.4 (2026-11-29):** the wire type is per param and is in `catalog/models.json` `type`: float → `0x04`, int (selectors) → `0x02`, bool (two-position controls) → `0x03`, confirmed on hardware in captures 04, 06 and 08. No `int_wire_type` setting is needed: use the catalog type, as `podx.set_param` already does. Some non-amp `bool`s are still `[I]` (spec §12 item 4).
+- **Turning a block off (§8.3):** send the slot's own null model from `catalog/models.json` (`null_model`; Cab = 82, Comp = 607). The Gate cannot be off; the Amp's null model is unknown, so `apply` must refuse `Amp: null` with a field-named error until it is captured. `podx.turn_off` already implements this.
 - **Validation at entry**, with field-named errors, as in 0002b.
 
 ## Tasks
@@ -46,12 +47,13 @@ depends_on: [0002b]
 3. `read_state` → `feed` replay: feeding the D→H frames of a capture that contains slot and param reads gives a `StateRead` preset that validates against the schema. **Check:** a unit test.
 4. Round trip: for each example preset, `apply(full)` then decoding the frames with the existing decoder recovers the preset. **Check:** a unit test.
 5. The interface ADR (see Design) is written, and `layer-driver.md` is updated. **Check:** the ADR is listed in `docs/decisions/`; 0003a's Note still points at the right place.
-6. **Hardware (human, POD on the desk):** using the live client, apply `default.json` and the musical example, read back, and write one `int` param both ways (type 2 and type 3) to learn the real wire type. **Check:** results are in the Log; POD spec §12 item 4 is answered (move it out of §12, tag `[C]`, add to Appendix B), and the driver default is fixed.
+6. ~~**Hardware (human, POD on the desk):** using the live client, apply `default.json` and the musical example, read back, and write one `int` param both ways (type 2 and type 3) to learn the real wire type. **Check:** results are in the Log; POD spec §12 item 4 is answered (move it out of §12, tag `[C]`, add to Appendix B), and the driver default is fixed.~~ **Resolved by spec 1.1 §8.4:** the UI-pass captures 06 and 08 wrote and read selectors (int `0x02`) and two-position controls (bool `0x03`) on hardware, and spec 1.1 records it (§8.4, Appendix B). Applying and reading back the examples on hardware is still worth doing; it is covered by plan 0005's hardware check.
 
 ## Done when
-- [ ] all checks pass (task 6 confirmed by the human)
+- [ ] all checks pass (task 6 resolved by spec 1.1 §8.4)
 - [ ] spec updated with what the hardware taught us
 - [ ] roadmap updated
 
 ## Log
 - 2026-11-28: plan written.
+- 2026-11-29: spec 1.1 resolves the int wire-type question and hardware task 6 (§8.4): types come from `catalog/models.json`. Null models are per slot (§8.3), and the design is updated. `podx.py` already has `set_param` with catalog wire types and `turn_off` with per-slot null models, plus verbatim vectors (Cab off, int, bool) in `selftest`; build `PodDriver` on them.
